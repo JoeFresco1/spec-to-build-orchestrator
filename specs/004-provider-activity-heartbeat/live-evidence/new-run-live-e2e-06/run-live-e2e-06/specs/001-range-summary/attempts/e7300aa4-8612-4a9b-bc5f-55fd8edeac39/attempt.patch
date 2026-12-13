@@ -1,0 +1,37 @@
+diff --git a/src/tinycalc/__init__.py b/src/tinycalc/__init__.py
+index 29c671f..2486f93 100644
+--- a/src/tinycalc/__init__.py
++++ b/src/tinycalc/__init__.py
+@@ -1 +1,5 @@
+ """Tiny calculation helpers."""
++
++from __future__ import annotations
++
++__all__: list[str] = ["ranges"]
+diff --git a/src/tinycalc/ranges.py b/src/tinycalc/ranges.py
+index fb8d029..4ee38ea 100644
+--- a/src/tinycalc/ranges.py
++++ b/src/tinycalc/ranges.py
+@@ -4,6 +4,8 @@ from __future__ import annotations
+ 
+ from collections.abc import Iterator
+ 
++__all__: list[str] = ["summarize_ranges"]
++
+ 
+ def _split_runs(ordered: list[int]) -> Iterator[list[int]]:
+     """Split ascending distinct values into maximal consecutive runs.
+diff --git a/tests/test_ranges_cases.py b/tests/test_ranges_cases.py
+index 2fda32c..23074c7 100644
+--- a/tests/test_ranges_cases.py
++++ b/tests/test_ranges_cases.py
+@@ -50,3 +50,9 @@ def test_unseen_cases(values: list[int], expected: str) -> None:
+ 
+ def test_unseen_case_with_trailing_single_value() -> None:
+     assert summarize_ranges([100, 101, 102, 107]) == "100-102,107"
++
++
++def test_does_not_mutate_input_list() -> None:
++    values = [3, 1, 2, 2]
++    assert summarize_ranges(values) == "1-3"
++    assert values == [3, 1, 2, 2]

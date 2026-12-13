@@ -1,0 +1,40 @@
+diff --git a/src/tinycalc/ranges.py b/src/tinycalc/ranges.py
+index c6be167..2a4e551 100644
+--- a/src/tinycalc/ranges.py
++++ b/src/tinycalc/ranges.py
+@@ -2,6 +2,9 @@
+ 
+ from __future__ import annotations
+ 
++#: An inclusive ``(start, end)`` pair of consecutive integers.
++Run = tuple[int, int]
++
+ 
+ def _sorted_unique(numbers: list[int]) -> list[int]:
+     """Return the input values deduplicated and sorted ascending."""
+@@ -12,14 +15,14 @@ def _sorted_unique(numbers: list[int]) -> list[int]:
+     return unique
+ 
+ 
+-def _group_runs(values: list[int]) -> list[tuple[int, int]]:
++def _group_runs(values: list[int]) -> list[Run]:
+     """Group ascending, already-deduplicated values into inclusive run tuples.
+ 
+     A run is a maximal sequence in which each value equals the previous value
+     plus one. Each run is returned as a ``(start, end)`` tuple with both
+     endpoints included, so a lone value yields ``(value, value)``.
+     """
+-    runs: list[tuple[int, int]] = []
++    runs: list[Run] = []
+     if not values:
+         return runs
+     start = values[0]
+@@ -35,7 +38,7 @@ def _group_runs(values: list[int]) -> list[tuple[int, int]]:
+     return runs
+ 
+ 
+-def _render_run(run: tuple[int, int]) -> str:
++def _render_run(run: Run) -> str:
+     """Render one inclusive run as a value, a pair, or a start-end range."""
+     start, end = run
+     length = end - start + 1

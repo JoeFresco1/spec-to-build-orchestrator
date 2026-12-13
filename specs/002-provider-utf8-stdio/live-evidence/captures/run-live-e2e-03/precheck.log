@@ -1,0 +1,13 @@
+python.exe : Traceback (most recent call last):
+At line:11 char:1
++ & C:\Python314\python.exe checker\check_ranges.py *> (Join-Path $capt ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "C:\Users\Fresc\AppData\Local\Temp\opencode\dag-live-e2e-20261210T020637Z\repo\checker\check_ranges.py", line 
+9, in <module>
+    from tinycalc.ranges import summarize_ranges  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'tinycalc'
+EXIT_CODE=1

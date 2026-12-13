@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "checkId": "f8ecc8f1-27a6-4ea6-b290-0525997e78c4",
+  "kind": "task-local",
+  "specId": "001-range-summary",
+  "taskId": "T010",
+  "argv": [
+    "python",
+    "-c",
+    "import subprocess, sys; p = subprocess.run([sys.executable, 'checker/check_ranges.py'], capture_output=True, text=True); out = p.stdout + p.stderr; print(out); assert p.returncode == 0, out; assert 'INDEPENDENT CHECK PASSED' in p.stdout, out; assert 'FAILED' not in out, out"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-12-10T22:01:55.807936Z",
+  "endedAt": "2026-12-10T22:01:55.974109Z",
+  "exitCode": 0,
+  "outcome": "passed",
+  "timedOut": false,
+  "durationMs": 164,
+  "stdoutPath": ".dag/runs/run-live-e2e-06/specs/001-range-summary/checks/f8ecc8f1-27a6-4ea6-b290-0525997e78c4/stdout.log",
+  "stderrPath": ".dag/runs/run-live-e2e-06/specs/001-range-summary/checks/f8ecc8f1-27a6-4ea6-b290-0525997e78c4/stderr.log"
+}

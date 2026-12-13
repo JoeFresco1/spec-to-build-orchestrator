@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "8b07e2fd-e8b7-4f41-bf89-a1f5d6cb4ec5",
+  "reviewType": "plan",
+  "reviewerRole": "spec-coverage",
+  "subjectId": "001-range-summary",
+  "planRevision": 1,
+  "approved": false,
+  "issues": [
+    {
+      "severity": "high",
+      "targetId": "T010",
+      "summary": "Acceptance gate T010 (and the combined gate T012) invokes `python -m mypy --strict`, but mypy is not installed in this environment (`No module named mypy`, no `mypy` executable), so the spec's required mypy acceptance cannot be executed or verified. The plan has no precondition task that guarantees the toolchain exists.",
+      "suggestedFix": "Add a preflight task (or amend T010) that verifies/installs the mypy dev toolchain before running the strict gate, and make T012 depend on that preflight so the combined gate can actually execute. Keep it dev-only; no runtime dependency is added."
+    },
+    {
+      "severity": "high",
+      "targetId": "T004",
+      "summary": "Spec Required behavior requires the function to perform no I/O, no printing, and use no global mutable state, but no task acceptance criterion observes this. The checker and contract tests only compare return strings, so an implementation that prints or mutates module-level state would still pass every gate.",
+      "suggestedFix": "Add an observable check to the implementation task or the test task: run all spec examples under pytest `capsys` and assert captured stdout/stderr are empty, and add an AST assertion that `ranges.py` contains no module-level mutable globals and imports no I/O modules."
+    },
+    {
+      "severity": "medium",
+      "targetId": "T002",
+      "summary": "The spec names an exact public signature `summarize_ranges(numbers: list[int]) -> str`, but no acceptance criterion verifies the parameter name or the concrete annotation. Strict mypy only proves annotations exist, not that the exposed signature matches the spec exactly.",
+      "suggestedFix": "Add an acceptance check using `inspect.signature` asserting the parameter is named `numbers` with annotation `list[int]` and return annotation `str` (resolving postponed annotations via `typing.get_type_hints`)."
+    },
+    {
+      "severity": "medium",
+      "targetId": "T011",
+      "summary": "`git diff --exit-code` only inspects unstaged working-tree changes; a staged modification to `checker/check_ranges.py` or `tests/test_ranges_contract.py` would pass this gate. The acceptance claim 'neither protected file was edited' is therefore not fully verified.",
+      "suggestedFix": "Compare against the committed baseline, e.g. `git diff --exit-code HEAD -- checker/check_ranges.py tests/test_ranges_contract.py`, and additionally assert `git status --porcelain -- <paths>` reports nothing."
+    },
+    {
+      "severity": "medium",
+      "targetId": "T004",
+      "summary": "The spec constraint 'Use only the Python standard library' is not mapped to any check. Nothing in T004, T006, or the verification gates would detect a third-party import added to `ranges.py`.",
+      "suggestedFix": "Add a low-cost check that parses `src/tinycalc/ranges.py` with `ast` and asserts every top-level import root is in `sys.stdlib_module_names` (or is a relative/`tinycalc` import), as part of T006 or T010."
+    }
+  ],
+  "summary": "Plan covers all nine spec examples, core behaviors, edge cases, ordering, and the four acceptance gates with sensible task dependencies and no forward references. Not approved: strict-mypy gates are unrunnable because mypy is absent, and several spec constraints (purity/no-I/O, exact signature, stdlib-only, baseline integrity) lack observable acceptance checks.",
+  "inputDigest": "18167a290f59ef5f9e1c0b0768cb368361856a0497d622fc6ef6e27b67db9f91",
+  "diffDigest": null,
+  "antiCheating": null,
+  "createdAt": "2026-12-10T01:54:05.100536Z",
+  "evidencePath": ".dag/runs/run-live-e2e-01/specs/001-range-summary/task-reviews/8b07e2fd-e8b7-4f41-bf89-a1f5d6cb4ec5.json"
+}

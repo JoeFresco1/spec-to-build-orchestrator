@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "422d076e-3244-4d05-9034-39cbca0bfebb",
+  "reviewType": "plan",
+  "reviewerRole": "spec-coverage",
+  "subjectId": "spec-dag",
+  "planRevision": 1,
+  "approved": true,
+  "issues": [],
+  "summary": "Single-spec DAG: only 001-range-summary, no dependencies, so there is no cross-spec ordering to violate. Conventions and spec agree on module path (src/tinycalc/ranges.py), signature (list[int] -> str), importability, dedupe/sort/grouping rules, and negative rendering (\"-3--1\"); the extra checker cases in checker/check_ranges.py ([10,8,9,1,2,3,20] -> \"1-3,8-10,20\" and [-1,0,1,2] -> \"-1-2\") are fully implied by the spec's stated rules, so no hard contradiction exists. Convention-mandated additions (src/tinycalc/__init__.py, mypy --strict) stay inside src/tinycalc/ or are CLI flags, consistent with the spec's 'do not modify checker/tests' constraint and its 'no changes outside src/tinycalc/' definition of done. Ownership is unambiguous with no missing or conflicting specs.",
+  "inputDigest": "935137883879b30a4cee2d16ba5d5b18b8737f745a07c98a15cb598481d305b1",
+  "diffDigest": null,
+  "antiCheating": null,
+  "createdAt": "2026-12-10T02:07:31.831797Z",
+  "evidencePath": ".dag/runs/run-live-e2e-03/evidence/reviews/422d076e-3244-4d05-9034-39cbca0bfebb.json"
+}

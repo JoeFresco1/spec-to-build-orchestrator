@@ -1,0 +1,4 @@
+Live E2E evidence for run-live-e2e-04.
+Provider: opencode-go/deepseek-v4.1-flash
+OpenCode: v2.4.1
+Source repo: C:\Users\Fresc\AppData\Local\Temp\opencode\dag-live-e2e-20261210T022752Z\repo

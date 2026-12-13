@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "checkId": "e101924d-747b-4c9b-a9fc-02b89a042055",
+  "kind": "task-local",
+  "specId": "001-range-summary",
+  "taskId": "T012",
+  "argv": [
+    "python",
+    "-c",
+    "import subprocess; git = lambda *args: subprocess.run(['git', *args], capture_output=True, text=True, check=True).stdout; expected = {'src/tinycalc/__init__.py', 'src/tinycalc/ranges.py', 'tests/test_ranges_cases.py'}; status = git('status', '--porcelain', '--untracked-files=all'); entries = [line[3:].strip().split(' -> ')[-1].strip(chr(34)) for line in status.splitlines()]; seen = set(entries); assert seen == expected, 'unexpected working tree changes: ' + repr(sorted(seen)); tracked = git('ls-files').splitlines(); caches = [p for p in tracked if '__pycache__' in p or '.pytest_cache' in p or '.mypy_cache' in p]; assert not caches, caches; assert not [p for p in tracked if p.endswith('.pyc')], 'compiled bytecode tracked'; protected = git('diff', 'HEAD', '--name-only', '--', 'checker/check_ranges.py', 'tests/test_ranges_contract.py').split(); assert not protected, protected; print('T012 OK')"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-12-10T22:04:37.231712Z",
+  "endedAt": "2026-12-10T22:04:37.522166Z",
+  "exitCode": 1,
+  "outcome": "failed",
+  "timedOut": false,
+  "durationMs": 288,
+  "stdoutPath": ".dag/runs/run-live-e2e-06/specs/001-range-summary/checks/e101924d-747b-4c9b-a9fc-02b89a042055/stdout.log",
+  "stderrPath": ".dag/runs/run-live-e2e-06/specs/001-range-summary/checks/e101924d-747b-4c9b-a9fc-02b89a042055/stderr.log"
+}

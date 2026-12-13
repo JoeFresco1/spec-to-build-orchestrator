@@ -1,0 +1,80 @@
+diff --git a/src/tinycalc/ranges.py b/src/tinycalc/ranges.py
+index c62f144..5bd9665 100644
+--- a/src/tinycalc/ranges.py
++++ b/src/tinycalc/ranges.py
+@@ -2,14 +2,54 @@
+ 
+ from __future__ import annotations
+ 
++from typing import Iterable
++
++
++def _split_runs(ordered: list[int]) -> Iterable[list[int]]:
++    """Split ascending distinct values into maximal consecutive runs.
++
++    Args:
++        ordered: Ascending, duplicate-free integer values.
++
++    Yields:
++        Lists of consecutive integers, each in ascending order. Values that are
++        adjacent to their predecessor belong to the same run.
++    """
++    run: list[int] = []
++    for value in ordered:
++        if run and value == run[-1] + 1:
++            run.append(value)
++        else:
++            if run:
++                yield run
++            run = [value]
++    if run:
++        yield run
++
++
++def _render_run(run: list[int]) -> list[str]:
++    """Render one consecutive run as one or more summary pieces.
++
++    Args:
++        run: A maximal run of consecutive integers in ascending order.
++
++    Returns:
++        A single ``"start-end"`` piece for runs of three or more values, or one
++        bare ``str(value)`` piece per value for runs of one or two values.
++    """
++    if len(run) >= 3:
++        return [f"{run[0]}-{run[-1]}"]
++    return [str(value) for value in run]
++
+ 
+ def summarize_ranges(numbers: list[int]) -> str:
+     """Summarize integer values as an ordered comma-separated string.
+ 
+     Duplicate values are removed and the remaining values are sorted in
+-    ascending order. Each value is currently rendered as its own entry; entry
+-    grouping for consecutive runs is added separately. The caller's list is
+-    copied before any processing and is never mutated.
++    ascending order. Consecutive values are grouped: a run of three or more
++    values renders as ``"start-end"``, while a run of one or two values renders
++    as separate bare numbers. The caller's list is copied before any processing
++    and is never mutated.
+ 
+     Args:
+         numbers: Integer values, in any order, possibly containing duplicates.
+@@ -19,11 +59,14 @@ def summarize_ranges(numbers: list[int]) -> str:
+ 
+     Edge cases:
+         An empty list yields ``""``. Duplicates collapse to a single entry and
+-        negative integers render verbatim, so ``[-2, -10, -2]`` yields
+-        ``"-10,-2"``.
++        negative integers render verbatim, so ``[-3, -2, -1, 1]`` yields
++        ``"-3--1,1"``.
+     """
+     if not numbers:
+         return ""
+ 
+     ordered = sorted(set(numbers))
+-    return ",".join(str(value) for value in ordered)
++    pieces: list[str] = []
++    for run in _split_runs(ordered):
++        pieces.extend(_render_run(run))
++    return ",".join(pieces)

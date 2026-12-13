@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "checkId": "c7f0d728-2b21-4d20-9cb3-a1bfdf2c7dd1",
+  "kind": "task-local",
+  "specId": "001-range-summary",
+  "taskId": "t08",
+  "argv": [
+    "python",
+    "-m",
+    "mypy",
+    "--strict",
+    "src/tinycalc/ranges.py"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-12-10T02:47:30.876270Z",
+  "endedAt": "2026-12-10T02:47:30.919985Z",
+  "exitCode": 1,
+  "outcome": "failed",
+  "timedOut": false,
+  "durationMs": 42,
+  "stdoutPath": ".dag/runs/run-live-e2e-04/specs/001-range-summary/checks/c7f0d728-2b21-4d20-9cb3-a1bfdf2c7dd1/stdout.log",
+  "stderrPath": ".dag/runs/run-live-e2e-04/specs/001-range-summary/checks/c7f0d728-2b21-4d20-9cb3-a1bfdf2c7dd1/stderr.log"
+}

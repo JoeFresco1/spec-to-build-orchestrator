@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "checkId": "3b6452a1-0ea8-4200-b378-767cae119014",
+  "kind": "task-local",
+  "specId": "001-range-summary",
+  "taskId": "t08-contract-tests-strict",
+  "argv": [
+    "python",
+    "-c",
+    "import pathlib, subprocess, sys\nfor name in ('conftest.py', 'pytest.ini', 'tox.ini', 'setup.cfg', 'pyproject.toml'):\n    assert not pathlib.Path(name).exists(), name + ' would alter pytest collection'\nproc = subprocess.run([sys.executable, '-m', 'pytest', '-q', '-ra', '--no-header', '-p', 'no:cacheprovider', 'tests'], capture_output=True, text=True)\nout = (proc.stdout + proc.stderr).lower()\nassert proc.returncode == 0, proc.stdout + proc.stderr\nassert '5 passed' in out, out\nfor marker in ('skipped', 'xfailed', 'xpassed', 'deselected', 'error'):\n    assert marker not in out, marker + ' present: ' + out\nprint('t08 OK: ' + out.strip())"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-12-10T02:23:01.411714Z",
+  "endedAt": "2026-12-10T02:23:02.266843Z",
+  "exitCode": 0,
+  "outcome": "passed",
+  "timedOut": false,
+  "durationMs": 853,
+  "stdoutPath": ".dag/runs/run-live-e2e-03/specs/001-range-summary/checks/3b6452a1-0ea8-4200-b378-767cae119014/stdout.log",
+  "stderrPath": ".dag/runs/run-live-e2e-03/specs/001-range-summary/checks/3b6452a1-0ea8-4200-b378-767cae119014/stderr.log"
+}

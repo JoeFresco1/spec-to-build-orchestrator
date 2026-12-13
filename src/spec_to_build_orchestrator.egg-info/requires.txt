@@ -1,0 +1,8 @@
+pydantic<3,>=2.7
+psutil<8,>=5.9
+
+[dev]
+pytest<10,>=8
+pytest-timeout>=2.3
+ruff>=0.6
+mypy>=1.10

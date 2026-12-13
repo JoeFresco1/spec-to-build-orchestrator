@@ -1,0 +1,2 @@
+# Plan
+Preserve v2.1 diagram before edits. Use existing spec artifact paths, Git operations, watchdog, check reporting and persisted counters. Capture unittest method names and pytest node IDs with the original modules before reset and replay in isolation at the spec gate. Keep command matching explicit. Validate with real Git fixtures and scripted providers. No new model roles or changes to reviewer count.

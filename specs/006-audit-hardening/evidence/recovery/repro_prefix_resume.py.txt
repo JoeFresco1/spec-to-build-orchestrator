@@ -1,0 +1,82 @@
+"""Isolated reproduction: non-default spec branch prefix breaks resume reconciliation.
+
+Run with PYTHONPATH pointing at the project root and its src directory.
+No project files are modified.
+"""
+
+from __future__ import annotations
+
+import tempfile
+from collections import Counter
+from pathlib import Path
+
+from dag.artifacts import RunPaths
+from dag.config import build_config
+from dag.providers.fake import FakeProvider
+from dag.runner import Runner
+from dag.state.store import read_state
+from tests.fixtures.fake_provider import make_happy_handler
+from tests.fixtures.repos import make_repo, passing_check, spec_markdown
+
+
+class Injected(Exception):
+    pass
+
+
+def failpoint(target: str):
+    def hook(name: str) -> None:
+        if name == target:
+            raise Injected(name)
+
+    return hook
+
+
+def main() -> int:
+    root = Path(tempfile.mkdtemp(prefix="prefix-resume-repro-"))
+    fixture = make_repo(root / "repo", specs={"001-alpha": spec_markdown("Alpha")})
+    check = passing_check()
+    cfg = build_config(
+        checks={
+            "global_build": check,
+            "typecheck": check,
+            "spec_tests": check,
+            "prior_spec_tests": check,
+        },
+        repo_root=fixture.root,
+        run={"spec_branch_prefix": "specbranch"},
+    )
+    provider = FakeProvider(
+        handler=make_happy_handler(spec_graph={"001-alpha": []}), repo_root=fixture.root
+    )
+    runner = Runner(
+        repo_root=fixture.root,
+        config=cfg,
+        provider=provider,
+        failpoint=failpoint("after-task-commit"),
+    )
+    try:
+        runner.build(["specs/001-alpha"], run_id="run-prefix")
+    except Injected as exc:
+        print(f"BUILD_INTERRUPTED: {exc}")
+
+    paths = RunPaths(fixture.root, "run-prefix")
+    before = read_state(paths)
+    print(f"AFTER_CRASH status={before.spec('001-alpha').status}")
+    print(f"AFTER_CRASH configured_branch_exists={fixture.git.branch_exists('specbranch/001-alpha')}")
+    print(f"AFTER_CRASH hardcoded_branch_exists={fixture.git.branch_exists('spec/001-alpha')}")
+    coder_before = Counter(call.task_id for call in provider.calls if call.role == "coder")
+    print(f"CODER_CALLS_BEFORE={dict(coder_before)}")
+
+    resumed = Runner(repo_root=fixture.root, config=cfg, provider=provider).resume("run-prefix")
+    after = read_state(resumed.paths)
+    coder_after = Counter(call.task_id for call in provider.calls if call.role == "coder")
+    print(f"RESUME_EXIT={resumed.exit_code}")
+    print(f"AFTER_RESUME status={after.spec('001-alpha').status} run_status={after.run_status}")
+    print(f"CODER_CALLS_AFTER={dict(coder_after)}")
+    log = fixture.git.run(["log", "--format=%s", "specbranch/001-alpha"]).stdout.splitlines()
+    print(f"TASK_COMMIT_SUBJECTS={[line for line in log if line.startswith('task ')]}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

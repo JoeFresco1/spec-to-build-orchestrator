@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "runId": "run-live-e2e-02",
+  "runStatus": "failed",
+  "createdAt": "2026-12-10T02:01:56.778347Z",
+  "updatedAt": "2026-12-10T02:06:17.076587Z",
+  "baseCommitSha": "9ba05d848dfa8336e9c65dfbac17a4df9b57848a",
+  "baseBranch": "main",
+  "integrationBranch": "integration/run-live-e2e-02",
+  "integrationHead": "9ba05d848dfa8336e9c65dfbac17a4df9b57848a",
+  "graphDigest": "55755c44e152d3183eedf3365fba1a80a91e9cc50111a5b8282a1a30aa4a15ad",
+  "configDigest": "a57077ba2bc5bed814e38f6d21403b3b586651bde95a89fca21c18abaccd3590",
+  "specs": [
+    {
+      "id": "001-range-summary",
+      "specDir": "specs/001-range-summary",
+      "specDigest": "f5f6c4d12a4985e42380b687f7f5ce1ae9de61cbafa85002544e465e4e96563e",
+      "dependsOn": [],
+      "status": "failed",
+      "commitSha": null,
+      "mergeCommitSha": null,
+      "parkedBranch": "spec/001-range-summary",
+      "blockedBy": [],
+      "blockingCause": "task planning failed: provider timed out after 180111 ms",
+      "tier1FixesUsed": 0,
+      "tier2RebuildsUsed": 0,
+      "taskPlanRevision": 0,
+      "lastPassingCommitSha": "9ba05d848dfa8336e9c65dfbac17a4df9b57848a",
+      "postMortemPath": ".dag/runs/run-live-e2e-02/postmortems/001-range-summary.md",
+      "createdAt": "2026-12-10T02:01:56.778237Z",
+      "updatedAt": "2026-12-10T02:06:16.970662Z"
+    }
+  ],
+  "finalE2eFixUsed": 0,
+  "finalFixBranch": null,
+  "haltReason": null,
+  "unresolvedOperationId": null,
+  "lastEventSeq": 4
+}

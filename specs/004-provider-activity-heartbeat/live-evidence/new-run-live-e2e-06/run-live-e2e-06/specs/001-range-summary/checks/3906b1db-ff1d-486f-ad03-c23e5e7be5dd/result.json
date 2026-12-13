@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "checkId": "3906b1db-ff1d-486f-ad03-c23e5e7be5dd",
+  "kind": "task-local",
+  "specId": "001-range-summary",
+  "taskId": "T008",
+  "argv": [
+    "python",
+    "-c",
+    "import pathlib, subprocess, sys; src = pathlib.Path('src/tinycalc/ranges.py').read_text(encoding='utf-8'); assert 'type: ignore' not in src, 'type: ignore present in ranges.py'; mypy = subprocess.run([sys.executable, '-m', 'mypy', '--strict', 'src/tinycalc/ranges.py'], capture_output=True, text=True); mout = mypy.stdout + mypy.stderr; assert mypy.returncode == 0, mout; tests = subprocess.run([sys.executable, '-m', 'pytest', '-q', '-p', 'no:cacheprovider', 'tests/test_ranges_contract.py'], capture_output=True, text=True); tout = tests.stdout + tests.stderr; assert tests.returncode == 0, tout; assert ' passed' in tout.lower(), tout; assert 'skipped' not in tout.lower() and 'xfail' not in tout.lower(), tout; print('T008 OK')"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-12-10T22:00:59.374825Z",
+  "endedAt": "2026-12-10T22:01:01.093523Z",
+  "exitCode": 0,
+  "outcome": "passed",
+  "timedOut": false,
+  "durationMs": 1717,
+  "stdoutPath": ".dag/runs/run-live-e2e-06/specs/001-range-summary/checks/3906b1db-ff1d-486f-ad03-c23e5e7be5dd/stdout.log",
+  "stderrPath": ".dag/runs/run-live-e2e-06/specs/001-range-summary/checks/3906b1db-ff1d-486f-ad03-c23e5e7be5dd/stderr.log"
+}

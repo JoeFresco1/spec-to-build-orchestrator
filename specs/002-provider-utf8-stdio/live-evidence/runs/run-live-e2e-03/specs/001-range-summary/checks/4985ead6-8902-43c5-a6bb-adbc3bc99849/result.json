@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "checkId": "4985ead6-8902-43c5-a6bb-adbc3bc99849",
+  "kind": "task-local",
+  "specId": "001-range-summary",
+  "taskId": "t02-empty-and-single",
+  "argv": [
+    "python",
+    "-c",
+    "import sys; sys.path.insert(0, 'src'); from tinycalc.ranges import summarize_ranges as f; assert f([]) == '', f([]); assert f([1]) == '1', f([1]); assert f([4]) == '4', f([4]); print('t02 OK: empty and singleton cases')"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-12-10T02:19:07.565079Z",
+  "endedAt": "2026-12-10T02:19:07.608259Z",
+  "exitCode": 0,
+  "outcome": "passed",
+  "timedOut": false,
+  "durationMs": 41,
+  "stdoutPath": ".dag/runs/run-live-e2e-03/specs/001-range-summary/checks/4985ead6-8902-43c5-a6bb-adbc3bc99849/stdout.log",
+  "stderrPath": ".dag/runs/run-live-e2e-03/specs/001-range-summary/checks/4985ead6-8902-43c5-a6bb-adbc3bc99849/stderr.log"
+}

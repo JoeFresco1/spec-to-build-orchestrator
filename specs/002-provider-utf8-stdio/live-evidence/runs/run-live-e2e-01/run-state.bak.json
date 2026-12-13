@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "runId": "run-live-e2e-01",
+  "runStatus": "failed",
+  "createdAt": "2026-12-10T01:52:00.516170Z",
+  "updatedAt": "2026-12-10T01:55:44.756099Z",
+  "baseCommitSha": "93bc0a38edb07f0f94c0b7ee47b7e73ae1fff9f2",
+  "baseBranch": "main",
+  "integrationBranch": "integration/run-live-e2e-01",
+  "integrationHead": "93bc0a38edb07f0f94c0b7ee47b7e73ae1fff9f2",
+  "graphDigest": "ba6956a63afa88b2f60e43393f464b2f44a61d7fa4805641666de0cabfdb0dc2",
+  "configDigest": "a57077ba2bc5bed814e38f6d21403b3b586651bde95a89fca21c18abaccd3590",
+  "specs": [
+    {
+      "id": "001-range-summary",
+      "specDir": "specs/001-range-summary",
+      "specDigest": "f5f6c4d12a4985e42380b687f7f5ce1ae9de61cbafa85002544e465e4e96563e",
+      "dependsOn": [],
+      "status": "failed",
+      "commitSha": null,
+      "mergeCommitSha": null,
+      "parkedBranch": "spec/001-range-summary",
+      "blockedBy": [],
+      "blockingCause": "task planning failed: provider exited 1: Traceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"C:\\Users\\Fresc\\Orchestrators\\Spec to Build Orchestrator\\src\\dag\\providers\\opencode.py\", line 507, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"C:\\Users\\Fresc\\Orchestrators\\Spec to Build Orchestrator\\src\\dag\\providers\\opencode.py\", line 502, in main\n    print(json.dumps(payload, ensure_ascii=False))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\encodings\\cp1252.py\", line 19, in encode\n    return codecs.charmap_encode(input,self.errors,encoding_table)[0]\n           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nUnicodeEncodeError: 'charmap' codec can't encode character '\\u2192' in position 3648: character maps to <undefined>",
+      "tier1FixesUsed": 0,
+      "tier2RebuildsUsed": 0,
+      "taskPlanRevision": 0,
+      "lastPassingCommitSha": "93bc0a38edb07f0f94c0b7ee47b7e73ae1fff9f2",
+      "postMortemPath": ".dag/runs/run-live-e2e-01/postmortems/001-range-summary.md",
+      "createdAt": "2026-12-10T01:52:00.516060Z",
+      "updatedAt": "2026-12-10T01:55:44.654078Z"
+    }
+  ],
+  "finalE2eFixUsed": 0,
+  "finalFixBranch": null,
+  "haltReason": null,
+  "unresolvedOperationId": null,
+  "lastEventSeq": 4
+}

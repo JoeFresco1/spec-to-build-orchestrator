@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spec-to-build-orchestrator.local/contracts/check-result.schema.json",
+  "title": "CheckResult",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "checkId",
+    "kind",
+    "argv",
+    "cwd",
+    "startedAt",
+    "endedAt",
+    "outcome",
+    "timedOut",
+    "durationMs",
+    "stdoutPath",
+    "stderrPath"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "checkId": { "type": "string", "minLength": 1 },
+    "kind": {
+      "enum": [
+        "task-local",
+        "spec-tests",
+        "global-build",
+        "typecheck",
+        "prior-spec-tests",
+        "e2e"
+      ]
+    },
+    "specId": { "type": ["string", "null"] },
+    "taskId": { "type": ["string", "null"] },
+    "argv": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string" }
+    },
+    "cwd": { "type": "string", "minLength": 1 },
+    "startedAt": { "type": "string", "format": "date-time" },
+    "endedAt": { "type": "string", "format": "date-time" },
+    "exitCode": { "type": ["integer", "null"] },
+    "outcome": {
+      "enum": ["passed", "failed", "missing", "unlaunchable", "timeout"]
+    },
+    "timedOut": { "type": "boolean" },
+    "durationMs": { "type": "integer", "minimum": 0 },
+    "stdoutPath": { "type": "string" },
+    "stderrPath": { "type": "string" },
+    "gateRun": { "type": "integer", "minimum": 1, "maximum": 2 }
+  }
+}

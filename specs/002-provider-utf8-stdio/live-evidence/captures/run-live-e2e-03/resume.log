@@ -1,0 +1,12 @@
+{
+  "ok": false,
+  "command": "resume",
+  "code": "HALTED",
+  "message": "attempt 37a54203-3573-4cd6-ab8c-fcad862b5900 for spec 001-range-summary has no proven outcome; resume with --acknowledge-worker-stopped after inspecting the branch",
+  "runId": "run-live-e2e-03",
+  "runDir": ".dag/runs/run-live-e2e-03",
+  "details": {},
+  "nextAction": "inspect the run evidence; resume with --acknowledge-worker-stopped only after verification"
+}
+
+EXIT_CODE=6

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "checkId": "a1543ade-62d8-4c29-aaf6-803c1efc8f63",
+  "kind": "e2e",
+  "argv": [
+    "C:/Python314/python.exe",
+    "-m",
+    "pytest",
+    "-q",
+    "tests"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-12-10T22:06:59.766037Z",
+  "endedAt": "2026-12-10T22:07:01.103687Z",
+  "exitCode": 0,
+  "outcome": "passed",
+  "timedOut": false,
+  "durationMs": 1335,
+  "stdoutPath": ".dag/runs/run-live-e2e-06/evidence/checks/a1543ade-62d8-4c29-aaf6-803c1efc8f63/stdout.log",
+  "stderrPath": ".dag/runs/run-live-e2e-06/evidence/checks/a1543ade-62d8-4c29-aaf6-803c1efc8f63/stderr.log"
+}

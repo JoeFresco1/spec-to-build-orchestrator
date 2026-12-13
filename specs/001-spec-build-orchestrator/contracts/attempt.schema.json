@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spec-to-build-orchestrator.local/contracts/attempt.schema.json",
+  "title": "AttemptRecord",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "attemptId",
+    "specId",
+    "kind",
+    "attemptNumber",
+    "startedAt",
+    "startHead",
+    "evidenceDir"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "attemptId": { "type": "string", "minLength": 1 },
+    "specId": { "type": "string", "minLength": 1 },
+    "taskId": { "type": ["string", "null"] },
+    "kind": {
+      "enum": ["initial", "local-retry", "tier1-fix", "tier2-rebuild", "final-fix"]
+    },
+    "attemptNumber": { "type": "integer", "minimum": 1, "maximum": 99 },
+    "startedAt": { "type": "string", "format": "date-time" },
+    "endedAt": { "type": ["string", "null"], "format": "date-time" },
+    "startHead": { "$ref": "#/$defs/sha" },
+    "endHead": { "oneOf": [{ "$ref": "#/$defs/sha" }, { "type": "null" }] },
+    "diffDigest": {
+      "oneOf": [
+        { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        { "type": "null" }
+      ]
+    },
+    "exitCode": { "type": ["integer", "null"] },
+    "outcome": {
+      "oneOf": [
+        {
+          "enum": [
+            "passed",
+            "failed",
+            "timeout",
+            "launch-error",
+            "invalid-output",
+            "unverified-no-change",
+            "ambiguous",
+            "commit-failed",
+            "commit-unknown"
+          ]
+        },
+        { "type": "null" }
+      ]
+    },
+    "checkResultId": { "type": ["string", "null"] },
+    "evidenceDir": { "type": "string", "minLength": 1 },
+    "summary": { "type": "string" },
+    "priorAttemptIds": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "taskId": { "type": "string" } }, "required": ["taskId"] },
+      "then": { "properties": { "attemptNumber": { "maximum": 3 } } }
+    },
+    {
+      "if": {
+        "properties": {
+          "outcome": { "const": "passed" },
+          "taskId": { "type": "string" }
+        },
+        "required": ["outcome", "taskId"]
+      },
+      "then": { "required": ["endedAt", "endHead", "diffDigest", "exitCode", "checkResultId"] }
+    }
+  ],
+  "$defs": {
+    "sha": { "type": "string", "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$" }
+  }
+}

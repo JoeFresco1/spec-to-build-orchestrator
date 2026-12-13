@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "checkId": "24a33955-b8aa-4072-b153-5471753497f3",
+  "kind": "prior-spec-tests",
+  "specId": "001-range-summary",
+  "argv": [
+    "C:\\Python314\\python.exe",
+    "-m",
+    "pytest",
+    "-q",
+    "tests"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-12-10T02:52:36.044674Z",
+  "endedAt": "2026-12-10T02:52:36.769769Z",
+  "exitCode": 0,
+  "outcome": "passed",
+  "timedOut": false,
+  "durationMs": 723,
+  "stdoutPath": ".dag/runs/run-live-e2e-04/specs/001-range-summary/checks/24a33955-b8aa-4072-b153-5471753497f3/stdout.log",
+  "stderrPath": ".dag/runs/run-live-e2e-04/specs/001-range-summary/checks/24a33955-b8aa-4072-b153-5471753497f3/stderr.log",
+  "gateRun": 1
+}

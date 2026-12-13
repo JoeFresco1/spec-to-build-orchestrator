@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "2f5bee81-ce8e-4c90-9103-bb49c860fdba",
+  "reviewType": "plan",
+  "reviewerRole": "spec-coverage",
+  "subjectId": "001-range-summary",
+  "planRevision": 1,
+  "approved": true,
+  "issues": [
+    {
+      "severity": "medium",
+      "targetId": "T011",
+      "summary": "T011 verifies byte-compilation of src but depends only on T007, so it can run before T008 edits ranges.py; its evidence would describe stale source, and annotation changes from T008 (a real syntax risk for `from __future__ import annotations` modules) would not be compile-checked in the final state.",
+      "suggestedFix": "Add T008 to T011's dependsOn (dependsOn: [\"T007\",\"T008\"]) so compileall runs against the final ranges.py, matching T009/T010 which already gate on both build tasks."
+    },
+    {
+      "severity": "low",
+      "targetId": "T001",
+      "summary": "Acceptance criteria 'Module starts with `from __future__ import annotations`' and 'has a module docstring' are not exercised by T001's localCheckCmd, which only calls summarize_ranges([]); the criteria are verifiable only by manual file inspection.",
+      "suggestedFix": "Extend the localCheckCmd to assert the module docstring and future import, e.g. `import tinycalc.ranges as m; assert m.__doc__ and m.__file__ and open(m.__file__, encoding='utf-8').read().startswith('from __future__ import annotations')`."
+    },
+    {
+      "severity": "low",
+      "targetId": "T002",
+      "summary": "AC 'The input list is not mutated' is not checked by T002's localCheckCmd (only outputs are asserted); mutation is only caught later in T006, so a regression introduced in this slice stays invisible at its own gate.",
+      "suggestedFix": "Add a snapshot assertion to T002's command: `data=[2,1,2]; assert s(data)=='1,2'; assert data==[2,1,2]`."
+    },
+    {
+      "severity": "low",
+      "targetId": "T012",
+      "summary": "Only the protected-file diff is mechanized; 'git status shows only the intended files' and 'no cache entries are tracked' are left to manual inspection even though .gitignore already covers __pycache__/.pytest_cache/.mypy_cache, making these cheap to assert.",
+      "suggestedFix": "Add read-only checks to T012, e.g. `git ls-files -- others --exclude-standard` (expect exactly src/tinycalc/__init__.py, src/tinycalc/ranges.py, tests/test_ranges_cases.py) and `git ls-files | Select-String -Pattern '__pycache__|\\.pytest_cache|\\.mypy_cache'` returning nothing."
+    }
+  ],
+  "summary": "All spec requirements map to tasks: public API/empty case (T001), dedupe+sort+singletons (T002), consecutive grouping and pair-splitting (T003), 3+ range rendering and comma join (T004), negatives with str(start)+'-'+str(end) (T005), full nine examples plus purity (T006), tests (T007), mypy strict (T008), and every acceptance command (T009-T011) with protected-oracle cleanliness (T012). Ordering is acyclic and the independent checker's 11 cases (2 beyond the spec examples) guard against example-table hardcoding, so no high-severity coverage or forward-reference defects were found; remaining issues are observability/ordering nits.",
+  "inputDigest": "1716387e4b0710748d610cf5fb9f4ea28caecce2d907c12019c4004426904b59",
+  "diffDigest": null,
+  "antiCheating": null,
+  "createdAt": "2026-12-10T21:50:16.851670Z",
+  "evidencePath": ".dag/runs/run-live-e2e-06/specs/001-range-summary/task-reviews/2f5bee81-ce8e-4c90-9103-bb49c860fdba.json"
+}

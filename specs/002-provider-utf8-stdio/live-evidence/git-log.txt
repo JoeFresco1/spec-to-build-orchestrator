@@ -1,0 +1,9 @@
+*   9658f00 (HEAD -> integration/run-live-e2e-04) merge spec 001-range-summary
+|\  
+| * 62e033b (spec/001-range-summary) task t05: Add supplementary example coverage tests
+| * 326a115 task t04: Render runs: singles, non-range pairs, and start-end ranges
+| * d8fbe57 task t03: Group normalized values into consecutive runs
+| * 6a93881 task t02: Deduplicate, sort ascending, and render single values
+| * 1b84556 task t01: Create tinycalc package and ranges module skeleton
+|/  
+* b0087b7 (main) initial live e2e fixture

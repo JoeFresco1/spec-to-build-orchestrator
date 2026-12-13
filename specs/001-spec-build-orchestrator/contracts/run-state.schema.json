@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spec-to-build-orchestrator.local/contracts/run-state.schema.json",
+  "title": "RunState",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "runId",
+    "runStatus",
+    "createdAt",
+    "updatedAt",
+    "baseCommitSha",
+    "baseBranch",
+    "integrationBranch",
+    "integrationHead",
+    "graphDigest",
+    "configDigest",
+    "specs",
+    "finalE2eFixUsed",
+    "lastEventSeq"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "runId": {
+      "type": "string",
+      "pattern": "^run-[A-Za-z0-9._-]+$",
+      "maxLength": 68
+    },
+    "runStatus": {
+      "enum": ["planned", "running", "halted", "completed", "failed"]
+    },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "updatedAt": { "type": "string", "format": "date-time" },
+    "baseCommitSha": { "$ref": "#/$defs/sha" },
+    "baseBranch": { "type": "string", "minLength": 1 },
+    "integrationBranch": { "type": "string", "minLength": 1 },
+    "integrationHead": { "$ref": "#/$defs/sha" },
+    "graphDigest": { "$ref": "#/$defs/digest" },
+    "configDigest": { "$ref": "#/$defs/digest" },
+    "specs": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 60,
+      "items": { "$ref": "#/$defs/specNode" }
+    },
+    "finalE2eFixUsed": { "type": "integer", "minimum": 0, "maximum": 1 },
+    "finalFixBranch": { "type": ["string", "null"] },
+    "haltReason": { "type": ["string", "null"] },
+    "unresolvedOperationId": { "type": ["string", "null"] },
+    "lastEventSeq": { "type": "integer", "minimum": 0 }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "runStatus": { "const": "halted" } }, "required": ["runStatus"] },
+      "then": { "required": ["haltReason"], "properties": { "haltReason": { "type": "string", "minLength": 1 } } }
+    }
+  ],
+  "$defs": {
+    "sha": { "type": "string", "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$" },
+    "digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "specNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "specDir",
+        "specDigest",
+        "dependsOn",
+        "status",
+        "tier1FixesUsed",
+        "tier2RebuildsUsed",
+        "taskPlanRevision",
+        "createdAt",
+        "updatedAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+          "maxLength": 128
+        },
+        "specDir": {
+          "type": "string",
+          "pattern": "^(?![A-Za-z]:/)(?!/)(?!.*(^|/)\\.\\.(/|$))[^\\\\]+$",
+          "minLength": 1
+        },
+        "specDigest": { "$ref": "#/$defs/digest" },
+        "dependsOn": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "status": {
+          "enum": ["pending", "running", "done", "blocked", "failed"]
+        },
+        "commitSha": { "oneOf": [{ "$ref": "#/$defs/sha" }, { "type": "null" }] },
+        "mergeCommitSha": { "oneOf": [{ "$ref": "#/$defs/sha" }, { "type": "null" }] },
+        "parkedBranch": { "type": ["string", "null"] },
+        "blockedBy": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "blockingCause": { "type": ["string", "null"] },
+        "regressionTests": {
+          "type": "object",
+          "propertyNames": { "pattern": "^(?:\\w+(\\.\\w+){2,}|(?:[\\w-]+/)*[\\w-]+\\.py(?:::\\w+)+)$" },
+          "additionalProperties": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+        },
+        "postMortemPath": { "type": ["string", "null"] },
+        "tier1FixesUsed": { "type": "integer", "minimum": 0, "maximum": 2 },
+        "tier2RebuildsUsed": { "type": "integer", "minimum": 0, "maximum": 1 },
+        "taskPlanRevision": { "type": "integer", "minimum": 0 },
+        "lastPassingCommitSha": { "oneOf": [{ "$ref": "#/$defs/sha" }, { "type": "null" }] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "status": { "const": "done" } }, "required": ["status"] },
+          "then": { "required": ["commitSha", "mergeCommitSha"] }
+        },
+        {
+          "if": { "properties": { "status": { "const": "blocked" } }, "required": ["status"] },
+          "then": {
+            "required": ["blockedBy", "blockingCause"],
+            "properties": {
+              "blockedBy": { "minItems": 1 },
+              "blockingCause": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "status": { "const": "failed" } }, "required": ["status"] },
+          "then": { "required": ["parkedBranch", "blockingCause"] }
+        }
+      ]
+    }
+  }
+}

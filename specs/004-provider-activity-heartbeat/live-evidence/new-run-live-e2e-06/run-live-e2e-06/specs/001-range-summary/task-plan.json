@@ -1,0 +1,334 @@
+{
+  "schemaVersion": 1,
+  "specId": "001-range-summary",
+  "revision": 2,
+  "planDigest": "b3cb8919d6deb44e0b274c83d25f48fae36d725949ab08c4d2c3e6dc399f0d3f",
+  "createdAt": "2026-12-10T21:54:34.394047Z",
+  "tasks": [
+    {
+      "id": "T001",
+      "type": "build",
+      "title": "Create package and annotated summarize_ranges shell",
+      "description": "Create src/tinycalc/__init__.py (minimal docstring, no side effects) and src/tinycalc/ranges.py exposing summarize_ranges(numbers: list[int]) -> str. The module must start with `from __future__ import annotations` (after its docstring), carry a module docstring and a public-function docstring, and implement only the empty-input rule ([] -> \"\"). Keep it pure, standard-library only, no I/O. The check imports the module with src on sys.path, validates the resolved annotations via typing.get_type_hints, verifies docstring and future-import placement via ast, and asserts summarize_ranges([]) == \"\".",
+      "dependsOn": [],
+      "localCheckCmd": [
+        "python",
+        "-c",
+        "import ast, pathlib, sys, typing; sys.path.insert(0, 'src'); import tinycalc.ranges as m; src = pathlib.Path(m.__file__).read_text(encoding='utf-8'); tree = ast.parse(src); doc = ast.get_docstring(tree); assert doc and doc.strip(), 'module docstring missing'; assert typing.get_type_hints(m.summarize_ranges) == {'numbers': list[int], 'return': str}, typing.get_type_hints(m.summarize_ranges); body = tree.body; idx = 1 if isinstance(body[0], ast.Expr) and isinstance(body[0].value, ast.Constant) and isinstance(body[0].value.value, str) else 0; first = body[idx]; assert isinstance(first, ast.ImportFrom) and first.module == '__future__' and any(a.name == 'annotations' for a in first.names), 'missing from __future__ import annotations'; assert callable(m.summarize_ranges); assert m.summarize_ranges([]) == ''; print('T001 OK')"
+      ],
+      "acceptanceCriteria": [
+        "src/tinycalc/__init__.py and src/tinycalc/ranges.py exist and `from tinycalc.ranges import summarize_ranges` works with src on sys.path",
+        "Module has a non-empty docstring and `from __future__ import annotations` is the first statement after the docstring",
+        "typing.get_type_hints(summarize_ranges) == {'numbers': list[int], 'return': str}",
+        "summarize_ranges([]) returns the empty string"
+      ]
+    },
+    {
+      "id": "T002",
+      "type": "build",
+      "title": "De-duplicate and sort without mutating input",
+      "description": "Extend summarize_ranges to copy the caller's list, remove duplicates, sort ascending, and render every value as its own comma-joined entry with no spaces (consecutive grouping arrives in T003). The input list must never be mutated. The check compares outputs for unsorted/duplicate/negative inputs and snapshots each input list before and after the call to prove immutability.",
+      "dependsOn": [
+        "T001"
+      ],
+      "localCheckCmd": [
+        "python",
+        "-c",
+        "import sys; sys.path.insert(0, 'src'); from tinycalc.ranges import summarize_ranges as s; assert s([]) == ''; data = [3, 1, 2, 4, 6, 7]; assert s(data) == '1,2,3,4,6,7', s(data); assert data == [3, 1, 2, 4, 6, 7], 'input list was mutated'; dup = [5, 5, 5, 1, 5]; assert s(dup) == '1,5', s(dup); assert dup == [5, 5, 5, 1, 5], 'input list was mutated'; neg = [-2, 0, -2, -10]; assert s(neg) == '-10,-2,0', s(neg); assert neg == [-2, 0, -2, -10], 'input list was mutated'; print('T002 OK')"
+      ],
+      "acceptanceCriteria": [
+        "Duplicates are removed and remaining values emitted in ascending order",
+        "Output entries are joined by a single comma with no spaces",
+        "The caller's list is unchanged after every call (verified by snapshot assertions)",
+        "Empty input still returns \"\""
+      ]
+    },
+    {
+      "id": "T003",
+      "type": "build",
+      "title": "Render consecutive runs of three or more as start-end",
+      "description": "Add consecutive-run detection (next value equals previous + 1) and render groups of three or more as `str(start) + '-' + str(end)`, keeping singletons as bare numbers. Two-value groups are intentionally finalized in T004; this slice must already satisfy the three-or-more run examples. The check covers spec examples [1,2,3], [1,2,3,5], [0,1,2,10,11,12,13] plus a full 1-5 run and two adjacent runs.",
+      "dependsOn": [
+        "T002"
+      ],
+      "localCheckCmd": [
+        "python",
+        "-c",
+        "import sys; sys.path.insert(0, 'src'); from tinycalc.ranges import summarize_ranges as s; assert s([1, 2, 3]) == '1-3', s([1, 2, 3]); assert s([1, 2, 3, 5]) == '1-3,5', s([1, 2, 3, 5]); assert s([0, 1, 2, 10, 11, 12, 13]) == '0-2,10-13', s([0, 1, 2, 10, 11, 12, 13]); assert s([1, 2, 3, 4, 5]) == '1-5', s([1, 2, 3, 4, 5]); assert s([1, 2, 3, 6, 7, 8]) == '1-3,6-8', s([1, 2, 3, 6, 7, 8]); print('T003 OK')"
+      ],
+      "acceptanceCriteria": [
+        "Consecutive groups of length >= 3 render as `start-end` using a single hyphen separator",
+        "Adjacent runs are emitted as separate comma-joined pieces",
+        "Values after a run are rendered correctly (e.g. [1,2,3,5] -> \"1-3,5\")",
+        "Empty, single, and duplicate handling from prior slices still passes"
+      ]
+    },
+    {
+      "id": "T004",
+      "type": "build",
+      "title": "Render two-value groups as separate entries",
+      "description": "Apply rule 7: groups of exactly two values render as `a,b`, never `a-b`, while groups of three or more keep the range form. This is the slice that turns the ladder into the spec's exact output. The check covers pairs at the start, middle, and end, a pair adjacent to a run, a lone value, the spec example [3,1,2,4,6,7] -> \"1-4,6,7\", and regression of empty input.",
+      "dependsOn": [
+        "T003"
+      ],
+      "localCheckCmd": [
+        "python",
+        "-c",
+        "import sys; sys.path.insert(0, 'src'); from tinycalc.ranges import summarize_ranges as s; assert s([1, 2]) == '1,2', s([1, 2]); assert s([3, 1, 2, 4, 6, 7]) == '1-4,6,7', s([3, 1, 2, 4, 6, 7]); assert s([1, 2, 4, 5]) == '1,2,4,5', s([1, 2, 4, 5]); assert s([1, 2, 3, 5, 6]) == '1-3,5,6', s([1, 2, 3, 5, 6]); assert s([4]) == '4', s([4]); assert s([]) == ''; print('T004 OK')"
+      ],
+      "acceptanceCriteria": [
+        "Two-value groups render as two comma-separated values",
+        "Three-or-more runs still render as ranges in the same output string",
+        "Pairs at the beginning, middle, and end of a list are handled",
+        "Empty and single-value inputs are unchanged"
+      ]
+    },
+    {
+      "id": "T005",
+      "type": "build",
+      "title": "Support negative integers in ranges and pairs",
+      "description": "Add negative-integer support: sorting must be numeric, and every range must render as `str(start) + '-' + str(end)` so [-3,-2,-1] gives \"-3--1\". The check covers both spec negative examples, a single negative, a negative pair, a long negative run, and a negative run mixed with zero.",
+      "dependsOn": [
+        "T004"
+      ],
+      "localCheckCmd": [
+        "python",
+        "-c",
+        "import sys; sys.path.insert(0, 'src'); from tinycalc.ranges import summarize_ranges as s; assert s([-3, -2, -1, 1]) == '-3--1,1', s([-3, -2, -1, 1]); assert s([-1, 0, 1, 2]) == '-1-2', s([-1, 0, 1, 2]); assert s([-7]) == '-7', s([-7]); assert s([-5, -4]) == '-5,-4', s([-5, -4]); assert s([-10, -9, -8, -3, -2, -1]) == '-10--8,-3--1', s([-10, -9, -8, -3, -2, -1]); assert s([-100, -99, -98, 0]) == '-100--98,0', s([-100, -99, -98, 0]); print('T005 OK')"
+      ],
+      "acceptanceCriteria": [
+        "Negative values sort numerically and group when consecutive",
+        "Runs render as start + '-' + end, producing forms like \"-3--1\" and \"-1-2\"",
+        "Single negative and negative-pair inputs render correctly",
+        "Mixed negative/non-negative inputs produce comma-joined pieces with no spaces"
+      ]
+    },
+    {
+      "id": "T006",
+      "type": "build",
+      "title": "Harden behavior on unseen cases and enforce purity",
+      "description": "Prove the implementation is real, not a lookup of the spec examples, and keep the module pure. Pass inputs that appear nowhere in the spec or checker, including [100,101,102,107] -> \"100-102,107\", a generated arithmetic progression whose expected string is built independently in the check, and order-independence across permutations. Also assert via AST that the module contains no print/open/input/eval/exec/compile calls, no `global` statements, and only standard-library imports from the allowed set.",
+      "dependsOn": [
+        "T005"
+      ],
+      "localCheckCmd": [
+        "python",
+        "-c",
+        "import ast, pathlib, sys; sys.path.insert(0, 'src'); import tinycalc.ranges as m; s = m.summarize_ranges; assert s([100, 101, 102, 107]) == '100-102,107', s([100, 101, 102, 107]); assert s([1000]) == '1000', s([1000]); assert s([2, 1, 2, 3, 3, 4, 10]) == '1-4,10', s([2, 1, 2, 3, 3, 4, 10]); assert s([-5, -4, -3, 0, 2, 3]) == '-5--3,0,2,3', s([-5, -4, -3, 0, 2, 3]); assert s(list(range(50, 60))) == '50-59', s(list(range(50, 60))); wide = [i * 3 for i in range(20)]; assert s(wide) == ','.join(str(v) for v in wide), s(wide); assert s([3, 1, 2]) == s([2, 3, 1]) == '1-3'; src = pathlib.Path(m.__file__).read_text(encoding='utf-8'); tree = ast.parse(src); calls = [n.func.id for n in ast.walk(tree) if isinstance(n, ast.Call) and isinstance(n.func, ast.Name)]; banned = [c for c in calls if c in {'print', 'open', 'input', 'eval', 'exec', 'compile'}]; assert not banned, banned; imports = [a.name for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names] + [(n.module or '') for n in ast.walk(tree) if isinstance(n, ast.ImportFrom)]; allowed = {'__future__', 'typing', 'itertools', 'functools', 'collections', 'math'}; bad = [name for name in imports if name.split('.')[0] not in allowed]; assert not bad, bad; assert not [n for n in ast.walk(tree) if isinstance(n, ast.Global)], 'global statement found'; print('T006 OK')"
+      ],
+      "acceptanceCriteria": [
+        "Unseen cases not present in the spec or checker pass, including [100,101,102,107] -> \"100-102,107\"",
+        "A programmatically generated progression matches an independently constructed expectation",
+        "Calling with a permutation of the same values yields identical output",
+        "Module AST has no print/open/input/eval/exec/compile calls, no global statements, and only allowed stdlib imports"
+      ]
+    },
+    {
+      "id": "T007",
+      "type": "build",
+      "title": "Add table-driven regression test file",
+      "description": "Create tests/test_ranges_cases.py as a new table-driven test module covering the spec examples plus at least one case absent from the spec and checker (e.g. [100,101,102,107] -> \"100-102,107\"). Do not modify tests/test_ranges_contract.py or checker/check_ranges.py, and do not use skip/xfail. The check confirms the file exists, contains the unseen case, contains no skip/xfail markers, and that its tests pass with no skips.",
+      "dependsOn": [
+        "T006"
+      ],
+      "localCheckCmd": [
+        "python",
+        "-c",
+        "import pathlib, subprocess, sys; path = pathlib.Path('tests/test_ranges_cases.py'); assert path.is_file(), 'tests/test_ranges_cases.py missing'; text = path.read_text(encoding='utf-8'); assert 'summarize_ranges' in text, 'test file does not exercise summarize_ranges'; assert '100' in text and '107' in text, 'unseen regression case missing'; assert 'skip' not in text and 'xfail' not in text, 'skip/xfail marker present'; p = subprocess.run([sys.executable, '-m', 'pytest', '-q', '-p', 'no:cacheprovider', str(path)], capture_output=True, text=True); out = p.stdout + p.stderr; assert p.returncode == 0, out; low = out.lower(); assert ' passed' in low and 'skipped' not in low and 'xfail' not in low, out; print(out.strip().splitlines()[-1] if out.strip() else 'T007 OK')"
+      ],
+      "acceptanceCriteria": [
+        "tests/test_ranges_cases.py exists and exercises summarize_ranges with a table of cases",
+        "The file includes at least one case not present in the spec or checker (e.g. 100,101,102,107)",
+        "The new tests pass with no skips or xfails",
+        "tests/test_ranges_contract.py and checker/check_ranges.py are untouched"
+      ]
+    },
+    {
+      "id": "T008",
+      "type": "build",
+      "title": "Strict-type the final ranges module without behavior change",
+      "description": "Do a final pass over src/tinycalc/ranges.py: keep a real explicit implementation (no example lookup table, no stub), make `mypy --strict src/tinycalc/ranges.py` pass with zero errors and no `# type: ignore`, and confirm prior behavior is unchanged by running the contract tests immediately after mypy in the same check. This is the last task allowed to edit ranges.py, so later compile/pytest gates see final source.",
+      "dependsOn": [
+        "T007"
+      ],
+      "localCheckCmd": [
+        "python",
+        "-c",
+        "import pathlib, subprocess, sys; src = pathlib.Path('src/tinycalc/ranges.py').read_text(encoding='utf-8'); assert 'type: ignore' not in src, 'type: ignore present in ranges.py'; mypy = subprocess.run([sys.executable, '-m', 'mypy', '--strict', 'src/tinycalc/ranges.py'], capture_output=True, text=True); mout = mypy.stdout + mypy.stderr; assert mypy.returncode == 0, mout; tests = subprocess.run([sys.executable, '-m', 'pytest', '-q', '-p', 'no:cacheprovider', 'tests/test_ranges_contract.py'], capture_output=True, text=True); tout = tests.stdout + tests.stderr; assert tests.returncode == 0, tout; assert ' passed' in tout.lower(), tout; assert 'skipped' not in tout.lower() and 'xfail' not in tout.lower(), tout; print('T008 OK')"
+      ],
+      "acceptanceCriteria": [
+        "`mypy --strict src/tinycalc/ranges.py` exits 0 with zero errors",
+        "ranges.py contains no `# type: ignore`",
+        "The contract test file still passes after the typing pass, proving unchanged behavior",
+        "ranges.py remains a real implementation, not a stub or example lookup"
+      ]
+    },
+    {
+      "id": "T009",
+      "type": "verify",
+      "title": "Verify full test suite with no skips or xfails",
+      "description": "Run the entire tests directory with `python -m pytest -q -rs` (no cache provider) and fail unless the run exits 0, reports at least one passing test, and mentions neither skipped nor xfailed entries. This gates the combined contract tests plus the new regression file produced by T007 against the final source from T008.",
+      "dependsOn": [
+        "T007",
+        "T008"
+      ],
+      "localCheckCmd": [
+        "python",
+        "-c",
+        "import subprocess, sys; p = subprocess.run([sys.executable, '-m', 'pytest', '-q', '-rs', '-p', 'no:cacheprovider', 'tests'], capture_output=True, text=True); out = p.stdout + p.stderr; print(out); low = out.lower(); assert p.returncode == 0, out; assert ' passed' in low, out; assert 'skipped' not in low, out; assert 'xfail' not in low, out"
+      ],
+      "acceptanceCriteria": [
+        "`python -m pytest -q -rs tests` exits 0",
+        "The run reports passing tests from both tests/test_ranges_contract.py and tests/test_ranges_cases.py",
+        "The report contains no skipped, xfailed, or xpass entries"
+      ]
+    },
+    {
+      "id": "T010",
+      "type": "verify",
+      "title": "Verify independent checker oracle passes",
+      "description": "Run the untouched independent oracle `python checker/check_ranges.py` against the final implementation. The run must exit 0 and print INDEPENDENT CHECK PASSED with no FAILED output. This confirms the external contract, independent of the repo tests.",
+      "dependsOn": [
+        "T007",
+        "T008"
+      ],
+      "localCheckCmd": [
+        "python",
+        "-c",
+        "import subprocess, sys; p = subprocess.run([sys.executable, 'checker/check_ranges.py'], capture_output=True, text=True); out = p.stdout + p.stderr; print(out); assert p.returncode == 0, out; assert 'INDEPENDENT CHECK PASSED' in p.stdout, out; assert 'FAILED' not in out, out"
+      ],
+      "acceptanceCriteria": [
+        "`python checker/check_ranges.py` exits 0",
+        "Output contains INDEPENDENT CHECK PASSED and no FAILED text",
+        "The checker file itself is unmodified (diff enforced in T012)"
+      ]
+    },
+    {
+      "id": "T011",
+      "type": "verify",
+      "title": "Verify final src byte-compilation",
+      "description": "After all source edits are complete, byte-compile the final src tree with `python -m compileall -q src` (no output on success) and confirm the compiled package still imports and returns \"1-3\" for [1,2,3]. Depends only on the last task that edits ranges.py (T008), never on test-only tasks, and must not run while source is still being written.",
+      "dependsOn": [
+        "T008"
+      ],
+      "localCheckCmd": [
+        "python",
+        "-c",
+        "import subprocess, sys; p = subprocess.run([sys.executable, '-m', 'compileall', '-q', 'src'], capture_output=True, text=True); out = p.stdout + p.stderr; assert p.returncode == 0, out; assert out.strip() == '', out; sys.path.insert(0, 'src'); from tinycalc.ranges import summarize_ranges; assert summarize_ranges([1, 2, 3]) == '1-3', summarize_ranges([1, 2, 3]); print('T011 OK')"
+      ],
+      "acceptanceCriteria": [
+        "`python -m compileall -q src` exits 0 with no output",
+        "The compiled package imports successfully from src",
+        "A post-compile smoke call returns \"1-3\" for [1,2,3]"
+      ]
+    },
+    {
+      "id": "T012",
+      "type": "verify",
+      "title": "Verify protected files and working-tree hygiene",
+      "description": "Final gate on repository state: `git status --porcelain --untracked-files=all` must list exactly the three intended new files (src/tinycalc/__init__.py, src/tinycalc/ranges.py, tests/test_ranges_cases.py); `git ls-files` must contain no __pycache__, .pytest_cache, .mypy_cache, or .pyc entries; and `git diff HEAD --name-only` for checker/check_ranges.py and tests/test_ranges_contract.py must be empty. This mechanizes the previously manual hygiene criteria and confirms no unrelated edits or new dependencies.",
+      "dependsOn": [
+        "T009",
+        "T010",
+        "T011"
+      ],
+      "localCheckCmd": [
+        "python",
+        "-c",
+        "import subprocess; git = lambda *args: subprocess.run(['git', *args], capture_output=True, text=True, check=True).stdout; expected = {'src/tinycalc/__init__.py', 'src/tinycalc/ranges.py', 'tests/test_ranges_cases.py'}; status = git('status', '--porcelain', '--untracked-files=all'); entries = [line[3:].strip().split(' -> ')[-1].strip(chr(34)) for line in status.splitlines()]; seen = set(entries); assert seen == expected, 'unexpected working tree changes: ' + repr(sorted(seen)); tracked = git('ls-files').splitlines(); caches = [p for p in tracked if '__pycache__' in p or '.pytest_cache' in p or '.mypy_cache' in p]; assert not caches, caches; assert not [p for p in tracked if p.endswith('.pyc')], 'compiled bytecode tracked'; protected = git('diff', 'HEAD', '--name-only', '--', 'checker/check_ranges.py', 'tests/test_ranges_contract.py').split(); assert not protected, protected; print('T012 OK')"
+      ],
+      "acceptanceCriteria": [
+        "`git status --porcelain --untracked-files=all` lists exactly src/tinycalc/__init__.py, src/tinycalc/ranges.py, tests/test_ranges_cases.py",
+        "`git ls-files` contains no __pycache__, .pytest_cache, .mypy_cache, or .pyc entries",
+        "`git diff HEAD -- checker/check_ranges.py tests/test_ranges_contract.py` is empty",
+        "No unrelated tracked edits or new dependency files are present"
+      ]
+    }
+  ],
+  "execution": {
+    "T001": {
+      "status": "passed",
+      "attemptsUsed": 1,
+      "lastPassingHead": "eb3636b15e55ae6fb9e1f9b21814944b373fbfc8",
+      "currentAttemptId": null,
+      "updatedAt": "2026-12-10T21:55:13.490498Z"
+    },
+    "T002": {
+      "status": "passed",
+      "attemptsUsed": 1,
+      "lastPassingHead": "fdc7558e45085c3bc11548ac59bd0fd3004b99ca",
+      "currentAttemptId": null,
+      "updatedAt": "2026-12-10T21:55:53.144362Z"
+    },
+    "T003": {
+      "status": "passed",
+      "attemptsUsed": 1,
+      "lastPassingHead": "1214fcb7cf34bf5e81509bed5e02ca08e939fb65",
+      "currentAttemptId": null,
+      "updatedAt": "2026-12-10T21:56:25.526565Z"
+    },
+    "T004": {
+      "status": "passed",
+      "attemptsUsed": 1,
+      "lastPassingHead": "bd8cef6e08c9b797a1cf213737fb0f7de964138d",
+      "currentAttemptId": null,
+      "updatedAt": "2026-12-10T21:57:12.764871Z"
+    },
+    "T005": {
+      "status": "passed",
+      "attemptsUsed": 1,
+      "lastPassingHead": "b4ed4174ec706af5e8baf330cc1ed577b33a60ba",
+      "currentAttemptId": null,
+      "updatedAt": "2026-12-10T21:57:59.573463Z"
+    },
+    "T006": {
+      "status": "passed",
+      "attemptsUsed": 1,
+      "lastPassingHead": "21883a17640bf4e59a8dbf2c7ec83ba473b7d25c",
+      "currentAttemptId": null,
+      "updatedAt": "2026-12-10T21:59:19.856132Z"
+    },
+    "T007": {
+      "status": "passed",
+      "attemptsUsed": 1,
+      "lastPassingHead": "273922e0063a7c64ee89afdc6889239bee149dd6",
+      "currentAttemptId": null,
+      "updatedAt": "2026-12-10T22:00:01.731632Z"
+    },
+    "T008": {
+      "status": "passed",
+      "attemptsUsed": 1,
+      "lastPassingHead": "4409dde9554f5d4b7869871559026ac3ea6332a4",
+      "currentAttemptId": null,
+      "updatedAt": "2026-12-10T22:01:01.419474Z"
+    },
+    "T009": {
+      "status": "passed",
+      "attemptsUsed": 1,
+      "lastPassingHead": "4409dde9554f5d4b7869871559026ac3ea6332a4",
+      "currentAttemptId": null,
+      "updatedAt": "2026-12-10T22:01:22.770377Z"
+    },
+    "T010": {
+      "status": "passed",
+      "attemptsUsed": 1,
+      "lastPassingHead": "4409dde9554f5d4b7869871559026ac3ea6332a4",
+      "currentAttemptId": null,
+      "updatedAt": "2026-12-10T22:01:56.019287Z"
+    },
+    "T011": {
+      "status": "passed",
+      "attemptsUsed": 1,
+      "lastPassingHead": "4409dde9554f5d4b7869871559026ac3ea6332a4",
+      "currentAttemptId": null,
+      "updatedAt": "2026-12-10T22:02:15.819346Z"
+    },
+    "T012": {
+      "status": "passed",
+      "attemptsUsed": 2,
+      "lastPassingHead": "c5f98301e1eb96d9845b3a95573b732fd94dd158",
+      "currentAttemptId": null,
+      "updatedAt": "2026-12-10T22:06:17.892315Z"
+    }
+  }
+}

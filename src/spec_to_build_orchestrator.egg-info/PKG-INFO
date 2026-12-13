@@ -1,0 +1,46 @@
+Metadata-Version: 2.4
+Name: spec-to-build-orchestrator
+Version: 0.1.0
+Summary: Deterministic two-level JIT spec-to-build orchestrator
+License: MIT
+Requires-Python: >=3.12
+Description-Content-Type: text/markdown
+License-File: LICENSE
+Requires-Dist: pydantic<3,>=2.7
+Requires-Dist: psutil<8,>=5.9
+Provides-Extra: dev
+Requires-Dist: pytest<10,>=8; extra == "dev"
+Requires-Dist: pytest-timeout>=2.3; extra == "dev"
+Requires-Dist: ruff>=0.6; extra == "dev"
+Requires-Dist: mypy>=1.10; extra == "dev"
+Dynamic: license-file
+
+# Spec to Build Orchestrator
+
+A Python orchestrator that builds software from Spec Kit feature specifications using a two-level, just-in-time DAG workflow.
+
+## Project guidance
+
+- [Engineering guardrails](agent_rules_engineering_guardrails.md)
+- [V2 architecture and phased plan](v2_architecture_handoff_brief.md)
+- [Schemas and LLM role contracts](v2_data_schemas_llm_role_contracts.md)
+- [Architecture diagram](mermaid%20diagram.md.txt)
+- [Project constitution](.specify/memory/constitution.md)
+
+## Spec-driven workflow
+
+Spec Kit is initialized for Codex. The project workflows and templates are in `.specify/`, and project skills are in `.agents/skills/`.
+
+1. Create a feature specification with `$speckit-specify`.
+2. Create its implementation plan with `$speckit-plan`.
+3. Generate tasks with `$speckit-tasks`.
+4. Review the artifacts, then implement with `$speckit-implement`.
+
+## Current state
+
+This repository contains the v2 architecture and project tooling; implementation has not started. Runtime dependencies and build scripts should be selected in the first implementation plan.
+
+## Local checks
+
+- `specify check` verifies Spec Kit's available integrations.
+- `codegraph status` reports the local CodeGraph index.

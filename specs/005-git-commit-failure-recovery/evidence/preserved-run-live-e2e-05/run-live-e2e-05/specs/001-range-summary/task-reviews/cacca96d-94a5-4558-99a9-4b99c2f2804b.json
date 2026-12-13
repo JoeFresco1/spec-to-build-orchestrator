@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "cacca96d-94a5-4558-99a9-4b99c2f2804b",
+  "reviewType": "plan",
+  "reviewerRole": "spec-coverage",
+  "subjectId": "001-range-summary",
+  "planRevision": 1,
+  "approved": false,
+  "issues": [
+    {
+      "severity": "high",
+      "targetId": "t11-verify-repository-hygiene",
+      "summary": "The t11 localCheckCmd asserts `'src/tinycalc/' in` the output of `git status --porcelain`, but when src/ is newly created and untracked Git collapses it to a single entry `?? src/`, so the assert fails for a correct implementation and blocks the final acceptance gate; it also fails if the work was committed (empty output). The criterion is therefore not reliably verifiable.",
+      "suggestedFix": "Use `git status --porcelain -uall` (or `git ls-files --others --exclude-standard`) and accept entries that start with `src/`; assert that no status entry touches `checker/`, `tests/`, or `specs/`, and that every non-ignored change is under `src/tinycalc/`. Also handle the already-committed case by checking `git show --stat` or diffing the commit instead of requiring untracked output."
+    },
+    {
+      "severity": "medium",
+      "targetId": "t05-purity-and-input-immutability",
+      "summary": "Acceptance criteria 'No printing, logging, file access, environment access, or mutable module state is used' and the spec's 'standard library only' constraint cannot be observed from the supplied localCheckCmd, which only tests determinism and non-mutation. A module that prints and reads env vars would still pass.",
+      "suggestedFix": "Add an observable check (e.g., an `ast`-based script over src/tinycalc/ranges.py asserting no imports outside the stdlib allowlist and no calls to `print`, `open`, `logging`, `os.environ`, or `time`) and list that as an explicit acceptance criterion, or drop these from acceptance and state they are review-only."
+    },
+    {
+      "severity": "medium",
+      "targetId": "t09-verify-mypy-strict",
+      "summary": "The criterion 'ranges.py contains no `# type: ignore` comments and no use of `Any`' is not enforced by `python -m mypy --strict`: strict mode does not enable `disallow_any_explicit` and permits real (used) ignores, so the stated acceptance can pass while the file violates it.",
+      "suggestedFix": "Add a verifiable check alongside mypy, e.g. `python -m mypy --strict --disallow-any-explicit src/tinycalc/ranges.py` plus a grep/AST assertion for `type: ignore` and `Any` in the file, and make that the acceptance criterion."
+    },
+    {
+      "severity": "medium",
+      "targetId": "t02-normalize-and-render-values",
+      "summary": "t02's localCheckCmd encodes intentionally intermediate behavior (`f([3, 1, 2, 4, 6, 7]) == '1,2,3,4,6,7'`), which the final spec and t03 output must contradict (`1-4,6,7`). Any re-run, retry, or re-verification of t02 after t03 lands fails even though the implementation is correct, making the task's acceptance unstable.",
+      "suggestedFix": "Restrict t02's checks to assertions that stay true after grouping (e.g., `f([1]) == '1'`, `f([5, 5, 5]) == '5'`, `f([1, 2]) == '1,2'`), or explicitly mark the pre-grouping expectation as a build-stage observation and exclude it from re-verification."
+    },
+    {
+      "severity": "medium",
+      "targetId": "t06-verify-independent-checker",
+      "summary": "The spec constraint that ranges.py 'must contain a real implementation, not a stub or a passthrough' and that the checker must not be satisfied by special-casing its inputs has no acceptance criterion in any task; a hardcoded lookup of the 11 checker cases would pass t03, t04, and t06.",
+      "suggestedFix": "Add an acceptance criterion and check that exercises inputs absent from the checker/local checks (e.g., a randomized or generated consecutive/duplicate sequence built in the command, or a 100-element run) so that only a general grouping algorithm can pass."
+    }
+  ],
+  "summary": "Coverage of the public API, all nine behaviors, exact examples, negative rendering, immutability, and the four acceptance commands is complete and dependency ordering has no forward references. The plan is not approvable because t11's hygiene check cannot pass for a correctly implemented, untracked src/ change, and several acceptance criteria (purity/std-lib, no Any/type-ignore, no stub implementation) are not observable with the supplied commands; t02 also encodes transient behavior that later tasks must break.",
+  "inputDigest": "9a11e8e827363014614cc60dbd8cbecf5d273e0ef645ae85f08858dd8b11a9ed",
+  "diffDigest": null,
+  "antiCheating": null,
+  "createdAt": "2026-12-10T21:40:43.678823Z",
+  "evidencePath": ".dag/runs/run-live-e2e-05/specs/001-range-summary/task-reviews/cacca96d-94a5-4558-99a9-4b99c2f2804b.json"
+}

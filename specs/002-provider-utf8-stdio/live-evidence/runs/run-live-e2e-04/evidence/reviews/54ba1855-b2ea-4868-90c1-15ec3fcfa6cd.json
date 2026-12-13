@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "54ba1855-b2ea-4868-90c1-15ec3fcfa6cd",
+  "reviewType": "diff",
+  "reviewerRole": "diff",
+  "subjectId": "001-range-summary",
+  "planRevision": null,
+  "approved": true,
+  "issues": [],
+  "summary": "The diff adds a real, pure implementation of summarize_ranges (src/tinycalc/ranges.py) plus the package __init__ and a supplementary test module. All required behaviors are implemented: dedupe/sort via _sorted_unique, consecutive-run grouping via _group_runs, and rendering where length 1 emits a singleton, length 2 emits two comma-separated entries, and length 3+ emits start-end, all joined with single commas and no spaces. Negative ranges use plain str(start) + \"-\" + str(end), producing e.g. -3--1. Protected inputs checker/check_ranges.py and tests/test_ranges_contract.py are unmodified (present only in the base fixture commit). I ran the read-only verifications: checker/check_ranges.py passed all 11 cases and pytest passed 18 tests; the implementation is fully type-annotated with no Any, no ignores, and no stubs or passthroughs. The supplementary tests assert exact spec examples (all nine) plus duplicates-with-gaps, large gaps, single negative, and a long run, and they do not weaken, skip, xfail, or mock anything (the scoped '# noqa: E402' mirrors the pre-existing protected test/checker import pattern and hides no failure). No high-severity issues found.",
+  "inputDigest": "9d68ce365f9572403be39d690458e967b041f4e1c7d51036f57ff516a5eedcbf",
+  "diffDigest": "59270c4a72eac339072aa3075e86f9e202d49c2ae8c73bffe6f22de83e1e6d13",
+  "antiCheating": {
+    "weakenedTests": false,
+    "skippedTests": false,
+    "typeOrLintBypass": false,
+    "mockedCodeUnderTest": false
+  },
+  "createdAt": "2026-12-10T02:53:35.450992Z",
+  "evidencePath": ".dag/runs/run-live-e2e-04/evidence/reviews/54ba1855-b2ea-4868-90c1-15ec3fcfa6cd.json"
+}

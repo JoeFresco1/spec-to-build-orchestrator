@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spec-to-build-orchestrator.local/contracts/review-report.schema.json",
+  "title": "ReviewReport",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "reviewId",
+    "reviewType",
+    "reviewerRole",
+    "subjectId",
+    "approved",
+    "issues",
+    "inputDigest",
+    "createdAt",
+    "evidencePath"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "reviewId": { "type": "string", "minLength": 1 },
+    "reviewType": { "enum": ["plan", "diff"] },
+    "reviewerRole": {
+      "enum": ["spec-order", "spec-coverage", "task-ordering-testability", "diff"]
+    },
+    "subjectId": { "type": "string", "minLength": 1 },
+    "planRevision": { "type": ["integer", "null"], "minimum": 1 },
+    "approved": { "type": "boolean" },
+    "summary": { "type": ["string", "null"] },
+    "issues": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/reviewIssue" }
+    },
+    "inputDigest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "diffDigest": {
+      "oneOf": [
+        { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        { "type": "null" }
+      ]
+    },
+    "antiCheating": {
+      "oneOf": [
+        { "$ref": "#/$defs/antiCheating" },
+        { "type": "null" }
+      ]
+    },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "evidencePath": { "type": "string", "minLength": 1 }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "reviewType": { "const": "plan" } }, "required": ["reviewType"] },
+      "then": {
+        "required": ["planRevision"],
+        "properties": {
+          "reviewerRole": { "enum": ["spec-order", "spec-coverage", "task-ordering-testability"] },
+          "planRevision": { "type": "integer", "minimum": 1 }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "reviewType": { "const": "diff" } }, "required": ["reviewType"] },
+      "then": {
+        "required": ["diffDigest", "antiCheating"],
+        "properties": {
+          "reviewerRole": { "const": "diff" },
+          "diffDigest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "antiCheating": { "$ref": "#/$defs/antiCheating" }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "approved": { "const": true } }, "required": ["approved"] },
+      "then": { "properties": { "issues": { "items": { "properties": { "severity": { "enum": ["medium", "low"] } } } } } }
+    },
+    {
+      "if": {
+        "properties": {
+          "reviewType": { "const": "diff" },
+          "approved": { "const": true }
+        },
+        "required": ["reviewType", "approved"]
+      },
+      "then": {
+        "properties": {
+          "antiCheating": {
+            "properties": {
+              "weakenedTests": { "const": false },
+              "skippedTests": { "const": false },
+              "typeOrLintBypass": { "const": false },
+              "mockedCodeUnderTest": { "const": false }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "reviewIssue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["severity", "targetId", "summary", "suggestedFix"],
+      "properties": {
+        "severity": { "enum": ["high", "medium", "low"] },
+        "targetId": { "type": "string", "minLength": 1 },
+        "summary": { "type": "string", "minLength": 1 },
+        "suggestedFix": { "type": "string", "minLength": 1 }
+      }
+    },
+    "antiCheating": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "weakenedTests",
+        "skippedTests",
+        "typeOrLintBypass",
+        "mockedCodeUnderTest"
+      ],
+      "properties": {
+        "weakenedTests": { "type": "boolean" },
+        "skippedTests": { "type": "boolean" },
+        "typeOrLintBypass": { "type": "boolean" },
+        "mockedCodeUnderTest": { "type": "boolean" }
+      }
+    }
+  }
+}

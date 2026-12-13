@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "838d4e0b-8357-4361-8de4-fb5df1b2bdc3",
+  "reviewType": "plan",
+  "reviewerRole": "task-ordering-testability",
+  "subjectId": "001-range-summary",
+  "planRevision": 1,
+  "approved": false,
+  "issues": [
+    {
+      "severity": "high",
+      "targetId": "t01-package-scaffold",
+      "summary": "The check imports tinycalc.ranges but never verifies that src/tinycalc/__init__.py exists; on Python 3.10+ the import succeeds through an implicit namespace package, so the first acceptance criterion can be satisfied without the file.",
+      "suggestedFix": "Add asserts that src/tinycalc/__init__.py and src/tinycalc/ranges.py exist (e.g. Path('src/tinycalc/__init__.py').is_file()) to the check."
+    },
+    {
+      "severity": "medium",
+      "targetId": "t02-normalize-and-render-values",
+      "summary": "The check asserts f([3,1,2,4,6,7]) == '1,2,3,4,6,7', but t03's run grouping deliberately changes that same input to '1-4,6,7'; the check is only valid before t03 and fails on any re-run after it.",
+      "suggestedFix": "Use an input with no run of three or more (e.g. f([5,3,1,5]) == '1,3,5') for t02 and keep the triple-run expectation in t03 where grouping exists."
+    },
+    {
+      "severity": "low",
+      "targetId": "t04-negative-ranges",
+      "summary": "The criterion 'negative runs use str(start) + \"-\" + str(end)' is an implementation detail indistinguishable from an f-string in output and cannot be verified by the check; it also differs in wording from the conventions' f-string guidance.",
+      "suggestedFix": "Assert only the observed output ('-3--1,1') and drop or reword the rendering-technique criterion."
+    },
+    {
+      "severity": "high",
+      "targetId": "t05-purity-and-input-immutability",
+      "summary": "The criterion 'no printing, logging, file access, environment access, or mutable module state' is not exercised; the command only checks behavior and non-mutation, so an implementation that prints or keeps module-level mutable state still passes.",
+      "suggestedFix": "Extend the check to capture stdout/stderr, assert no mutable module-level globals via vars(module), and reject forbidden imports/calls (print, logging, open, os, time) in the source."
+    },
+    {
+      "severity": "low",
+      "targetId": "t06-verify-independent-checker",
+      "summary": "The criterion 'checker/check_ranges.py is unmodified' is not verified by this task's command; it relies on the later t11 hygiene task.",
+      "suggestedFix": "Add `git diff --quiet -- checker/check_ranges.py` (or `git status --porcelain -- checker`) to t06's check."
+    },
+    {
+      "severity": "high",
+      "targetId": "t07-verify-contract-tests",
+      "summary": "pytest exits 0 when tests are skipped or xfailed, so `python -m pytest -q tests` cannot enforce 'No tests are skipped or xfailed'.",
+      "suggestedFix": "Run with -rA (or a wrapper) and fail unless the summary shows only passed tests, with collected count equal to passed count and no skipped/xfailed entries."
+    },
+    {
+      "severity": "high",
+      "targetId": "t09-verify-mypy-strict",
+      "summary": "mypy --strict exiting 0 does not forbid '# type: ignore' or explicit Any (strict does not enable warn-unused-ignores or disallow-any-explicit), so the second criterion is unverified.",
+      "suggestedFix": "Add a source assertion that ranges.py contains no 'type: ignore' and no 'Any' name before running mypy."
+    },
+    {
+      "severity": "high",
+      "targetId": "t11-verify-repository-hygiene",
+      "summary": "The check only asserts that 'checker/', 'tests/', 'specs/' are absent and 'src/tinycalc/' is present; adding pyproject.toml, setup.py, conftest.py, .github/, or src/other.py would still pass, so 'new files only under src/tinycalc/' and 'no packaging/CI/new top-level directories' are not verified.",
+      "suggestedFix": "Use `git status --porcelain -uall` and assert the untracked set is exactly {'src/tinycalc/__init__.py','src/tinycalc/ranges.py'} with no other non-ignored entries."
+    }
+  ],
+  "summary": "No forward references: every localCheckCmd uses only its task and dependsOn, and the toolchain is present (Python 3.14, pytest 9.1.1, mypy 2.4.1). Blocking gaps: five acceptance criteria are not enforced by their checks (t01 __init__.py existence, t05 purity/no I/O, t07 no skips/xfails, t09 no ignores/Any, t11 only-src/tinycalc hygiene), and t02's check asserts output that t03 intentionally changes, so it fails if re-run after grouping.",
+  "inputDigest": "84625f703cafcdc2c6bee359d764d46d3a57b5092696785a8fd16eb89099c58c",
+  "diffDigest": null,
+  "antiCheating": null,
+  "createdAt": "2026-12-10T21:42:49.413118Z",
+  "evidencePath": ".dag/runs/run-live-e2e-05/specs/001-range-summary/task-reviews/838d4e0b-8357-4361-8de4-fb5df1b2bdc3.json"
+}

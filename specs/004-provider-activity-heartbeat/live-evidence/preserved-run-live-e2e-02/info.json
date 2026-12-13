@@ -1,0 +1,9 @@
+{
+  "base": "C:/Users/Fresc/AppData/Local/Temp/opencode/dag-live-e2e-20261210T020033Z",
+  "repo": "C:/Users/Fresc/AppData/Local/Temp/opencode/dag-live-e2e-20261210T020033Z/repo",
+  "config": "C:/Users/Fresc/AppData/Local/Temp/opencode/dag-live-e2e-20261210T020033Z/config.toml",
+  "capture": "C:/Users/Fresc/AppData/Local/Temp/opencode/dag-live-e2e-20261210T020033Z/capture",
+  "baseCommit": "9ba05d848dfa8336e9c65dfbac17a4df9b57848a",
+  "venvPython": "C:/Users/Fresc/Orchestrators/Spec to Build Orchestrator/.venv/Scripts/python.exe",
+  "globalPython": "C:/Python314/python.exe"
+}

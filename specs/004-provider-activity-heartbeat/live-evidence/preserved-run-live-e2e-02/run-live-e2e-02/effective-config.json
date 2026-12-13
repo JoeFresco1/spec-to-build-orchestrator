@@ -1,0 +1,69 @@
+{
+  "configDigest": "a57077ba2bc5bed814e38f6d21403b3b586651bde95a89fca21c18abaccd3590",
+  "config": {
+    "run": {
+      "integration_branch_prefix": "integration",
+      "spec_branch_prefix": "spec",
+      "max_tier1_fixes": 2,
+      "max_tier2_rebuilds": 1,
+      "max_task_retries": 2,
+      "handoff_bullets_min": 4,
+      "handoff_bullets_max": 6
+    },
+    "checks": {
+      "global_build": [
+        "C:\\Python314\\python.exe",
+        "-m",
+        "compileall",
+        "-q",
+        "src"
+      ],
+      "typecheck": [
+        "C:\\Users\\Fresc\\Orchestrators\\Spec to Build Orchestrator\\.venv\\Scripts\\python.exe",
+        "-m",
+        "mypy",
+        "--strict",
+        "src/tinycalc/ranges.py"
+      ],
+      "spec_tests": [
+        "C:\\Python314\\python.exe",
+        "checker/check_ranges.py"
+      ],
+      "prior_spec_tests": [
+        "C:\\Python314\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "tests"
+      ],
+      "e2e": null
+    },
+    "timeouts": {
+      "model_idle_seconds": 180,
+      "model_wall_seconds": 900,
+      "worker_idle_seconds": 600,
+      "worker_wall_seconds": 1800,
+      "check_seconds": 300,
+      "e2e_seconds": 300,
+      "terminate_grace_seconds": 10,
+      "terminate_confirm_seconds": 5
+    },
+    "provider": {
+      "kind": "opencode",
+      "command": null,
+      "cwd": "repo",
+      "fixture": null,
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "binary": "opencode",
+      "read_only_agent": "plan",
+      "mutating_agent": "build",
+      "extra_args": []
+    },
+    "retention": {
+      "keep_task_graphs": true
+    },
+    "logging": {
+      "level": "info"
+    }
+  }
+}

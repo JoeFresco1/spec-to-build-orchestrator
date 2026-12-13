@@ -1,0 +1,62 @@
+diff --git a/src/tinycalc/__init__.py b/src/tinycalc/__init__.py
+new file mode 100644
+index 0000000..29c671f
+--- /dev/null
++++ b/src/tinycalc/__init__.py
+@@ -0,0 +1 @@
++"""Tiny calculation helpers."""
+diff --git a/src/tinycalc/ranges.py b/src/tinycalc/ranges.py
+new file mode 100644
+index 0000000..926a69a
+--- /dev/null
++++ b/src/tinycalc/ranges.py
+@@ -0,0 +1,49 @@
++"""Summarize runs of consecutive integers as compact strings."""
++
++from __future__ import annotations
++
++
++def summarize_ranges(numbers: list[int]) -> str:
++    """Summarize integer runs as a compact comma-separated string.
++
++    Duplicate values are removed and the remaining values are sorted in
++    ascending order before grouping. A run of three or more consecutive values
++    is rendered as ``"start-end"``; a single value is rendered verbatim, and a
++    pair is rendered as two separate entries joined by a comma. Negative
++    integers are supported, so ``[-3, -2, -1]`` renders as ``-3--1``.
++
++    Args:
++        numbers: Integer values, in any order, possibly containing duplicates.
++
++    Returns:
++        The comma-separated summary, or the empty string for empty input.
++
++    Edge cases:
++        An empty list yields ``""``. A pair is never collapsed into a range.
++    """
++    if not numbers:
++        return ""
++
++    ordered = sorted(set(numbers))
++    pieces: list[str] = []
++    start = ordered[0]
++    end = ordered[0]
++
++    for value in ordered[1:]:
++        if value == end + 1:
++            end = value
++            continue
++        pieces.append(_render_group(start, end))
++        start = end = value
++
++    pieces.append(_render_group(start, end))
++    return ",".join(pieces)
++
++
++def _render_group(start: int, end: int) -> str:
++    """Render one group of consecutive values as a range, single, or pair."""
++    if end - start >= 2:
++        return f"{start}-{end}"
++    if start == end:
++        return str(start)
++    return f"{start},{end}"

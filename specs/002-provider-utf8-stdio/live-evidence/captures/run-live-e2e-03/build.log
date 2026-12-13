@@ -1,0 +1,12 @@
+{
+  "ok": false,
+  "command": "build",
+  "code": "GIT_ERROR",
+  "message": "no changes to commit",
+  "runId": "run-live-e2e-03",
+  "runDir": ".dag/runs/run-live-e2e-03",
+  "details": {},
+  "nextAction": "inspect the run directory for the recorded evidence"
+}
+
+EXIT_CODE=6

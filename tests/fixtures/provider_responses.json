@@ -1,0 +1,44 @@
+{
+  "responses": {
+    "spec-planner": [
+      {
+        "schemaVersion": 1,
+        "specs": [
+          {
+            "id": "001-spec-build-orchestrator",
+            "specDir": "specs/001-spec-build-orchestrator",
+            "dependsOn": []
+          }
+        ],
+        "conventionsMarkdown": "# Shared conventions\n\n- The Python control plane is deterministic; models only plan, review, code bounded tasks, repair, and write post-mortems.\n- Work happens on `spec/<id>` branches created from the run integration branch.\n- Commands are argv lists executed without a shell.\n"
+      },
+      {
+        "schemaVersion": 1,
+        "specs": [
+          {
+            "id": "001-spec-build-orchestrator",
+            "specDir": "specs/001-spec-build-orchestrator",
+            "dependsOn": []
+          }
+        ],
+        "conventionsMarkdown": "# Shared conventions\n\n- The Python control plane is deterministic; models only plan, review, code bounded tasks, repair, and write post-mortems.\n- Work happens on `spec/<id>` branches created from the run integration branch.\n- Commands are argv lists executed without a shell.\n- Reviewer feedback was incorporated.\n"
+      }
+    ],
+    "spec-reviewer": [
+      {
+        "schemaVersion": 1,
+        "reviewerRole": "spec-order",
+        "approved": true,
+        "issues": [],
+        "summary": "Only one spec is selected; no ordering conflict."
+      },
+      {
+        "schemaVersion": 1,
+        "reviewerRole": "spec-coverage",
+        "approved": true,
+        "issues": [],
+        "summary": "No cross-spec conflict."
+      }
+    ]
+  }
+}

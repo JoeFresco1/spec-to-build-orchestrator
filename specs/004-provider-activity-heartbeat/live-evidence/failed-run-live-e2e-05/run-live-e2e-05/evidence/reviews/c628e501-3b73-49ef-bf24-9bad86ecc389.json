@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "c628e501-3b73-49ef-bf24-9bad86ecc389",
+  "reviewType": "plan",
+  "reviewerRole": "spec-order",
+  "subjectId": "spec-dag",
+  "planRevision": 1,
+  "approved": true,
+  "issues": [],
+  "summary": "Single spec (`001-range-summary`) with no dependencies; no cross-spec ordering constraints, cycles, or hard conflicts exist. Conventions align with the spec (src layout, `tinycalc.ranges`, stdlib-only pure function, protected checker/tests, four verification commands), so foundations-first ordering is trivially satisfied.",
+  "inputDigest": "ed6d84b38467ac0c6f2240689307978b94abcadeedc6bee4d5faf27aa7cbc12e",
+  "diffDigest": null,
+  "antiCheating": null,
+  "createdAt": "2026-12-10T21:38:01.248159Z",
+  "evidencePath": ".dag/runs/run-live-e2e-05/evidence/reviews/c628e501-3b73-49ef-bf24-9bad86ecc389.json"
+}

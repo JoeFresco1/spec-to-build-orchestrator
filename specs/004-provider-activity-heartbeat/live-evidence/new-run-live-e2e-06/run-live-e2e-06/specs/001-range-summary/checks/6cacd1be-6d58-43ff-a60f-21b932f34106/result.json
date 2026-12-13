@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "checkId": "6cacd1be-6d58-43ff-a60f-21b932f34106",
+  "kind": "spec-tests",
+  "specId": "001-range-summary",
+  "argv": [
+    "C:/Python314/python.exe",
+    "checker/check_ranges.py"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-12-10T22:06:17.900377Z",
+  "endedAt": "2026-12-10T22:06:18.025874Z",
+  "exitCode": 0,
+  "outcome": "passed",
+  "timedOut": false,
+  "durationMs": 123,
+  "stdoutPath": ".dag/runs/run-live-e2e-06/specs/001-range-summary/checks/6cacd1be-6d58-43ff-a60f-21b932f34106/stdout.log",
+  "stderrPath": ".dag/runs/run-live-e2e-06/specs/001-range-summary/checks/6cacd1be-6d58-43ff-a60f-21b932f34106/stderr.log",
+  "gateRun": 1
+}

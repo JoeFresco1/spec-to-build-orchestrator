@@ -1,0 +1,68 @@
+flowchart TD
+    subgraph phase1["1. Upfront Spec Planning (Once)"]
+        A["Select Spec Kit feature directories"] --> B["Spec Planner: order Spec DAG + write shared-conventions.md"]
+        B --> C["2 Reviewers: audit spec order & hard cross-spec conflicts"]
+        C --> D["Spec Planner revises once"]
+        D --> E{"Code: valid acyclic Spec DAG?"}
+        E -- "No (1 schema/cycle fix left)" --> E1["Targeted graph syntax fix"]
+        E1 --> E
+        E -- "Still invalid" --> X["Stop & report planning error"]
+        E -- "Yes" --> F["Save run-state.json & lock Spec DAG"]
+        F --> G{"Plan only?"}
+        G -- "Yes" --> H["Return saved Spec DAG for inspection"]
+        G -- "No" --> I["Create/reuse integration branch & handoff.md"]
+    end
+
+    subgraph phase2["2. Deterministic Per-Spec Loop (Pure Code Runner)"]
+        I --> J{"Next ready spec in DAG?"}
+        J -- "Yes" --> K["Checkout ephemeral branch spec/&lt;id&gt; off integration"]
+        K --> L["JIT Planner: read 1 spec + live repo + conventions + handoff.md (+ post-mortem)"]
+        L --> M["2 Specialized Reviewers: Spec Coverage & Ordering/Testability"]
+        M --> N["JIT Planner revises once"]
+        N --> O{"Code: valid topo-sorted Task DAG?"}
+        O -- "No (1 fix left)" --> O1["Targeted task-graph fix"]
+        O1 --> O
+        O -- "Still invalid" --> T3
+        O -- "Yes" --> P["Execute tasks sequentially on spec/&lt;id&gt;<br/>(Code watchdog + per-task build/unit check + commit per task)"]
+        P --> Q{"All tasks passed?"}
+        Q -- "Task exhausted local retries" --> R_DEC
+        Q -- "Yes" --> S["Spec Gate: spec tests + global build/typecheck + prior spec tests"]
+        S --> S1{"Tests pass?"}
+        S1 -- "Fail" --> S2["1 deterministic flake re-run"]
+        S2 --> S3{"Still failing?"}
+        S3 -- "Yes" --> R_DEC
+        S3 -- "No" --> T
+        S1 -- "Pass" --> T["1 Diff Review: verify spec coverage & reject weakened tests/type bypasses"]
+        T --> T_OK{"Review passes?"}
+        T_OK -- "No" --> R_DEC
+        T_OK -- "Yes" --> U["Merge spec/&lt;id&gt; into integration;<br/>append 4-6 bullets to handoff.md;<br/>discard task graph & mark done"]
+        U --> J
+    end
+
+    subgraph repair["3-Tier Self-Repair Ladder (Per Spec)"]
+        R_DEC{"Repair tier left?"}
+        R_DEC -- "Tier 1: Tactical Fix (max 2)" --> T1["Strong Fixer: patch spec/&lt;id&gt; using error logs + prior attempt diffs"]
+        T1 --> S
+        R_DEC -- "Tier 2: Clean-Slate (max 1)" --> T2A["Strong Model: write concise failure post-mortem from diff + logs"]
+        T2A --> T2B["git reset --hard integration (wipe tangled spec/&lt;id&gt;)"]
+        T2B --> L
+        R_DEC -- "Tier 3: Exhausted" --> T3["Park spec/&lt;id&gt; + post-mortem;<br/>mark spec & transitive dependents blocked"]
+        T3 --> J
+    end
+
+    subgraph phase3["3. Final Gate & Handoff (Once at End)"]
+        J -- "No runnable specs left" --> V{"Merged specs > 0 & slow E2E configured?"}
+        V -- "No" --> Z
+        V -- "Yes" --> W["Run slow E2E suite"]
+        W --> W1{"E2E passes?"}
+        W1 -- "Pass" --> W_OK["If temp fix branch exists, merge to integration"]
+        W_OK --> Z
+        W1 -- "Fail" --> W2["1 deterministic flake re-run"]
+        W2 --> W3{"Still failing?"}
+        W3 -- "No" --> W_OK
+        W3 -- "Yes" --> W4{"Final fix budget left (max 1)?"}
+        W4 -- "Yes" --> W5["Strong Fixer on temp branch + 1 diff review"]
+        W5 --> W
+        W4 -- "No" --> W6["Park failed E2E branch + logs"]
+        W6 --> Z["Save final report (done / blocked / parked branches);<br/>retain integration branch for human merge"]
+    end

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "checkId": "f71b76bc-f800-47d4-ba31-07e6bb00fa7d",
+  "kind": "typecheck",
+  "specId": "001-range-summary",
+  "argv": [
+    "C:/Users/Fresc/Orchestrators/Spec to Build Orchestrator/.venv/Scripts/python.exe",
+    "-m",
+    "mypy",
+    "--strict",
+    "src/tinycalc/ranges.py"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-12-10T22:06:18.238342Z",
+  "endedAt": "2026-12-10T22:06:20.545405Z",
+  "exitCode": 0,
+  "outcome": "passed",
+  "timedOut": false,
+  "durationMs": 2305,
+  "stdoutPath": ".dag/runs/run-live-e2e-06/specs/001-range-summary/checks/f71b76bc-f800-47d4-ba31-07e6bb00fa7d/stdout.log",
+  "stderrPath": ".dag/runs/run-live-e2e-06/specs/001-range-summary/checks/f71b76bc-f800-47d4-ba31-07e6bb00fa7d/stderr.log",
+  "gateRun": 1
+}

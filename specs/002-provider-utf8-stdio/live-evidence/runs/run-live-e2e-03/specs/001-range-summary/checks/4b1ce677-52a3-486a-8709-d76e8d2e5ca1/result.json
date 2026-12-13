@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "checkId": "4b1ce677-52a3-486a-8709-d76e8d2e5ca1",
+  "kind": "task-local",
+  "specId": "001-range-summary",
+  "taskId": "t01-package-surface",
+  "argv": [
+    "python",
+    "-c",
+    "import sys; sys.path.insert(0, 'src'); import tinycalc; assert tinycalc is not None; print('t01 OK: package importable as tinycalc')"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-12-10T02:18:40.754556Z",
+  "endedAt": "2026-12-10T02:18:40.798131Z",
+  "exitCode": 0,
+  "outcome": "passed",
+  "timedOut": false,
+  "durationMs": 42,
+  "stdoutPath": ".dag/runs/run-live-e2e-03/specs/001-range-summary/checks/4b1ce677-52a3-486a-8709-d76e8d2e5ca1/stdout.log",
+  "stderrPath": ".dag/runs/run-live-e2e-03/specs/001-range-summary/checks/4b1ce677-52a3-486a-8709-d76e8d2e5ca1/stderr.log"
+}

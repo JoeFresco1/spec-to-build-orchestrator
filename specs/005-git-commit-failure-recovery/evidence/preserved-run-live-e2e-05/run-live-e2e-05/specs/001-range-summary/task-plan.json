@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "specId": "001-range-summary",
+  "revision": 3,
+  "planDigest": "2aaea5025b430fa8dd9ee42572ce670cd6a43de82b746ed1c134c0d0d44a461c",
+  "createdAt": "2026-12-10T21:45:38.742742Z",
+  "tasks": [
+    {
+      "id": "t01-package-empty",
+      "type": "build",
+      "title": "Create tinycalc package and empty-input behavior",
+      "description": "Add src/tinycalc/__init__.py and src/tinycalc/ranges.py with a fully annotated summarize_ranges(numbers: list[int]) -> str that returns \"\" for an empty list, using only the standard library and no I/O.",
+      "dependsOn": [],
+      "localCheckCmd": [
+        "python",
+        "-c",
+        "import sys; sys.path.insert(0,'src'); from tinycalc.ranges import summarize_ranges as f; assert f([])==''"
+      ],
+      "acceptanceCriteria": [
+        "src/tinycalc/__init__.py and src/tinycalc/ranges.py exist",
+        "from tinycalc.ranges import summarize_ranges works with src on sys.path",
+        "summarize_ranges([]) returns \"\""
+      ]
+    },
+    {
+      "id": "t02-dedupe-sort",
+      "type": "build",
+      "title": "Deduplicate and sort input values",
+      "description": "Remove duplicates and sort ascending into a new sequence without mutating the caller's list; render distinct values as comma-joined bare entries so singleton and non-consecutive cases work (e.g. [5,5,5] -> \"5\", [2,1] -> \"1,2\").",
+      "dependsOn": [
+        "t01-package-empty"
+      ],
+      "localCheckCmd": [
+        "python",
+        "-c",
+        "import sys; sys.path.insert(0,'src'); from tinycalc.ranges import summarize_ranges as f; assert f([5,5,5])=='5'; assert f([2,1])=='1,2'; assert f([0])=='0'; assert f([])==''"
+      ],
+      "acceptanceCriteria": [
+        "Duplicate values collapse to one entry",
+        "Output ordering is ascending regardless of input order",
+        "The caller's list is not mutated",
+        "Empty input still returns \"\""
+      ]
+    },
+    {
+      "id": "t03-consecutive-runs",
+      "type": "build",
+      "title": "Group consecutive runs and render ranges",
+      "description": "Walk the sorted unique values into consecutive runs; render a run of 3+ as \"start-end\", a run of 2 as two comma-separated entries, and a run of 1 as the bare number, joined with single commas and no spaces.",
+      "dependsOn": [
+        "t02-dedupe-sort"
+      ],
+      "localCheckCmd": [
+        "python",
+        "-c",
+        "import sys; sys.path.insert(0,'src'); from tinycalc.ranges import summarize_ranges as f; assert f([1,2,3])=='1-3'; assert f([1,2])=='1,2'; assert f([1,2,3,5])=='1-3,5'; assert f([3,1,2,4,6,7])=='1-4,6,7'; assert f([])==''"
+      ],
+      "acceptanceCriteria": [
+        "Runs of 3 or more render as start-end",
+        "Runs of exactly 2 render as two separate entries, never a range",
+        "Runs of 1 render as the bare number",
+        "Pieces are joined with a single comma and no whitespace"
+      ]
+    },
+    {
+      "id": "t04-negative-support",
+      "type": "build",
+      "title": "Support negative integers",
+      "description": "Ensure negative values are handled by the same dedupe/sort/grouping pipeline and ranges always use str(start) + \"-\" + str(end), yielding strings such as \"-3--1\".",
+      "dependsOn": [
+        "t03-consecutive-runs"
+      ],
+      "localCheckCmd": [
+        "python",
+        "-c",
+        "import sys; sys.path.insert(0,'src'); from tinycalc.ranges import summarize_ranges as f; assert f([-3,-2,-1,1])=='-3--1,1'; assert f([0,1,2,10,11,12,13])=='0-2,10-13'; assert f([-1])=='-1'"
+      ],
+      "acceptanceCriteria": [
+        "Negative singletons and negative runs render correctly",
+        "[-3,-2,-1,1] returns \"-3--1,1\"",
+        "[0,1,2,10,11,12,13] returns \"0-2,10-13\""
+      ]
+    },
+    {
+      "id": "t05-strict-typing",
+      "type": "build",
+      "title": "Enforce strict typing and module hygiene",
+      "description": "Add module-level 'from __future__ import annotations', fully annotate every function and helper, avoid Any and ignores, and keep the module free of I/O, printing, logging, global mutable state, and third-party imports.",
+      "dependsOn": [
+        "t04-negative-support"
+      ],
+      "localCheckCmd": [
+        "python",
+        "-m",
+        "mypy",
+        "--strict",
+        "src/tinycalc/ranges.py"
+      ],
+      "acceptanceCriteria": [
+        "python -m mypy --strict src/tinycalc/ranges.py exits 0",
+        "No Any types, type ignores, or untyped helpers",
+        "No I/O, printing, logging, environment, or time access in the module"
+      ]
+    },
+    {
+      "id": "t06-verify-spec-examples",
+      "type": "verify",
+      "title": "Verify every exact spec example",
+      "description": "Independently exercise all nine exact examples from spec.md against the built implementation to confirm cross-task behavior.",
+      "dependsOn": [
+        "t05-strict-typing"
+      ],
+      "localCheckCmd": [
+        "python",
+        "-c",
+        "import sys; sys.path.insert(0,'src'); from tinycalc.ranges import summarize_ranges as f; cases=[([],''),([1],'1'),([1,2],'1,2'),([1,2,3],'1-3'),([1,2,3,5],'1-3,5'),([3,1,2,4,6,7],'1-4,6,7'),([5,5,5],'5'),([0,1,2,10,11,12,13],'0-2,10-13'),([-3,-2,-1,1],'-3--1,1')]; bad=[(i,f(i),e) for i,e in cases if f(i)!=e]; assert not bad, bad"
+      ],
+      "acceptanceCriteria": [
+        "All nine spec examples produce exactly the expected strings",
+        "Any mismatch causes the check to fail with the offending inputs"
+      ]
+    },
+    {
+      "id": "t07-verify-acceptance",
+      "type": "verify",
+      "title": "Run the full acceptance suite",
+      "description": "Run the four required acceptance commands from the repository root and confirm all exit 0 without modifying the read-only checker or tests.",
+      "dependsOn": [
+        "t06-verify-spec-examples"
+      ],
+      "localCheckCmd": [
+        "python",
+        "-c",
+        "import subprocess,sys; cmds=[[sys.executable,'checker/check_ranges.py'],[sys.executable,'-m','pytest','-q','tests'],[sys.executable,'-m','compileall','-q','src'],[sys.executable,'-m','mypy','--strict','src/tinycalc/ranges.py']]; [subprocess.run(c,check=True) for c in cmds]"
+      ],
+      "acceptanceCriteria": [
+        "python checker/check_ranges.py exits 0",
+        "python -m pytest -q tests exits 0",
+        "python -m compileall -q src exits 0",
+        "python -m mypy --strict src/tinycalc/ranges.py exits 0",
+        "checker/check_ranges.py and tests/test_ranges_contract.py are unmodified"
+      ]
+    }
+  ],
+  "execution": {
+    "t01-package-empty": {
+      "status": "pending",
+      "attemptsUsed": 0,
+      "lastPassingHead": null,
+      "currentAttemptId": null,
+      "updatedAt": "2026-12-10T21:45:38.742705Z"
+    },
+    "t02-dedupe-sort": {
+      "status": "pending",
+      "attemptsUsed": 0,
+      "lastPassingHead": null,
+      "currentAttemptId": null,
+      "updatedAt": "2026-12-10T21:45:38.742714Z"
+    },
+    "t03-consecutive-runs": {
+      "status": "pending",
+      "attemptsUsed": 0,
+      "lastPassingHead": null,
+      "currentAttemptId": null,
+      "updatedAt": "2026-12-10T21:45:38.742718Z"
+    },
+    "t04-negative-support": {
+      "status": "pending",
+      "attemptsUsed": 0,
+      "lastPassingHead": null,
+      "currentAttemptId": null,
+      "updatedAt": "2026-12-10T21:45:38.742722Z"
+    },
+    "t05-strict-typing": {
+      "status": "pending",
+      "attemptsUsed": 0,
+      "lastPassingHead": null,
+      "currentAttemptId": null,
+      "updatedAt": "2026-12-10T21:45:38.742725Z"
+    },
+    "t06-verify-spec-examples": {
+      "status": "pending",
+      "attemptsUsed": 0,
+      "lastPassingHead": null,
+      "currentAttemptId": null,
+      "updatedAt": "2026-12-10T21:45:38.742729Z"
+    },
+    "t07-verify-acceptance": {
+      "status": "pending",
+      "attemptsUsed": 0,
+      "lastPassingHead": null,
+      "currentAttemptId": null,
+      "updatedAt": "2026-12-10T21:45:38.742732Z"
+    }
+  }
+}

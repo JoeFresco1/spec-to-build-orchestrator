@@ -1,0 +1,57 @@
+diff --git a/src/tinycalc/ranges.py b/src/tinycalc/ranges.py
+index f5ea3e5..7a4ea66 100644
+--- a/src/tinycalc/ranges.py
++++ b/src/tinycalc/ranges.py
+@@ -13,14 +13,28 @@ Run = tuple[int, int, int]
+ 
+ 
+ def _split_runs(ordered: list[int]) -> list[Run]:
+-    """Split sorted, unique values into maximal runs of consecutive numbers."""
++    """Split sorted, unique values into maximal runs of consecutive numbers.
++
++    The accumulator only ever receives finished runs; the open run lives in
++    local scalars, so no earlier entry is rewritten in place and the result
++    depends solely on ``ordered``.
++    """
+     runs: list[Run] = []
++    start: int | None = None
++    end = 0
++    length = 0
+     for number in ordered:
+-        if runs and number == runs[-1][1] + 1:
+-            start, _end, length = runs[-1]
+-            runs[-1] = (start, number, length + 1)
+-        else:
+-            runs.append((number, number, 1))
++        if start is not None and number == end + 1:
++            end = number
++            length += 1
++            continue
++        if start is not None:
++            runs.append((start, end, length))
++        start = number
++        end = number
++        length = 1
++    if start is not None:
++        runs.append((start, end, length))
+     return runs
+ 
+ 
+@@ -36,10 +50,17 @@ def _render_run(run: Run) -> str:
+ 
+ 
+ def summarize_ranges(numbers: list[int]) -> str:
+-    """Render ``numbers`` as a sorted, comma-separated summary with no spaces."""
++    """Render ``numbers`` as a sorted, comma-separated summary with no spaces.
++
++    The function is pure and non-mutating: it reads the caller's list only to
++    copy its values into a fresh sorted, de-duplicated list, so repeated calls
++    with equal input always produce equal output.
++    """
+     if not numbers:
+         return ""
+ 
++    # ``set`` and ``sorted`` both build new objects, leaving the caller's list
++    # untouched; every later step derives from this local snapshot.
+     ordered = sorted(set(numbers))
+     runs = _split_runs(ordered)

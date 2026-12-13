@@ -1,0 +1,34 @@
+diff --git a/src/tinycalc/ranges.py b/src/tinycalc/ranges.py
+index fd0ae29..aea12a3 100644
+--- a/src/tinycalc/ranges.py
++++ b/src/tinycalc/ranges.py
+@@ -5,7 +5,11 @@ from __future__ import annotations
+ 
+ def _sorted_unique(numbers: list[int]) -> list[int]:
+     """Return the input values deduplicated and sorted ascending."""
+-    return sorted(set(numbers))
++    unique: list[int] = []
++    for value in sorted(numbers):
++        if not unique or unique[-1] != value:
++            unique.append(value)
++    return unique
+ 
+ 
+ def _split_runs(values: list[int]) -> list[list[int]]:
+@@ -20,10 +24,12 @@ def _split_runs(values: list[int]) -> list[list[int]]:
+ 
+ 
+ def _render_run(run: list[int]) -> str:
+-    """Render one consecutive run as a single entry or a start-end range."""
+-    if len(run) >= 3:
+-        return f"{run[0]}-{run[-1]}"
+-    return ",".join(str(value) for value in run)
++    """Render one consecutive run as a value, a pair, or a start-end range."""
++    if len(run) == 1:
++        return str(run[0])
++    if len(run) == 2:
++        return f"{run[0]},{run[1]}"
++    return f"{run[0]}-{run[-1]}"
+ 
+ 
+ def summarize_ranges(numbers: list[int]) -> str:

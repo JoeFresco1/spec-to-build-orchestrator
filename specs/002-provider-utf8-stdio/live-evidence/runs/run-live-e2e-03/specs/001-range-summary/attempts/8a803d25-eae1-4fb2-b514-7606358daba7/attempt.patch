@@ -1,0 +1,35 @@
+diff --git a/src/tinycalc/ranges.py b/src/tinycalc/ranges.py
+index cd61ab3..fce27a0 100644
+--- a/src/tinycalc/ranges.py
++++ b/src/tinycalc/ranges.py
+@@ -1,10 +1,29 @@
+ from __future__ import annotations
+ 
+ 
++def _render_group(group: list[int]) -> list[str]:
++    """Render one run of consecutive values as separate entries."""
++    if len(group) == 2:
++        return [str(group[0]), str(group[1])]
++    return [str(value) for value in group]
++
++
+ def summarize_ranges(numbers: list[int]) -> str:
+     """Render ``numbers`` as a comma-separated, sorted summary string."""
+     if not numbers:
+         return ""
+ 
+     ordered = sorted(set(numbers))
+-    return ",".join(str(number) for number in ordered)
++
++    groups: list[list[int]] = []
++    for number in ordered:
++        if groups and number == groups[-1][-1] + 1:
++            groups[-1].append(number)
++        else:
++            groups.append([number])
++
++    pieces: list[str] = []
++    for group in groups:
++        pieces.extend(_render_group(group))
++
++    return ",".join(pieces)

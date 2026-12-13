@@ -1,0 +1,4 @@
+ src/tinycalc/__init__.py      |  1 +
+ src/tinycalc/ranges.py        | 54 +++++++++++++++++++++++++++++++++++
+ tests/test_ranges_examples.py | 66 +++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 121 insertions(+)

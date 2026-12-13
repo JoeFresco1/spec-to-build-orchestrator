@@ -1,0 +1,105 @@
+"""Isolated reproduction: crash after Tier 2 reset, before re-plan completes.
+
+Run with PYTHONPATH pointing at the project root and its src directory.
+No project files are modified.
+"""
+
+from __future__ import annotations
+
+import sys
+import tempfile
+from pathlib import Path
+
+import dag.runner as runner_module
+from dag.artifacts import RunPaths
+from dag.config import build_config
+from dag.errors import HaltError
+from dag.providers.fake import FakeProvider
+from dag.runner import Runner
+from dag.state.store import read_state
+from tests.fixtures.fake_provider import default_tasks, make_happy_handler
+from tests.fixtures.repos import make_repo, passing_check, spec_markdown
+
+
+class Injected(Exception):
+    pass
+
+
+def failing_spec_check():
+    return [
+        sys.executable,
+        "-c",
+        "import sys; raise SystemExit(0 if sys.argv[1] != 'bad' else 1)",
+        "{spec_id}",
+    ]
+
+
+def main() -> int:
+    root = Path(tempfile.mkdtemp(prefix="tier2-resume-repro-"))
+    fixture = make_repo(root / "repo", specs={"bad": spec_markdown("Bad")})
+    check = passing_check()
+    cfg = build_config(
+        checks={
+            "global_build": check,
+            "typecheck": check,
+            "spec_tests": failing_spec_check(),
+            "prior_spec_tests": check,
+        },
+        repo_root=fixture.root,
+        timeouts={"check_seconds": 30},
+    )
+    provider = FakeProvider(
+        handler=make_happy_handler(
+            spec_graph={"bad": []}, task_plans={"bad": [default_tasks()]}
+        ),
+        repo_root=fixture.root,
+    )
+
+    original = runner_module.plan_task_graph
+    calls = {"n": 0}
+
+    def injected_plan(*args, **kwargs):
+        calls["n"] += 1
+        if calls["n"] >= 2:
+            raise Injected("crash after Tier 2 reset, before re-plan completed")
+        return original(*args, **kwargs)
+
+    runner_module.plan_task_graph = injected_plan
+    try:
+        try:
+            Runner(repo_root=fixture.root, config=cfg, provider=provider).build(
+                ["specs/bad"], run_id="run-tier2-reset"
+            )
+        except Injected as exc:
+            print(f"BUILD_INTERRUPTED: {exc}")
+    finally:
+        runner_module.plan_task_graph = original
+
+    paths = RunPaths(fixture.root, "run-tier2-reset")
+    state = read_state(paths)
+    spec = state.spec("bad")
+    branch_head = fixture.git.branch_head("spec/bad")
+    integration_head = fixture.git.branch_head(state.integration_branch)
+    print(f"AFTER_CRASH status={spec.status} tier1={spec.tier1_fixes_used} tier2={spec.tier2_rebuilds_used}")
+    print(f"AFTER_CRASH last_passing={spec.last_passing_commit_sha}")
+    print(f"AFTER_CRASH branch_head={branch_head}")
+    print(f"AFTER_CRASH integration_head={integration_head}")
+    print(f"AFTER_CRASH branch_equals_integration={branch_head == integration_head}")
+
+    try:
+        Runner(repo_root=fixture.root, config=cfg, provider=provider).resume("run-tier2-reset")
+    except HaltError as exc:
+        print(f"RESUME_HALTED: {exc}")
+        after = read_state(paths)
+        print(f"AFTER_RESUME run_status={after.run_status}")
+        print(f"AFTER_RESUME halt_reason={after.halt_reason}")
+        return 0
+    except Exception as exc:  # noqa: BLE001 - report any unexpected exception verbatim
+        print(f"RESUME_RAISED {type(exc).__name__}: {exc}")
+        return 1
+    print("RESUME_COMPLETED_WITHOUT_HALT")
+    return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

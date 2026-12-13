@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "runId": "run-live-e2e-01",
+  "runStatus": "failed",
+  "createdAt": "2026-12-10T01:52:00.516170Z",
+  "finishedAt": "2026-12-10T01:55:44.763582Z",
+  "baseCommitSha": "93bc0a38edb07f0f94c0b7ee47b7e73ae1fff9f2",
+  "integrationHead": "93bc0a38edb07f0f94c0b7ee47b7e73ae1fff9f2",
+  "integrationBranch": "integration/run-live-e2e-01",
+  "specs": [
+    {
+      "id": "001-range-summary",
+      "status": "failed",
+      "parkedBranch": "spec/001-range-summary",
+      "blockedBy": [],
+      "blockingCause": "task planning failed: provider exited 1: Traceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"C:\\Users\\Fresc\\Orchestrators\\Spec to Build Orchestrator\\src\\dag\\providers\\opencode.py\", line 507, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"C:\\Users\\Fresc\\Orchestrators\\Spec to Build Orchestrator\\src\\dag\\providers\\opencode.py\", line 502, in main\n    print(json.dumps(payload, ensure_ascii=False))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\encodings\\cp1252.py\", line 19, in encode\n    return codecs.charmap_encode(input,self.errors,encoding_table)[0]\n           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nUnicodeEncodeError: 'charmap' codec can't encode character '\\u2192' in position 3648: character maps to <undefined>",
+      "tier1FixesUsed": 0,
+      "tier2RebuildsUsed": 0,
+      "taskCount": 0
+    }
+  ],
+  "checks": [],
+  "finalGate": {
+    "status": "omitted",
+    "reason": "no spec merged; final E2E was not run",
+    "suiteRun": 0,
+    "fixUsed": 0
+  },
+  "parkedBranches": [
+    "spec/001-range-summary"
+  ],
+  "postMortems": [
+    ".dag/runs/run-live-e2e-01/postmortems/001-range-summary.md"
+  ],
+  "unresolvedErrors": [
+    "001-range-summary: task planning failed: provider exited 1: Traceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"C:\\Users\\Fresc\\Orchestrators\\Spec to Build Orchestrator\\src\\dag\\providers\\opencode.py\", line 507, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"C:\\Users\\Fresc\\Orchestrators\\Spec to Build Orchestrator\\src\\dag\\providers\\opencode.py\", line 502, in main\n    print(json.dumps(payload, ensure_ascii=False))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\encodings\\cp1252.py\", line 19, in encode\n    return codecs.charmap_encode(input,self.errors,encoding_table)[0]\n           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nUnicodeEncodeError: 'charmap' codec can't encode character '\\u2192' in position 3648: character maps to <undefined>"
+  ],
+  "effectiveConfigDigest": "a57077ba2bc5bed814e38f6d21403b3b586651bde95a89fca21c18abaccd3590",
+  "artifacts": {
+    "runDir": ".dag/runs/run-live-e2e-01",
+    "statePath": ".dag/runs/run-live-e2e-01/run-state.json",
+    "journalPath": ".dag/runs/run-live-e2e-01/events.jsonl",
+    "configPath": ".dag/runs/run-live-e2e-01/effective-config.json",
+    "conventionsPath": ".dag/runs/run-live-e2e-01/shared-conventions.md",
+    "handoffPath": ".dag/runs/run-live-e2e-01/handoff.md",
+    "logsDir": ".dag/runs/run-live-e2e-01/logs",
+    "reportPath": ".dag/runs/run-live-e2e-01/report.md"
+  }
+}

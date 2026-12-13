@@ -1,0 +1,3 @@
+A	src/tinycalc/__init__.py
+A	src/tinycalc/ranges.py
+A	tests/test_ranges_examples.py

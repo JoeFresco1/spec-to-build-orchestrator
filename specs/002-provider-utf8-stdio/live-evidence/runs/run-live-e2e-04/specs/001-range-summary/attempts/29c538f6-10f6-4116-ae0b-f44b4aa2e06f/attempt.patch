@@ -1,0 +1,47 @@
+diff --git a/src/tinycalc/__init__.py b/src/tinycalc/__init__.py
+new file mode 100644
+index 0000000..29c671f
+--- /dev/null
++++ b/src/tinycalc/__init__.py
+@@ -0,0 +1 @@
++"""Tiny calculation helpers."""
+diff --git a/src/tinycalc/ranges.py b/src/tinycalc/ranges.py
+new file mode 100644
+index 0000000..fd0ae29
+--- /dev/null
++++ b/src/tinycalc/ranges.py
+@@ -0,0 +1,34 @@
++"""Summarize collections of integers as compact range strings."""
++
++from __future__ import annotations
++
++
++def _sorted_unique(numbers: list[int]) -> list[int]:
++    """Return the input values deduplicated and sorted ascending."""
++    return sorted(set(numbers))
++
++
++def _split_runs(values: list[int]) -> list[list[int]]:
++    """Group ascending, already-deduplicated values into consecutive runs."""
++    runs: list[list[int]] = []
++    for value in values:
++        if runs and value == runs[-1][-1] + 1:
++            runs[-1].append(value)
++        else:
++            runs.append([value])
++    return runs
++
++
++def _render_run(run: list[int]) -> str:
++    """Render one consecutive run as a single entry or a start-end range."""
++    if len(run) >= 3:
++        return f"{run[0]}-{run[-1]}"
++    return ",".join(str(value) for value in run)
++
++
++def summarize_ranges(numbers: list[int]) -> str:
++    """Summarize integers as comma-separated singletons and ascending ranges."""
++    if not numbers:
++        return ""
++    runs = _split_runs(_sorted_unique(numbers))
++    return ",".join(_render_run(run) for run in runs)

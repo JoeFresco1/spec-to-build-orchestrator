@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spec-to-build-orchestrator.local/contracts/report.schema.json",
+  "title": "FinalReport",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "runId",
+    "runStatus",
+    "createdAt",
+    "finishedAt",
+    "baseCommitSha",
+    "integrationHead",
+    "integrationBranch",
+    "specs",
+    "checks",
+    "finalGate",
+    "parkedBranches",
+    "postMortems",
+    "unresolvedErrors",
+    "effectiveConfigDigest",
+    "artifacts"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "runId": { "type": "string", "minLength": 1 },
+    "runStatus": {
+      "enum": ["planned", "running", "halted", "completed", "failed"]
+    },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "finishedAt": { "type": "string", "format": "date-time" },
+    "baseCommitSha": { "$ref": "#/$defs/sha" },
+    "integrationHead": { "$ref": "#/$defs/sha" },
+    "integrationBranch": { "type": "string", "minLength": 1 },
+    "specs": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/specReport" }
+    },
+    "checks": {
+      "type": "array",
+      "items": { "$ref": "check-result.schema.json" }
+    },
+    "finalGate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "reason", "suiteRun", "fixUsed"],
+      "properties": {
+        "status": { "enum": ["passed", "failed", "omitted"] },
+        "reason": { "type": ["string", "null"] },
+        "suiteRun": { "type": "integer", "minimum": 0, "maximum": 2 },
+        "fixUsed": { "type": "integer", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "parkedBranches": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "postMortems": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "unresolvedErrors": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "effectiveConfigDigest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "artifacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "runDir",
+        "statePath",
+        "journalPath",
+        "configPath",
+        "conventionsPath",
+        "handoffPath",
+        "logsDir",
+        "reportPath"
+      ],
+      "properties": {
+        "runDir": { "type": "string", "minLength": 1 },
+        "statePath": { "type": "string", "minLength": 1 },
+        "journalPath": { "type": "string", "minLength": 1 },
+        "configPath": { "type": "string", "minLength": 1 },
+        "conventionsPath": { "type": "string", "minLength": 1 },
+        "handoffPath": { "type": "string", "minLength": 1 },
+        "logsDir": { "type": "string", "minLength": 1 },
+        "reportPath": { "type": "string", "minLength": 1 }
+      }
+    }
+  },
+  "$defs": {
+    "sha": { "type": "string", "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$" },
+    "specReport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "status",
+        "tier1FixesUsed",
+        "tier2RebuildsUsed",
+        "taskCount"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "status": { "enum": ["pending", "running", "done", "blocked", "failed"] },
+        "commitSha": { "oneOf": [{ "$ref": "#/$defs/sha" }, { "type": "null" }] },
+        "mergeCommitSha": { "oneOf": [{ "$ref": "#/$defs/sha" }, { "type": "null" }] },
+        "parkedBranch": { "type": ["string", "null"] },
+        "blockedBy": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "blockingCause": { "type": ["string", "null"] },
+        "tier1FixesUsed": { "type": "integer", "minimum": 0, "maximum": 2 },
+        "tier2RebuildsUsed": { "type": "integer", "minimum": 0, "maximum": 1 },
+        "taskCount": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}

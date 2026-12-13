@@ -1,0 +1,2 @@
+[console_scripts]
+dag = dag.cli:main

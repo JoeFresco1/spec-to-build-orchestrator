@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "0442cc84-3c3a-4662-876d-130a99a38810",
+  "reviewType": "plan",
+  "reviewerRole": "spec-coverage",
+  "subjectId": "001-range-summary",
+  "planRevision": 1,
+  "approved": false,
+  "issues": [
+    {
+      "severity": "high",
+      "targetId": "t02-range-normalization",
+      "summary": "The acceptance criterion and localCheckCmd assert `summarize_ranges([3, 1, 2]) == \"1,2,3\"`, but the spec requires a sorted run of three consecutive values to render as `\"1-3\"` (behavior 5 and the exact `[1, 2, 3]` example). The criterion contradicts the spec and becomes false once t03 adds grouping, so t02 cannot pass its check and the spec simultaneously.",
+      "suggestedFix": "Replace the three-consecutive assertion with a non-consecutive sorting case such as `summarize_ranges([3, 1, 5]) == \"1,3,5\"` (or `[2, 1] == \"1,2\"`), and leave 3+ run expectations to t03."
+    },
+    {
+      "severity": "high",
+      "targetId": "t08-full-acceptance-gate",
+      "summary": "No task has an observable acceptance criterion for the spec's Public API constraints: standard-library-only imports, no I/O, no printing, and no global mutable state. These are mentioned only in task descriptions, so a final tree violating them could still pass every listed command.",
+      "suggestedFix": "Add an acceptance criterion/check to the final gate that inspects `src/tinycalc/__init__.py` and `src/tinycalc/ranges.py` and confirms only stdlib imports, no `print`/`open`/`input` calls, and no module-level mutable state, with a concrete command or source-scan assertion."
+    },
+    {
+      "severity": "low",
+      "targetId": "t02-range-normalization",
+      "summary": "The spec's exact example `[1, 2] -> \"1,2\"` is never asserted verbatim; pair rendering is only exercised with `[4, 5]`.",
+      "suggestedFix": "Add the literal spec example `summarize_ranges([1, 2]) == \"1,2\"` to t02's acceptance criteria or local check."
+    }
+  ],
+  "summary": "Coverage is nearly complete: all nine behaviors, the exact examples (except the literal pair example), and the four acceptance commands map to tasks in a sound dependency order. Two high-severity issues block approval: t02 asserts a spec-contradicting result for [3,1,2], and no acceptance criterion observably verifies the stdlib-only/purity constraints.",
+  "inputDigest": "b61af242714570f8ee27945782fc7e1fd77487765ab55a681d8f387af1f2f1b6",
+  "diffDigest": null,
+  "antiCheating": null,
+  "createdAt": "2026-12-10T02:10:18.366061Z",
+  "evidencePath": ".dag/runs/run-live-e2e-03/specs/001-range-summary/task-reviews/0442cc84-3c3a-4662-876d-130a99a38810.json"
+}

@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "26156680-acf3-4e6a-8717-5918f81b25d0",
+  "reviewType": "plan",
+  "reviewerRole": "spec-order",
+  "subjectId": "spec-dag",
+  "planRevision": 1,
+  "approved": true,
+  "issues": [],
+  "summary": "Single proposed spec (001-range-summary) with no dependencies, so there is no cross-spec ordering, cycle, or foundation-conflict risk to assess. It matches the conventions' project layout (src/tinycalc, one feature module, new tests only, read-only checker/contract tests) and its internal rules are self-consistent (uniqueness before grouping; 1- and 2-value groups render as separate entries; negative-range rendering matches the stated str(start)+'-'+str(end) rule). No high-severity issues.",
+  "inputDigest": "cab4fbf7716283cda9bd1906d91d2da45df40038e23a4c967a3f2f92d0b42acf",
+  "diffDigest": null,
+  "antiCheating": null,
+  "createdAt": "2026-12-10T21:47:08.236182Z",
+  "evidencePath": ".dag/runs/run-live-e2e-06/evidence/reviews/26156680-acf3-4e6a-8717-5918f81b25d0.json"
+}

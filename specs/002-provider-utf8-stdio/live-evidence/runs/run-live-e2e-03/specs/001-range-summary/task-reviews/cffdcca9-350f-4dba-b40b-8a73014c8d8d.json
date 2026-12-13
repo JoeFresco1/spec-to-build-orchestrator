@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "cffdcca9-350f-4dba-b40b-8a73014c8d8d",
+  "reviewType": "plan",
+  "reviewerRole": "task-ordering-testability",
+  "subjectId": "001-range-summary",
+  "planRevision": 1,
+  "approved": false,
+  "issues": [
+    {
+      "severity": "high",
+      "targetId": "t02-range-normalization",
+      "summary": "t02's acceptance and local check require summarize_ranges([3, 1, 2]) == \"1,2,3\", but spec rule 5 requires 3+ consecutive values to render as \"1-3\" and t03 asserts exactly that. A spec-compliant implementation fails t02's check, and t02's criterion is false in the final tree.",
+      "suggestedFix": "Test sorting/deduplication with a non-consecutive triple such as [3, 1, 4] -> \"1,3,4\" (or [5, 1, 3] -> \"1,3,5\") and leave the consecutive-triple assertion to t03."
+    },
+    {
+      "severity": "high",
+      "targetId": "t04-contract-tests",
+      "summary": "The local check only runs `pytest -q tests` and checks the exit code. Pytest exits 0 when tests are skipped, xfailed, or deselected via a root conftest.py or pytest.ini, so the acceptance 'all tests run and pass (no skips or xfails)' and 'tests/ unmodified' are not verified; t07, which performs the Git check, is not a dependency of t04.",
+      "suggestedFix": "Use a wrapper that asserts the expected five tests were collected and passed and that zero tests were skipped, xfailed, or deselected (for example parse `pytest -q -ra` output or a JUnit XML report), and add a `git diff/status -- tests` assertion to t04 or explicitly defer that criterion to t07."
+    },
+    {
+      "severity": "high",
+      "targetId": "t08-full-acceptance-gate",
+      "summary": "The final gate runs the four commands but never checks the acceptance 'Only src/tinycalc/__init__.py and src/tinycalc/ranges.py are added or changed'. Extra root files such as conftest.py or pytest.ini, which can weaken collection, would still let the gate exit 0.",
+      "suggestedFix": "Extend the final check to assert that `git status --porcelain` including untracked files lists only the two allowed source files, ignoring .gitignore'd caches, and fails on any other path."
+    },
+    {
+      "severity": "medium",
+      "targetId": "t06-mypy-strict",
+      "summary": "`mypy --strict src/tinycalc/ranges.py` verifies annotation types but not the acceptance that the exported name and exact signature `summarize_ranges(numbers: list[int]) -> str` are preserved; a rename or a change to a compatible type such as Sequence[int] would still pass.",
+      "suggestedFix": "Add a runtime import plus `inspect.signature` or `typing.get_type_hints` assertion for the exact parameter name, annotation, and return type to t06's local check."
+    }
+  ],
+  "summary": "Ordering is sound and all checks are runnable from their dependency closures, but the plan has a spec-contradicting t02 assertion and several gates that verify only exit codes, allowing skipped or deselected tests and extra files to pass. Tighten t02's triple case and add explicit test-count and working-tree assertions.",
+  "inputDigest": "923bcd8ff45490aea9dc45b09d690696dfe25d54b57f2d92fe7165f5879377a6",
+  "diffDigest": null,
+  "antiCheating": null,
+  "createdAt": "2026-12-10T02:15:46.246051Z",
+  "evidencePath": ".dag/runs/run-live-e2e-03/specs/001-range-summary/task-reviews/cffdcca9-350f-4dba-b40b-8a73014c8d8d.json"
+}

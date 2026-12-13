@@ -1,0 +1,26 @@
+{
+  "ok": true,
+  "command": "build",
+  "runId": "run-live-e2e-04",
+  "runStatus": "completed",
+  "integrationBranch": "integration/run-live-e2e-04",
+  "integrationHead": "9658f001cd4420745cb130141b4b87fd1fb1fd98",
+  "runDir": ".dag/runs/run-live-e2e-04",
+  "reportPath": ".dag/runs/run-live-e2e-04/report.md",
+  "planOnly": false,
+  "specs": [
+    {
+      "id": "001-range-summary",
+      "status": "done",
+      "commitSha": "62e033be42ed5e88e5ee316fd8c72ace0ac17f9f",
+      "mergeCommitSha": "9658f001cd4420745cb130141b4b87fd1fb1fd98",
+      "parkedBranch": null,
+      "blockedBy": [],
+      "blockingCause": null,
+      "tier1FixesUsed": 1,
+      "tier2RebuildsUsed": 0
+    }
+  ]
+}
+
+EXIT_CODE=0

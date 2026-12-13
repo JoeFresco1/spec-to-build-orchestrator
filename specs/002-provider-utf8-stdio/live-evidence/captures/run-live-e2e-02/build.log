@@ -1,0 +1,26 @@
+{
+  "ok": true,
+  "command": "build",
+  "runId": "run-live-e2e-02",
+  "runStatus": "failed",
+  "integrationBranch": "integration/run-live-e2e-02",
+  "integrationHead": "9ba05d848dfa8336e9c65dfbac17a4df9b57848a",
+  "runDir": ".dag/runs/run-live-e2e-02",
+  "reportPath": ".dag/runs/run-live-e2e-02/report.md",
+  "planOnly": false,
+  "specs": [
+    {
+      "id": "001-range-summary",
+      "status": "failed",
+      "commitSha": null,
+      "mergeCommitSha": null,
+      "parkedBranch": "spec/001-range-summary",
+      "blockedBy": [],
+      "blockingCause": "task planning failed: provider timed out after 180111 ms",
+      "tier1FixesUsed": 0,
+      "tier2RebuildsUsed": 0
+    }
+  ]
+}
+
+EXIT_CODE=4

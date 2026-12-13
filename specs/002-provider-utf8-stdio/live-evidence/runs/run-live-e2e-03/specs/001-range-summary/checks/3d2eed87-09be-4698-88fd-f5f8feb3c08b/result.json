@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "checkId": "3d2eed87-09be-4698-88fd-f5f8feb3c08b",
+  "kind": "task-local",
+  "specId": "001-range-summary",
+  "taskId": "t03-sort-dedupe-pairs",
+  "argv": [
+    "python",
+    "-c",
+    "import sys; sys.path.insert(0, 'src'); from tinycalc.ranges import summarize_ranges as f; cases = [([1, 2], '1,2'), ([2, 1], '1,2'), ([4, 5], '4,5'), ([7, 7, 6], '6,7'), ([5, 5, 5], '5'), ([3, 1, 5], '1,3,5'), ([9], '9')]; bad = [(v, e, f(list(v))) for v, e in cases if f(list(v)) != e]; assert not bad, bad; print('t03 OK: sorted deduped singleton/pair rendering')"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-12-10T02:19:49.303589Z",
+  "endedAt": "2026-12-10T02:19:49.347545Z",
+  "exitCode": 0,
+  "outcome": "passed",
+  "timedOut": false,
+  "durationMs": 42,
+  "stdoutPath": ".dag/runs/run-live-e2e-03/specs/001-range-summary/checks/3d2eed87-09be-4698-88fd-f5f8feb3c08b/stdout.log",
+  "stderrPath": ".dag/runs/run-live-e2e-03/specs/001-range-summary/checks/3d2eed87-09be-4698-88fd-f5f8feb3c08b/stderr.log"
+}

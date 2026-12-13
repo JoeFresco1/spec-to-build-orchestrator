@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "runId": "run-live-e2e-02",
+  "runStatus": "failed",
+  "createdAt": "2026-12-10T02:01:56.778347Z",
+  "finishedAt": "2026-12-10T02:06:17.083753Z",
+  "baseCommitSha": "9ba05d848dfa8336e9c65dfbac17a4df9b57848a",
+  "integrationHead": "9ba05d848dfa8336e9c65dfbac17a4df9b57848a",
+  "integrationBranch": "integration/run-live-e2e-02",
+  "specs": [
+    {
+      "id": "001-range-summary",
+      "status": "failed",
+      "parkedBranch": "spec/001-range-summary",
+      "blockedBy": [],
+      "blockingCause": "task planning failed: provider timed out after 180111 ms",
+      "tier1FixesUsed": 0,
+      "tier2RebuildsUsed": 0,
+      "taskCount": 0
+    }
+  ],
+  "checks": [],
+  "finalGate": {
+    "status": "omitted",
+    "reason": "no spec merged; final E2E was not run",
+    "suiteRun": 0,
+    "fixUsed": 0
+  },
+  "parkedBranches": [
+    "spec/001-range-summary"
+  ],
+  "postMortems": [
+    ".dag/runs/run-live-e2e-02/postmortems/001-range-summary.md"
+  ],
+  "unresolvedErrors": [
+    "001-range-summary: task planning failed: provider timed out after 180111 ms"
+  ],
+  "effectiveConfigDigest": "a57077ba2bc5bed814e38f6d21403b3b586651bde95a89fca21c18abaccd3590",
+  "artifacts": {
+    "runDir": ".dag/runs/run-live-e2e-02",
+    "statePath": ".dag/runs/run-live-e2e-02/run-state.json",
+    "journalPath": ".dag/runs/run-live-e2e-02/events.jsonl",
+    "configPath": ".dag/runs/run-live-e2e-02/effective-config.json",
+    "conventionsPath": ".dag/runs/run-live-e2e-02/shared-conventions.md",
+    "handoffPath": ".dag/runs/run-live-e2e-02/handoff.md",
+    "logsDir": ".dag/runs/run-live-e2e-02/logs",
+    "reportPath": ".dag/runs/run-live-e2e-02/report.md"
+  }
+}

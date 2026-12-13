@@ -1,0 +1,1 @@
+- [x] Stories specify observable outcomes, failure cases, scope and success criteria.

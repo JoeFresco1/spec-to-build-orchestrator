@@ -1,0 +1,58 @@
+diff --git a/src/tinycalc/ranges.py b/src/tinycalc/ranges.py
+index 926a69a..c62f144 100644
+--- a/src/tinycalc/ranges.py
++++ b/src/tinycalc/ranges.py
+@@ -4,13 +4,12 @@ from __future__ import annotations
+ 
+ 
+ def summarize_ranges(numbers: list[int]) -> str:
+-    """Summarize integer runs as a compact comma-separated string.
++    """Summarize integer values as an ordered comma-separated string.
+ 
+     Duplicate values are removed and the remaining values are sorted in
+-    ascending order before grouping. A run of three or more consecutive values
+-    is rendered as ``"start-end"``; a single value is rendered verbatim, and a
+-    pair is rendered as two separate entries joined by a comma. Negative
+-    integers are supported, so ``[-3, -2, -1]`` renders as ``-3--1``.
++    ascending order. Each value is currently rendered as its own entry; entry
++    grouping for consecutive runs is added separately. The caller's list is
++    copied before any processing and is never mutated.
+ 
+     Args:
+         numbers: Integer values, in any order, possibly containing duplicates.
+@@ -19,31 +18,12 @@ def summarize_ranges(numbers: list[int]) -> str:
+         The comma-separated summary, or the empty string for empty input.
+ 
+     Edge cases:
+-        An empty list yields ``""``. A pair is never collapsed into a range.
++        An empty list yields ``""``. Duplicates collapse to a single entry and
++        negative integers render verbatim, so ``[-2, -10, -2]`` yields
++        ``"-10,-2"``.
+     """
+     if not numbers:
+         return ""
+ 
+     ordered = sorted(set(numbers))
+-    pieces: list[str] = []
+-    start = ordered[0]
+-    end = ordered[0]
+-
+-    for value in ordered[1:]:
+-        if value == end + 1:
+-            end = value
+-            continue
+-        pieces.append(_render_group(start, end))
+-        start = end = value
+-
+-    pieces.append(_render_group(start, end))
+-    return ",".join(pieces)
+-
+-
+-def _render_group(start: int, end: int) -> str:
+-    """Render one group of consecutive values as a range, single, or pair."""
+-    if end - start >= 2:
+-        return f"{start}-{end}"
+-    if start == end:
+-        return str(start)
+-    return f"{start},{end}"
++    return ",".join(str(value) for value in ordered)

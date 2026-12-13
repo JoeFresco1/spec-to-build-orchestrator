@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "checkId": "b4a48312-6904-4e12-b002-63715aef5cba",
+  "kind": "task-local",
+  "specId": "001-range-summary",
+  "taskId": "t06",
+  "argv": [
+    "python",
+    "checker/check_ranges.py"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-12-10T02:45:54.074562Z",
+  "endedAt": "2026-12-10T02:45:54.138315Z",
+  "exitCode": 0,
+  "outcome": "passed",
+  "timedOut": false,
+  "durationMs": 62,
+  "stdoutPath": ".dag/runs/run-live-e2e-04/specs/001-range-summary/checks/b4a48312-6904-4e12-b002-63715aef5cba/stdout.log",
+  "stderrPath": ".dag/runs/run-live-e2e-04/specs/001-range-summary/checks/b4a48312-6904-4e12-b002-63715aef5cba/stderr.log"
+}

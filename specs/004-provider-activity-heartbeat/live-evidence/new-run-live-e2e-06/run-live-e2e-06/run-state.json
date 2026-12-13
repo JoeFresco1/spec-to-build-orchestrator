@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "runId": "run-live-e2e-06",
+  "runStatus": "completed",
+  "createdAt": "2026-12-10T21:47:51.394671Z",
+  "updatedAt": "2026-12-10T22:07:01.107430Z",
+  "baseCommitSha": "9ba05d848dfa8336e9c65dfbac17a4df9b57848a",
+  "baseBranch": "main",
+  "integrationBranch": "integration/run-live-e2e-06",
+  "integrationHead": "c188e212ff8f72b2df81e7f7a6169d73d1fee7ae",
+  "graphDigest": "b730eeb62d7ec1264b912cdc6481a18442ecc03a2b51ed1132bfc279d5f42cd6",
+  "configDigest": "34b1e6ccb371b1f15aa0bb36020ee3b4852a68104524bff7ab63832f1fceb4ed",
+  "specs": [
+    {
+      "id": "001-range-summary",
+      "specDir": "specs/001-range-summary",
+      "specDigest": "f5f6c4d12a4985e42380b687f7f5ce1ae9de61cbafa85002544e465e4e96563e",
+      "dependsOn": [],
+      "status": "done",
+      "commitSha": "c5f98301e1eb96d9845b3a95573b732fd94dd158",
+      "mergeCommitSha": "c188e212ff8f72b2df81e7f7a6169d73d1fee7ae",
+      "parkedBranch": null,
+      "blockedBy": [],
+      "blockingCause": null,
+      "tier1FixesUsed": 0,
+      "tier2RebuildsUsed": 0,
+      "taskPlanRevision": 2,
+      "lastPassingCommitSha": "c5f98301e1eb96d9845b3a95573b732fd94dd158",
+      "postMortemPath": null,
+      "createdAt": "2026-12-10T21:47:51.394437Z",
+      "updatedAt": "2026-12-10T22:06:59.596629Z"
+    }
+  ],
+  "finalE2eFixUsed": 0,
+  "finalFixBranch": null,
+  "haltReason": null,
+  "unresolvedOperationId": null,
+  "lastEventSeq": 46
+}

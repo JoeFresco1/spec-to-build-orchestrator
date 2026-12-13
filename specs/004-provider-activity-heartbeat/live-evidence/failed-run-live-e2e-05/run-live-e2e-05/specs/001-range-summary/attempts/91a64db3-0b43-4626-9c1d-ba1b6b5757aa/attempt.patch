@@ -1,0 +1,44 @@
+diff --git a/src/tinycalc/__init__.py b/src/tinycalc/__init__.py
+new file mode 100644
+index 0000000..efcf1c0
+--- /dev/null
++++ b/src/tinycalc/__init__.py
+@@ -0,0 +1 @@
++"""tinycalc package."""
+diff --git a/src/tinycalc/ranges.py b/src/tinycalc/ranges.py
+new file mode 100644
+index 0000000..4df4154
+--- /dev/null
++++ b/src/tinycalc/ranges.py
+@@ -0,0 +1,31 @@
++"""Summarize ascending integer runs into a compact string."""
++
++from __future__ import annotations
++
++
++def _render_run(run: list[int]) -> list[str]:
++    """Render one consecutive run as one or two pieces."""
++    if len(run) == 1:
++        return [str(run[0])]
++    if len(run) == 2:
++        return [str(run[0]), str(run[1])]
++    return [f"{run[0]}-{run[-1]}"]
++
++
++def summarize_ranges(numbers: list[int]) -> str:
++    """Return a comma-joined summary of deduplicated, sorted integer runs."""
++    ordered = sorted(set(numbers))
++    if not ordered:
++        return ""
++
++    pieces: list[str] = []
++    run: list[int] = [ordered[0]]
++    for value in ordered[1:]:
++        if value == run[-1] + 1:
++            run.append(value)
++        else:
++            pieces.extend(_render_run(run))
++            run = [value]
++    pieces.extend(_render_run(run))
++
++    return ",".join(pieces)

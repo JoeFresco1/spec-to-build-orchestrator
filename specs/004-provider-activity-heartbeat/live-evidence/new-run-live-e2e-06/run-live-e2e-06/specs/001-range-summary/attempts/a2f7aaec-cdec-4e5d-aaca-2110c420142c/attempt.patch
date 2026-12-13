@@ -1,0 +1,132 @@
+diff --git a/tests/test_ranges_unseen.py b/tests/test_ranges_unseen.py
+new file mode 100644
+index 0000000..d39a383
+--- /dev/null
++++ b/tests/test_ranges_unseen.py
+@@ -0,0 +1,126 @@
++"""Unseen-case, permutation, and purity tests for ``summarize_ranges``.
++
++None of the values below appear in the specification or in the independent
++checker. Expectations are built independently of the module under test.
++"""
++
++from __future__ import annotations
++
++import ast
++import itertools
++import sys
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(ROOT / "src"))
++
++import tinycalc.ranges as ranges_module  # noqa: E402
++from tinycalc.ranges import summarize_ranges  # noqa: E402
++
++ALLOWED_IMPORTS = {
++    "__future__",
++    "collections",
++    "functools",
++    "itertools",
++    "math",
++    "typing",
++}
++BANNED_CALLS = {"print", "open", "input", "eval", "exec", "compile"}
++
++
++def _summarize_blocks(blocks: list[list[int]]) -> str:
++    """Render contiguous blocks independently of the implementation module."""
++    pieces: list[str] = []
++    for block in blocks:
++        if len(block) >= 3:
++            pieces.append(str(block[0]) + "-" + str(block[-1]))
++        elif len(block) == 2:
++            pieces.append(str(block[0]))
++            pieces.append(str(block[1]))
++        else:
++            pieces.append(str(block[0]))
++    return ",".join(pieces)
++
++
++def test_unseen_values_produce_a_compact_range() -> None:
++    assert summarize_ranges([100, 101, 102, 107]) == "100-102,107"
++
++
++def test_unseen_mixed_batch_with_gaps_and_duplicates() -> None:
++    values = [42, 40, 41, 45, 45, 47, 48, 49]
++    assert summarize_ranges(values) == "40-42,45,47-49"
++
++
++def test_generated_contiguous_progression_matches_independent_range() -> None:
++    start = 900
++    count = 37
++    values = [start + offset for offset in range(count)]
++    expected = str(values[0]) + "-" + str(values[-1])
++    assert summarize_ranges(values) == expected
++
++
++def test_generated_mixed_progression_matches_independent_expectation() -> None:
++    blocks: list[list[int]] = []
++    values: list[int] = []
++    cursor = 500
++    for block_index in range(12):
++        length = block_index % 4 + 1
++        block = [cursor + offset for offset in range(length)]
++        blocks.append(block)
++        values.extend(block)
++        cursor += length + (block_index % 3) + 1
++
++    expected = _summarize_blocks(blocks)
++    assert summarize_ranges(values) == expected
++
++
++def test_generated_progression_is_invariant_under_reversal_and_duplication() -> None:
++    values = [index * 5 - 13 for index in range(30)]
++    expected = summarize_ranges(values)
++    assert summarize_ranges(list(reversed(values))) == expected
++    assert summarize_ranges(values + values[:10]) == expected
++
++
++def test_permutations_of_the_same_values_give_identical_output() -> None:
++    values = [61, 62, 63, 66, 70, 70, 71, 80]
++    results = {
++        summarize_ranges(list(permutation))
++        for permutation in itertools.islice(itertools.permutations(values), 240)
++    }
++    assert results == {"61-63,66,70,71,80"}
++
++
++def test_input_list_is_not_mutated() -> None:
++    values = [9, 7, 8, 8, 11]
++    original = list(values)
++    summarize_ranges(values)
++    assert values == original
++
++
++def test_module_has_no_forbidden_calls_or_global_statements() -> None:
++    source = Path(ranges_module.__file__).read_text(encoding="utf-8")
++    tree = ast.parse(source)
++
++    call_names = [
++        node.func.id
++        for node in ast.walk(tree)
++        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
++    ]
++    assert not BANNED_CALLS.intersection(call_names)
++    assert not [node for node in ast.walk(tree) if isinstance(node, ast.Global)]
++
++
++def test_module_imports_only_allowed_standard_library_modules() -> None:
++    source = Path(ranges_module.__file__).read_text(encoding="utf-8")
++    tree = ast.parse(source)
++
++    imported = [alias.name for node in ast.walk(tree) if isinstance(node, ast.Import) for alias in node.names]
++    imported.extend(
++        node.module or ""
++        for node in ast.walk(tree)
++        if isinstance(node, ast.ImportFrom)
++    )
++    unexpected = sorted(
++        name for name in imported if name.split(".")[0] not in ALLOWED_IMPORTS
++    )
++    assert unexpected == []

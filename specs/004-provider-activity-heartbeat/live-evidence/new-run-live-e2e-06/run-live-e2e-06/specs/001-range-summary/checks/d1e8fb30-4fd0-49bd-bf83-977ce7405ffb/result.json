@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "checkId": "d1e8fb30-4fd0-49bd-bf83-977ce7405ffb",
+  "kind": "task-local",
+  "specId": "001-range-summary",
+  "taskId": "T007",
+  "argv": [
+    "python",
+    "-c",
+    "import pathlib, subprocess, sys; path = pathlib.Path('tests/test_ranges_cases.py'); assert path.is_file(), 'tests/test_ranges_cases.py missing'; text = path.read_text(encoding='utf-8'); assert 'summarize_ranges' in text, 'test file does not exercise summarize_ranges'; assert '100' in text and '107' in text, 'unseen regression case missing'; assert 'skip' not in text and 'xfail' not in text, 'skip/xfail marker present'; p = subprocess.run([sys.executable, '-m', 'pytest', '-q', '-p', 'no:cacheprovider', str(path)], capture_output=True, text=True); out = p.stdout + p.stderr; assert p.returncode == 0, out; low = out.lower(); assert ' passed' in low and 'skipped' not in low and 'xfail' not in low, out; print(out.strip().splitlines()[-1] if out.strip() else 'T007 OK')"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-12-10T21:59:59.965936Z",
+  "endedAt": "2026-12-10T22:00:01.348534Z",
+  "exitCode": 0,
+  "outcome": "passed",
+  "timedOut": false,
+  "durationMs": 1381,
+  "stdoutPath": ".dag/runs/run-live-e2e-06/specs/001-range-summary/checks/d1e8fb30-4fd0-49bd-bf83-977ce7405ffb/stdout.log",
+  "stderrPath": ".dag/runs/run-live-e2e-06/specs/001-range-summary/checks/d1e8fb30-4fd0-49bd-bf83-977ce7405ffb/stderr.log"
+}

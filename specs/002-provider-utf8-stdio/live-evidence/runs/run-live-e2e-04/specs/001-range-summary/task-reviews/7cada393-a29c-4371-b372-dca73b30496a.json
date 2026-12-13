@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "7cada393-a29c-4371-b372-dca73b30496a",
+  "reviewType": "plan",
+  "reviewerRole": "task-ordering-testability",
+  "subjectId": "001-range-summary",
+  "planRevision": 1,
+  "approved": false,
+  "issues": [
+    {
+      "severity": "high",
+      "targetId": "v02-pytest",
+      "summary": "Acceptance says 'No tests are skipped or xfailed', but the check is a plain `pytest -q tests` run whose exit code is 0 even when tests are skipped or xfailed, so the criterion is not verified and a skipped edge test would still pass the gate.",
+      "suggestedFix": "Make the check fail on skips/xfails, e.g. run `python -m pytest -q -rs tests` and assert the captured output contains no 'skipped'/'xfailed' lines (or wrap it in a one-line Python harness on subprocess output) before exiting 0."
+    },
+    {
+      "severity": "medium",
+      "targetId": "t04-edge-tests",
+      "summary": "The check only requires `pytest -q tests/test_ranges_edges.py` to exit 0; a single trivial passing test satisfies it, even though acceptance requires duplicates with gaps, large gaps, negative singleton/pair/range, and a long consecutive run.",
+      "suggestedFix": "Assert the required cases exist, e.g. add a check that the test file's parametrization/assertions mention the required inputs (`[1,1,2,5]`-style duplicates-with-gaps, large gap, `-5`, `-10,-9`, `-3--1`, a >=5-length run) or pin expected test node ids with `--collect-only`."
+    },
+    {
+      "severity": "medium",
+      "targetId": "v07-final-acceptance",
+      "summary": "The final gate's acceptance criterion 'no scratch or build artifacts are introduced' is not exercised by its command, which re-runs only checker/pytest/compileall/mypy and never inspects the working tree.",
+      "suggestedFix": "Append a `git status --porcelain` assertion to the final gate that allows only the intended new files (`src/tinycalc/*`, `tests/test_ranges_edges.py`) and ignored caches, failing on any other entry."
+    },
+    {
+      "severity": "low",
+      "targetId": "v04-mypy-strict",
+      "summary": "Acceptance states no blanket `type: ignore` and no unnecessary `Any` are required, but `mypy --strict` only flags *unused* ignores; a used ignore or an explicit `Any` annotation could still pass.",
+      "suggestedFix": "Add a grep/AST assertion to the check that fails on any `type: ignore` comment and on `Any` appearing in the module source, or scope the criterion to what mypy actually enforces."
+    },
+    {
+      "severity": "low",
+      "targetId": "v06-purity-audit",
+      "summary": "t01/t03 acceptance requires a package `__init__.py` docstring, a module docstring, and docstrings/annotations on helpers, but the audit inspects only `summarize_ranges` in `ranges.py`; those criteria are unverified.",
+      "suggestedFix": "Extend the AST audit to check `src/tinycalc/__init__.py` has a module docstring and that every `FunctionDef` in `ranges.py` (including helpers) has a docstring and annotated parameters/return."
+    }
+  ],
+  "summary": "Dependencies are acyclic with no forward references, and each task's check is executable using only that task plus its dependsOn (t01-t03 positive/negative slices, t04 edge tests, v01-v06 after t03/t04, v07 after all). Baseline protected files are tracked and clean, the checker/contract test self-inject `src`, and pytest/mypy are installed, so the plan is runnable. Gaps are in verification coverage: the pytest gate cannot detect skipped/xfailed tests, the edge-test task does not verify required cases, and the final gate does not check artifact cleanliness; minor gaps in mypy/purity criteria.",
+  "inputDigest": "41174abfdf94f67aae4d038b5a8fffc9ad0e7aadbb9fde7649a890d8e515f4bc",
+  "diffDigest": null,
+  "antiCheating": null,
+  "createdAt": "2026-12-10T02:36:57.135692Z",
+  "evidencePath": ".dag/runs/run-live-e2e-04/specs/001-range-summary/task-reviews/7cada393-a29c-4371-b372-dca73b30496a.json"
+}

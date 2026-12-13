@@ -1,0 +1,15 @@
+diff --git a/src/tinycalc/ranges.py b/src/tinycalc/ranges.py
+index fce27a0..8c9d247 100644
+--- a/src/tinycalc/ranges.py
++++ b/src/tinycalc/ranges.py
+@@ -2,9 +2,9 @@ from __future__ import annotations
+ 
+ 
+ def _render_group(group: list[int]) -> list[str]:
+-    """Render one run of consecutive values as separate entries."""
+-    if len(group) == 2:
+-        return [str(group[0]), str(group[1])]
++    """Render one run of consecutive values, compressing runs of three or more."""
++    if len(group) >= 3:
++        return [str(group[0]) + "-" + str(group[-1])]
+     return [str(value) for value in group]

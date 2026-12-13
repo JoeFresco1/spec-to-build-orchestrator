@@ -1,0 +1,15 @@
+diff --git a/src/tinycalc/ranges.py b/src/tinycalc/ranges.py
+index 0562527..c6be167 100644
+--- a/src/tinycalc/ranges.py
++++ b/src/tinycalc/ranges.py
+@@ -42,8 +42,8 @@ def _render_run(run: tuple[int, int]) -> str:
+     if length == 1:
+         return str(start)
+     if length == 2:
+-        return f"{start},{end}"
+-    return f"{start}-{end}"
++        return str(start) + "," + str(end)
++    return str(start) + "-" + str(end)
+ 
+ 
+ def summarize_ranges(numbers: list[int]) -> str:

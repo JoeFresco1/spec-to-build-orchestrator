@@ -1,0 +1,32 @@
+[
+  {
+    "t": 7.015836399994441,
+    "stream": "OUT",
+    "line": "{\"type\":\"step_start\",\"timestamp\":1796938246951,\"sessionID\":\"ses_d9e226ce7ffeQPQfhzqDPDiTaC\",\"part\":{\"id\":\"prt_261ddab27001bI0qlOEBG0ohBH\",\"sessionID\":\"ses_d9e226ce7ffeQPQfhzqDPDiTaC\",\"messageID\":\"msg_261dda48b00187BfAyTIVsMZ2r\",\"type\":\"step-start\"}}"
+  },
+  {
+    "t": 33.41226809998625,
+    "stream": "OUT",
+    "line": "{\"type\":\"tool_use\",\"timestamp\":1796938273319,\"sessionID\":\"ses_d9e226ce7ffeQPQfhzqDPDiTaC\",\"part\":{\"partID\":\"prt_261ddad90002RLKmCEV8xPnz1l\",\"sessionID\":\"ses_d9e226ce7ffeQPQfhzqDPDiTaC\",\"messageID\":\"msg_261dda48b00187BfAyTIVsMZ2r\",\"type\":\"tool\",\"id\":\"call_8fe7bdbb88ae4dfbbb2757e3\",\"tool\":\"shell\",\"state\":{\"status\":\"completed\",\"input\":{\"command\":\"powershell -NoProfile -Command \\\"Start-Sleep -Seconds 25; Write-Output PROBE_DONE\\\"\"},\"output\":\"PROBE_DONE\\r\\n\",\"title\":\"shell\",\"metadata\":{\"metadata\":{\"status\":\"completed\",\"truncated\":false,\"exit\":0},\"content\":[{\"type\":\"text\",\"text\":\"PROBE_DONE\\r\\n\"}],\"providerCall\":{\"executed\":false,\"state\":{\"itemId\":\"fc_1de87cf009774c609bd4ca4e80c25dbe\"}},\"providerResult\":{\"executed\":false},\"rawInput\":\"{\\\"command\\\":\\\"powershell -NoProfile -Command \\\\\\\"Start-Sleep -Seconds 25; Write-Output PROBE_DONE\\\\\\\"\\\"}\"},\"time\":{\"start\":1796938247568,\"end\":1796938273319}}}}"
+  },
+  {
+    "t": 33.41232049999235,
+    "stream": "OUT",
+    "line": "{\"type\":\"step_finish\",\"timestamp\":1796938273322,\"sessionID\":\"ses_d9e226ce7ffeQPQfhzqDPDiTaC\",\"part\":{\"id\":\"prt_261de122a001e2CKPEGRN1BeUD\",\"sessionID\":\"ses_d9e226ce7ffeQPQfhzqDPDiTaC\",\"messageID\":\"msg_261dda48b00187BfAyTIVsMZ2r\",\"type\":\"step-finish\",\"reason\":\"tool-calls\",\"cost\":0,\"tokens\":{\"input\":7840,\"output\":61,\"reasoning\":76,\"cache\":{\"read\":1920,\"write\":0}}}}"
+  },
+  {
+    "t": 34.44758949999232,
+    "stream": "OUT",
+    "line": "{\"type\":\"step_start\",\"timestamp\":1796938274388,\"sessionID\":\"ses_d9e226ce7ffeQPQfhzqDPDiTaC\",\"part\":{\"id\":\"prt_261de1653001AAHkqa3ww40O4o\",\"sessionID\":\"ses_d9e226ce7ffeQPQfhzqDPDiTaC\",\"messageID\":\"msg_261de1240001EizikxjpAXgHuG\",\"type\":\"step-start\"}}"
+  },
+  {
+    "t": 34.57104629999958,
+    "stream": "OUT",
+    "line": "{\"type\":\"text\",\"timestamp\":1796938274516,\"sessionID\":\"ses_d9e226ce7ffeQPQfhzqDPDiTaC\",\"part\":{\"id\":\"prt_261de1658001KP8xiJmhFSeL0F\",\"sessionID\":\"ses_d9e226ce7ffeQPQfhzqDPDiTaC\",\"messageID\":\"msg_261de1240001EizikxjpAXgHuG\",\"type\":\"text\",\"text\":\"{\\\"schemaVersion\\\":1,\\\"summary\\\":\\\"probe\\\",\\\"changedFiles\\\":[],\\\"testsRun\\\":[],\\\"blockedReason\\\":null}\",\"time\":{\"start\":1796938274392,\"end\":1796938274516}}}"
+  },
+  {
+    "t": 34.58633409999311,
+    "stream": "OUT",
+    "line": "{\"type\":\"step_finish\",\"timestamp\":1796938274522,\"sessionID\":\"ses_d9e226ce7ffeQPQfhzqDPDiTaC\",\"part\":{\"id\":\"prt_261de16da0016XZrwfDqDpcqeq\",\"sessionID\":\"ses_d9e226ce7ffeQPQfhzqDPDiTaC\",\"messageID\":\"msg_261de1240001EizikxjpAXgHuG\",\"type\":\"step-finish\",\"reason\":\"stop\",\"cost\":0,\"tokens\":{\"input\":186,\"output\":29,\"reasoning\":0,\"cache\":{\"read\":9728,\"write\":0}}}}"
+  }
+]

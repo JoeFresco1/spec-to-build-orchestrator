@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "227d9e9c-c8ed-459d-ac0d-e7f94e32cd6b",
+  "reviewType": "plan",
+  "reviewerRole": "spec-coverage",
+  "subjectId": "spec-dag",
+  "planRevision": 1,
+  "approved": true,
+  "issues": [],
+  "summary": "Single-spec proposal: only dependency edge is 001-range-summary with an empty dependsOn list, so there are no cross-spec ordering constraints to violate. No hard contradictions between the spec and the shared conventions: the spec and conventions agree on module path (src/tinycalc/ranges.py), import name (tinycalc), stdlib-only, purity/determinism, read-only checker and contract test files, and the same four verification gates. The spec's function signature and behavior are self-contained; the only notable deviation is Python typing style (list[int] satisfies both spec and conventions), so no missing or conflicting ownership exists.",
+  "inputDigest": "8f335bf6cd59f48fdad82543225b03874de338ee4bf31bf19fd3b211396e31ff",
+  "diffDigest": null,
+  "antiCheating": null,
+  "createdAt": "2026-12-10T21:47:18.911607Z",
+  "evidencePath": ".dag/runs/run-live-e2e-06/evidence/reviews/227d9e9c-c8ed-459d-ac0d-e7f94e32cd6b.json"
+}

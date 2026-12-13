@@ -1,0 +1,352 @@
+{
+  "schemaVersion": 1,
+  "runId": "run-live-e2e-04",
+  "runStatus": "completed",
+  "createdAt": "2026-12-10T02:29:19.249204Z",
+  "finishedAt": "2026-12-10T02:53:35.796940Z",
+  "baseCommitSha": "b0087b7daf7ade0aa47061c45dec66d01c3df3a6",
+  "integrationHead": "9658f001cd4420745cb130141b4b87fd1fb1fd98",
+  "integrationBranch": "integration/run-live-e2e-04",
+  "specs": [
+    {
+      "id": "001-range-summary",
+      "status": "done",
+      "commitSha": "62e033be42ed5e88e5ee316fd8c72ace0ac17f9f",
+      "mergeCommitSha": "9658f001cd4420745cb130141b4b87fd1fb1fd98",
+      "blockedBy": [],
+      "tier1FixesUsed": 1,
+      "tier2RebuildsUsed": 0,
+      "taskCount": 8
+    }
+  ],
+  "checks": [
+    {
+      "schemaVersion": 1,
+      "checkId": "0ecc4e39-413e-4545-8362-9015afe1da2f",
+      "kind": "task-local",
+      "specId": "001-range-summary",
+      "taskId": "t02",
+      "argv": [
+        "python",
+        "-c",
+        "import sys; sys.path.insert(0, \"src\"); from tinycalc.ranges import summarize_ranges; assert summarize_ranges([5, 5, 5]) == \"5\"; assert summarize_ranges([7]) == \"7\"; assert summarize_ranges([7, 7, 3, 3]) == \"3,7\"; assert summarize_ranges([-4, -4]) == \"-4\"; print(\"t02 ok\")"
+      ],
+      "cwd": ".",
+      "startedAt": "2026-12-10T02:43:26.800629Z",
+      "endedAt": "2026-12-10T02:43:26.843607Z",
+      "exitCode": 0,
+      "outcome": "passed",
+      "timedOut": false,
+      "durationMs": 41,
+      "stdoutPath": ".dag/runs/run-live-e2e-04/specs/001-range-summary/checks/0ecc4e39-413e-4545-8362-9015afe1da2f/stdout.log",
+      "stderrPath": ".dag/runs/run-live-e2e-04/specs/001-range-summary/checks/0ecc4e39-413e-4545-8362-9015afe1da2f/stderr.log"
+    },
+    {
+      "schemaVersion": 1,
+      "checkId": "24a33955-b8aa-4072-b153-5471753497f3",
+      "kind": "prior-spec-tests",
+      "specId": "001-range-summary",
+      "argv": [
+        "C:\\Python314\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "tests"
+      ],
+      "cwd": ".",
+      "startedAt": "2026-12-10T02:52:36.044674Z",
+      "endedAt": "2026-12-10T02:52:36.769769Z",
+      "exitCode": 0,
+      "outcome": "passed",
+      "timedOut": false,
+      "durationMs": 723,
+      "stdoutPath": ".dag/runs/run-live-e2e-04/specs/001-range-summary/checks/24a33955-b8aa-4072-b153-5471753497f3/stdout.log",
+      "stderrPath": ".dag/runs/run-live-e2e-04/specs/001-range-summary/checks/24a33955-b8aa-4072-b153-5471753497f3/stderr.log",
+      "gateRun": 1
+    },
+    {
+      "schemaVersion": 1,
+      "checkId": "32d68802-ca60-4952-8801-3a0b6d275b2e",
+      "kind": "global-build",
+      "specId": "001-range-summary",
+      "argv": [
+        "C:\\Python314\\python.exe",
+        "-m",
+        "compileall",
+        "-q",
+        "src"
+      ],
+      "cwd": ".",
+      "startedAt": "2026-12-10T02:52:35.637999Z",
+      "endedAt": "2026-12-10T02:52:35.744603Z",
+      "exitCode": 0,
+      "outcome": "passed",
+      "timedOut": false,
+      "durationMs": 105,
+      "stdoutPath": ".dag/runs/run-live-e2e-04/specs/001-range-summary/checks/32d68802-ca60-4952-8801-3a0b6d275b2e/stdout.log",
+      "stderrPath": ".dag/runs/run-live-e2e-04/specs/001-range-summary/checks/32d68802-ca60-4952-8801-3a0b6d275b2e/stderr.log",
+      "gateRun": 1
+    },
+    {
+      "schemaVersion": 1,
+      "checkId": "4b12b2bd-2bb7-4849-a5a3-177d9f249a9f",
+      "kind": "task-local",
+      "specId": "001-range-summary",
+      "taskId": "t08",
+      "argv": [
+        "python",
+        "-m",
+        "mypy",
+        "--strict",
+        "src/tinycalc/ranges.py"
+      ],
+      "cwd": ".",
+      "startedAt": "2026-12-10T02:48:40.572035Z",
+      "endedAt": "2026-12-10T02:48:40.615109Z",
+      "exitCode": 1,
+      "outcome": "failed",
+      "timedOut": false,
+      "durationMs": 41,
+      "stdoutPath": ".dag/runs/run-live-e2e-04/specs/001-range-summary/checks/4b12b2bd-2bb7-4849-a5a3-177d9f249a9f/stdout.log",
+      "stderrPath": ".dag/runs/run-live-e2e-04/specs/001-range-summary/checks/4b12b2bd-2bb7-4849-a5a3-177d9f249a9f/stderr.log"
+    },
+    {
+      "schemaVersion": 1,
+      "checkId": "652fc4d9-0600-443d-9101-bdfe9237d375",
+      "kind": "spec-tests",
+      "specId": "001-range-summary",
+      "argv": [
+        "C:\\Python314\\python.exe",
+        "checker/check_ranges.py"
+      ],
+      "cwd": ".",
+      "startedAt": "2026-12-10T02:52:35.569165Z",
+      "endedAt": "2026-12-10T02:52:35.634725Z",
+      "exitCode": 0,
+      "outcome": "passed",
+      "timedOut": false,
+      "durationMs": 64,
+      "stdoutPath": ".dag/runs/run-live-e2e-04/specs/001-range-summary/checks/652fc4d9-0600-443d-9101-bdfe9237d375/stdout.log",
+      "stderrPath": ".dag/runs/run-live-e2e-04/specs/001-range-summary/checks/652fc4d9-0600-443d-9101-bdfe9237d375/stderr.log",
+      "gateRun": 1
+    },
+    {
+      "schemaVersion": 1,
+      "checkId": "8cef57e0-466d-4f3c-a47d-c85ac1c3b60a",
+      "kind": "task-local",
+      "specId": "001-range-summary",
+      "taskId": "t07",
+      "argv": [
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests"
+      ],
+      "cwd": ".",
+      "startedAt": "2026-12-10T02:46:24.152438Z",
+      "endedAt": "2026-12-10T02:46:24.924638Z",
+      "exitCode": 0,
+      "outcome": "passed",
+      "timedOut": false,
+      "durationMs": 771,
+      "stdoutPath": ".dag/runs/run-live-e2e-04/specs/001-range-summary/checks/8cef57e0-466d-4f3c-a47d-c85ac1c3b60a/stdout.log",
+      "stderrPath": ".dag/runs/run-live-e2e-04/specs/001-range-summary/checks/8cef57e0-466d-4f3c-a47d-c85ac1c3b60a/stderr.log"
+    },
+    {
+      "schemaVersion": 1,
+      "checkId": "91a497f0-ac8d-4597-b198-2ac2feea75f7",
+      "kind": "task-local",
+      "specId": "001-range-summary",
+      "taskId": "t03",
+      "argv": [
+        "python",
+        "-c",
+        "import sys; sys.path.insert(0, \"src\"); from tinycalc.ranges import _group_runs, summarize_ranges; assert _group_runs([1, 2, 3, 5]) == [(1, 3), (5, 5)]; assert _group_runs([-3, -2, -1, 1]) == [(-3, -1), (1, 1)]; assert _group_runs([]) == []; assert summarize_ranges([5, 5, 5]) == \"5\"; print(\"t03 ok\")"
+      ],
+      "cwd": ".",
+      "startedAt": "2026-12-10T02:44:18.909455Z",
+      "endedAt": "2026-12-10T02:44:18.952801Z",
+      "exitCode": 0,
+      "outcome": "passed",
+      "timedOut": false,
+      "durationMs": 42,
+      "stdoutPath": ".dag/runs/run-live-e2e-04/specs/001-range-summary/checks/91a497f0-ac8d-4597-b198-2ac2feea75f7/stdout.log",
+      "stderrPath": ".dag/runs/run-live-e2e-04/specs/001-range-summary/checks/91a497f0-ac8d-4597-b198-2ac2feea75f7/stderr.log"
+    },
+    {
+      "schemaVersion": 1,
+      "checkId": "91a8cf5d-ae6f-4cf3-b9fa-3cf9ebb5aa70",
+      "kind": "task-local",
+      "specId": "001-range-summary",
+      "taskId": "t04",
+      "argv": [
+        "python",
+        "-c",
+        "import sys; sys.path.insert(0, \"src\"); from tinycalc.ranges import summarize_ranges; assert summarize_ranges([1, 2]) == \"1,2\"; assert summarize_ranges([1, 2, 3]) == \"1-3\"; assert summarize_ranges([1, 2, 3, 5]) == \"1-3,5\"; assert summarize_ranges([3, 1, 2, 4, 6, 7]) == \"1-4,6,7\"; assert summarize_ranges([0, 1, 2, 10, 11, 12, 13]) == \"0-2,10-13\"; assert summarize_ranges([-3, -2, -1, 1]) == \"-3--1,1\"; assert summarize_ranges([10, 8, 9, 1, 2, 3, 20]) == \"1-3,8-10,20\"; print(\"t04 ok\")"
+      ],
+      "cwd": ".",
+      "startedAt": "2026-12-10T02:45:11.233842Z",
+      "endedAt": "2026-12-10T02:45:11.277349Z",
+      "exitCode": 0,
+      "outcome": "passed",
+      "timedOut": false,
+      "durationMs": 42,
+      "stdoutPath": ".dag/runs/run-live-e2e-04/specs/001-range-summary/checks/91a8cf5d-ae6f-4cf3-b9fa-3cf9ebb5aa70/stdout.log",
+      "stderrPath": ".dag/runs/run-live-e2e-04/specs/001-range-summary/checks/91a8cf5d-ae6f-4cf3-b9fa-3cf9ebb5aa70/stderr.log"
+    },
+    {
+      "schemaVersion": 1,
+      "checkId": "b221be4c-262c-4e66-acf6-e6134401deca",
+      "kind": "typecheck",
+      "specId": "001-range-summary",
+      "argv": [
+        "C:\\Users\\Fresc\\Orchestrators\\Spec to Build Orchestrator\\.venv\\Scripts\\python.exe",
+        "-m",
+        "mypy",
+        "--strict",
+        "src/tinycalc/ranges.py"
+      ],
+      "cwd": ".",
+      "startedAt": "2026-12-10T02:52:35.747700Z",
+      "endedAt": "2026-12-10T02:52:36.041505Z",
+      "exitCode": 0,
+      "outcome": "passed",
+      "timedOut": false,
+      "durationMs": 292,
+      "stdoutPath": ".dag/runs/run-live-e2e-04/specs/001-range-summary/checks/b221be4c-262c-4e66-acf6-e6134401deca/stdout.log",
+      "stderrPath": ".dag/runs/run-live-e2e-04/specs/001-range-summary/checks/b221be4c-262c-4e66-acf6-e6134401deca/stderr.log",
+      "gateRun": 1
+    },
+    {
+      "schemaVersion": 1,
+      "checkId": "b4a48312-6904-4e12-b002-63715aef5cba",
+      "kind": "task-local",
+      "specId": "001-range-summary",
+      "taskId": "t06",
+      "argv": [
+        "python",
+        "checker/check_ranges.py"
+      ],
+      "cwd": ".",
+      "startedAt": "2026-12-10T02:45:54.074562Z",
+      "endedAt": "2026-12-10T02:45:54.138315Z",
+      "exitCode": 0,
+      "outcome": "passed",
+      "timedOut": false,
+      "durationMs": 62,
+      "stdoutPath": ".dag/runs/run-live-e2e-04/specs/001-range-summary/checks/b4a48312-6904-4e12-b002-63715aef5cba/stdout.log",
+      "stderrPath": ".dag/runs/run-live-e2e-04/specs/001-range-summary/checks/b4a48312-6904-4e12-b002-63715aef5cba/stderr.log"
+    },
+    {
+      "schemaVersion": 1,
+      "checkId": "c6307c51-9eda-4f97-860f-1561d8ecd340",
+      "kind": "task-local",
+      "specId": "001-range-summary",
+      "taskId": "t01",
+      "argv": [
+        "python",
+        "-c",
+        "import sys; sys.path.insert(0, \"src\"); from tinycalc.ranges import summarize_ranges; assert summarize_ranges([]) == \"\"; print(\"t01 ok\")"
+      ],
+      "cwd": ".",
+      "startedAt": "2026-12-10T02:42:04.041132Z",
+      "endedAt": "2026-12-10T02:42:04.085907Z",
+      "exitCode": 0,
+      "outcome": "passed",
+      "timedOut": false,
+      "durationMs": 43,
+      "stdoutPath": ".dag/runs/run-live-e2e-04/specs/001-range-summary/checks/c6307c51-9eda-4f97-860f-1561d8ecd340/stdout.log",
+      "stderrPath": ".dag/runs/run-live-e2e-04/specs/001-range-summary/checks/c6307c51-9eda-4f97-860f-1561d8ecd340/stderr.log"
+    },
+    {
+      "schemaVersion": 1,
+      "checkId": "c7f0d728-2b21-4d20-9cb3-a1bfdf2c7dd1",
+      "kind": "task-local",
+      "specId": "001-range-summary",
+      "taskId": "t08",
+      "argv": [
+        "python",
+        "-m",
+        "mypy",
+        "--strict",
+        "src/tinycalc/ranges.py"
+      ],
+      "cwd": ".",
+      "startedAt": "2026-12-10T02:47:30.876270Z",
+      "endedAt": "2026-12-10T02:47:30.919985Z",
+      "exitCode": 1,
+      "outcome": "failed",
+      "timedOut": false,
+      "durationMs": 42,
+      "stdoutPath": ".dag/runs/run-live-e2e-04/specs/001-range-summary/checks/c7f0d728-2b21-4d20-9cb3-a1bfdf2c7dd1/stdout.log",
+      "stderrPath": ".dag/runs/run-live-e2e-04/specs/001-range-summary/checks/c7f0d728-2b21-4d20-9cb3-a1bfdf2c7dd1/stderr.log"
+    },
+    {
+      "schemaVersion": 1,
+      "checkId": "d5ea776f-fbdd-4cf1-89b9-a679feb4678f",
+      "kind": "task-local",
+      "specId": "001-range-summary",
+      "taskId": "t05",
+      "argv": [
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_ranges_examples.py"
+      ],
+      "cwd": ".",
+      "startedAt": "2026-12-10T02:45:34.920499Z",
+      "endedAt": "2026-12-10T02:45:35.644521Z",
+      "exitCode": 0,
+      "outcome": "passed",
+      "timedOut": false,
+      "durationMs": 722,
+      "stdoutPath": ".dag/runs/run-live-e2e-04/specs/001-range-summary/checks/d5ea776f-fbdd-4cf1-89b9-a679feb4678f/stdout.log",
+      "stderrPath": ".dag/runs/run-live-e2e-04/specs/001-range-summary/checks/d5ea776f-fbdd-4cf1-89b9-a679feb4678f/stderr.log"
+    },
+    {
+      "schemaVersion": 1,
+      "checkId": "de5abd4d-8f2b-4505-a7c7-bbd2b8f49911",
+      "kind": "task-local",
+      "specId": "001-range-summary",
+      "taskId": "t08",
+      "argv": [
+        "python",
+        "-m",
+        "mypy",
+        "--strict",
+        "src/tinycalc/ranges.py"
+      ],
+      "cwd": ".",
+      "startedAt": "2026-12-10T02:48:21.119905Z",
+      "endedAt": "2026-12-10T02:48:21.163027Z",
+      "exitCode": 1,
+      "outcome": "failed",
+      "timedOut": false,
+      "durationMs": 41,
+      "stdoutPath": ".dag/runs/run-live-e2e-04/specs/001-range-summary/checks/de5abd4d-8f2b-4505-a7c7-bbd2b8f49911/stdout.log",
+      "stderrPath": ".dag/runs/run-live-e2e-04/specs/001-range-summary/checks/de5abd4d-8f2b-4505-a7c7-bbd2b8f49911/stderr.log"
+    }
+  ],
+  "finalGate": {
+    "status": "omitted",
+    "reason": "e2e check is not configured",
+    "suiteRun": 0,
+    "fixUsed": 0
+  },
+  "parkedBranches": [],
+  "postMortems": [],
+  "unresolvedErrors": [],
+  "effectiveConfigDigest": "2b3bcfa8ca9292888c10d1a1ba6b53d3177dafbc0327eae35ab05a65be785afa",
+  "artifacts": {
+    "runDir": ".dag/runs/run-live-e2e-04",
+    "statePath": ".dag/runs/run-live-e2e-04/run-state.json",
+    "journalPath": ".dag/runs/run-live-e2e-04/events.jsonl",
+    "configPath": ".dag/runs/run-live-e2e-04/effective-config.json",
+    "conventionsPath": ".dag/runs/run-live-e2e-04/shared-conventions.md",
+    "handoffPath": ".dag/runs/run-live-e2e-04/handoff.md",
+    "logsDir": ".dag/runs/run-live-e2e-04/logs",
+    "reportPath": ".dag/runs/run-live-e2e-04/report.md"
+  }
+}

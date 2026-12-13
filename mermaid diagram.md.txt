@@ -1,0 +1,78 @@
+%% Current v2.2 | previous version in specs/008-rebuild-regressions/architecture-v2.1.mmd
+flowchart TD
+    subgraph phase1["1. Upfront Spec Planning (Once)"]
+        A["Select Spec Kit feature directories"] --> B["Spec Planner: order Spec DAG + write shared-conventions.md"]
+        B --> C["2 Reviewers: audit spec order & hard cross-spec conflicts"]
+        C --> D["Spec Planner revises once"]
+        D --> E{"Code: valid acyclic Spec DAG?"}
+        E -- "No" --> EB{"Correction available?"}
+        EB -- "Yes" --> E1["Targeted graph syntax fix"]
+        E1 --> E
+        EB -- "No" --> X["Stop & report planning error"]
+        E -- "Yes" --> F["Save run-state.json & lock Spec DAG"]
+        F --> G{"Plan only?"}
+        G -- "Yes" --> H["Return saved Spec DAG for inspection"]
+        G -- "No" --> I["Create/reuse integration branch & handoff.md"]
+    end
+
+    subgraph phase2["2. Deterministic Per-Spec Loop (Pure Code Runner)"]
+        I --> J{"Next ready spec in DAG?"}
+        J -- "Yes" --> K["Check selected spec digests and checkout ephemeral branch spec/&lt;id&gt; off integration"]
+        K --> L["JIT Planner: read 1 spec + live repo + conventions + handoff.md (+ post-mortem)"]
+        L --> M["2 Specialized Reviewers: Spec Coverage & Ordering/Testability"]
+        M --> N["JIT Planner revises once"]
+        N --> O{"Code: valid topo-sorted Task DAG?"}
+        O -- "No" --> OB{"Task plan correction available?"}
+        OB -- "Yes" --> O1["Targeted task-graph fix"]
+        O1 --> O
+        O -- "Yes" --> P["Execute tasks sequentially on spec/&lt;id&gt;<br/>Configured verify commands run directly. Workers handle other tasks."]
+        P --> Q{"All tasks passed?"}
+        Q -- "Yes" --> S["Spec Gate: spec tests + global build/typecheck + prior spec tests"]
+        S --> S1{"Tests pass?"}
+        S1 -- "Fail" --> S2["1 deterministic flake re-run"]
+        S2 --> S3{"Still failing?"}
+        S3 -- "No" --> REPLAY
+        S1 -- "Pass" --> REPLAY{"Tier 2 retained Python tests pass or none required?"}
+        REPLAY -- "Yes" --> T["1 Diff Review: verify spec coverage & reject weakened tests/type bypasses"]
+        T -- "Invalid output or repository mutation" --> HALT["Halt for inspection"]
+        T --> T_OK{"Review passes?"}
+        T_OK -- "Yes" --> U["Merge spec/&lt;id&gt; into integration;<br/>append 4-6 bullets to handoff.md;<br/>retain task evidence & mark done"]
+        U --> J
+    end
+
+    subgraph repair["3-Tier Self-Repair Ladder (Per Spec)"]
+        R_DEC{"Persisted budget left for this spec?<br/>No reset on resume or rebuild"}
+        R_DEC -- "Tier 1: Tactical Fix (max 2)" --> T1["Strong Fixer: patch spec/&lt;id&gt; using error logs + prior attempt diffs"]
+        T1 -- "No changes" --> R_DEC
+        R_DEC -- "Tier 2: Clean-Slate (max 1)" --> T2A["Retain failing Python tests and provide recorded check history to post-mortem"]
+        T2A --> T2B["git reset --hard integration (wipe tangled spec/&lt;id&gt;)"]
+        R_DEC -- "Tier 3: Exhausted" --> T3["Park spec/&lt;id&gt; + post-mortem;<br/>fail spec and block transitive dependents"]
+    end
+
+    OB -- "No" --> T3
+    Q -- "Task exhausted local retries" --> R_DEC
+    S3 -- "Yes" --> R_DEC
+    REPLAY -- "No" --> R_DEC
+    T_OK -- "No" --> R_DEC
+    T1 -- "Patch applied. Recheck failed task if any, then rerun gates" --> P
+    T2B --> L
+    T3 --> J
+
+    subgraph phase3["3. Final Gate & Handoff (Once at End)"]
+        J -- "No runnable specs left" --> V{"Merged specs > 0 & slow E2E configured?"}
+        V -- "No" --> Z
+        V -- "Yes" --> W["Run slow E2E suite"]
+        W --> W1{"E2E passes?"}
+        W1 -- "Pass" --> Z
+        W1 -- "Fail" --> W2["1 deterministic flake re-run"]
+        W2 --> W3{"Still failing?"}
+        W3 -- "No" --> Z
+        W3 -- "Yes" --> W4{"Final fix budget left (max 1)?"}
+        W4 -- "Yes" --> W5["Strong Fixer on temp branch + 1 diff review"]
+        W5 --> W7{"Review, distinct merged-spec checks and one E2E pass?"}
+        W7 -- "Yes" --> W_OK["Merge verified temporary branch to integration"]
+        W_OK --> Z
+        W7 -- "No" --> W6
+        W4 -- "No" --> W6["Keep failure logs and any parked fix branch"]
+        W6 --> Z["Save final report (done / blocked / parked branches);<br/>retain integration branch for human merge"]
+    end

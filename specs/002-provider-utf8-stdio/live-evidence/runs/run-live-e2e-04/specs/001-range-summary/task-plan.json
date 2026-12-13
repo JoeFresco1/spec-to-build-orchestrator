@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 1,
+  "specId": "001-range-summary",
+  "revision": 3,
+  "planDigest": "69660573a7c88f9036ad9d45048979ea593df69daac6323468d181bea27f2be9",
+  "createdAt": "2026-12-10T02:41:27.916268Z",
+  "tasks": [
+    {
+      "id": "t01",
+      "type": "build",
+      "title": "Create tinycalc package and ranges module skeleton",
+      "description": "Create src/tinycalc/__init__.py (empty package marker with module docstring) and src/tinycalc/ranges.py with a module docstring and a real, minimally working `summarize_ranges(numbers: list[int]) -> str` that returns \"\" for empty input. Fully annotate the public function. Do not add I/O, printing, global state, stubs, or passthrough wrappers. Do not touch checker/check_ranges.py or tests/test_ranges_contract.py.",
+      "dependsOn": [],
+      "localCheckCmd": [
+        "python",
+        "-c",
+        "import sys; sys.path.insert(0, \"src\"); from tinycalc.ranges import summarize_ranges; assert summarize_ranges([]) == \"\"; print(\"t01 ok\")"
+      ],
+      "acceptanceCriteria": [
+        "src/tinycalc/__init__.py and src/tinycalc/ranges.py exist",
+        "`from tinycalc.ranges import summarize_ranges` succeeds with src on sys.path",
+        "summarize_ranges([]) returns the empty string",
+        "summarize_ranges has a complete type annotation on its signature"
+      ]
+    },
+    {
+      "id": "t02",
+      "type": "build",
+      "title": "Deduplicate, sort ascending, and render single values",
+      "description": "Add a small pure helper that removes duplicates and sorts the input ascending, then use it so that each distinct non-consecutive value renders as its own `str(n)` piece. Keep the empty-input behavior returning \"\". Annotate all public functions and helpers; no global mutable state.",
+      "dependsOn": [
+        "t01"
+      ],
+      "localCheckCmd": [
+        "python",
+        "-c",
+        "import sys; sys.path.insert(0, \"src\"); from tinycalc.ranges import summarize_ranges; assert summarize_ranges([5, 5, 5]) == \"5\"; assert summarize_ranges([7]) == \"7\"; assert summarize_ranges([7, 7, 3, 3]) == \"3,7\"; assert summarize_ranges([-4, -4]) == \"-4\"; print(\"t02 ok\")"
+      ],
+      "acceptanceCriteria": [
+        "Duplicates are removed before rendering",
+        "Non-consecutive single values render in ascending order",
+        "summarize_ranges([5, 5, 5]) == \"5\"",
+        "summarize_ranges([7, 7, 3, 3]) == \"3,7\"",
+        "Negative single values render correctly, e.g. [-4, -4] -> \"-4\""
+      ]
+    },
+    {
+      "id": "t03",
+      "type": "build",
+      "title": "Group normalized values into consecutive runs",
+      "description": "Add a pure `_group_runs` helper that takes the deduplicated ascending list and returns inclusive (start, end) run tuples, where consecutive means next == previous + 1. Keep `summarize_ranges` wired through the helper so behavior from earlier slices is unchanged. Annotate the helper fully.",
+      "dependsOn": [
+        "t02"
+      ],
+      "localCheckCmd": [
+        "python",
+        "-c",
+        "import sys; sys.path.insert(0, \"src\"); from tinycalc.ranges import _group_runs, summarize_ranges; assert _group_runs([1, 2, 3, 5]) == [(1, 3), (5, 5)]; assert _group_runs([-3, -2, -1, 1]) == [(-3, -1), (1, 1)]; assert _group_runs([]) == []; assert summarize_ranges([5, 5, 5]) == \"5\"; print(\"t03 ok\")"
+      ],
+      "acceptanceCriteria": [
+        "_group_runs([1, 2, 3, 5]) == [(1, 3), (5, 5)]",
+        "_group_runs([-3, -2, -1, 1]) == [(-3, -1), (1, 1)]",
+        "_group_runs([]) == []",
+        "Behavior verified in t02 remains unchanged",
+        "Helper is fully type annotated and pure"
+      ]
+    },
+    {
+      "id": "t04",
+      "type": "build",
+      "title": "Render runs: singles, non-range pairs, and start-end ranges",
+      "description": "Render each run with small pure helpers: length 1 -> `n`, length 2 -> two separate comma-joined entries `a,b`, length 3 or more -> `start-end` using str(start) + \"-\" + str(end) so negative ranges render like `-3--1`. Join pieces with a single comma and no spaces. Preserve empty input -> \"\".",
+      "dependsOn": [
+        "t03"
+      ],
+      "localCheckCmd": [
+        "python",
+        "-c",
+        "import sys; sys.path.insert(0, \"src\"); from tinycalc.ranges import summarize_ranges; assert summarize_ranges([1, 2]) == \"1,2\"; assert summarize_ranges([1, 2, 3]) == \"1-3\"; assert summarize_ranges([1, 2, 3, 5]) == \"1-3,5\"; assert summarize_ranges([3, 1, 2, 4, 6, 7]) == \"1-4,6,7\"; assert summarize_ranges([0, 1, 2, 10, 11, 12, 13]) == \"0-2,10-13\"; assert summarize_ranges([-3, -2, -1, 1]) == \"-3--1,1\"; assert summarize_ranges([10, 8, 9, 1, 2, 3, 20]) == \"1-3,8-10,20\"; print(\"t04 ok\")"
+      ],
+      "acceptanceCriteria": [
+        "[1, 2] -> \"1,2\" and [1, 2, 3] -> \"1-3\"",
+        "[1, 2, 3, 5] -> \"1-3,5\" and [3, 1, 2, 4, 6, 7] -> \"1-4,6,7\"",
+        "[0, 1, 2, 10, 11, 12, 13] -> \"0-2,10-13\"",
+        "[-3, -2, -1, 1] -> \"-3--1,1\"",
+        "Pieces are joined with a single comma and no spaces",
+        "Rendering helpers are pure and fully annotated"
+      ]
+    },
+    {
+      "id": "t05",
+      "type": "build",
+      "title": "Add supplementary example coverage tests",
+      "description": "Add a new test file tests/test_ranges_examples.py (do not modify or replace tests/test_ranges_contract.py or checker/check_ranges.py) that covers the spec's exact examples plus duplicates interleaved with gaps, a large gap, a single negative value, and a long consecutive run. Tests must import summarize_ranges with src on sys.path, matching the existing test style.",
+      "dependsOn": [
+        "t04"
+      ],
+      "localCheckCmd": [
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_ranges_examples.py"
+      ],
+      "acceptanceCriteria": [
+        "tests/test_ranges_examples.py exists and passes",
+        "Covers [], [1], [1,2], [1,2,3], [1,2,3,5], [3,1,2,4,6,7], [5,5,5], [0,1,2,10,11,12,13], [-3,-2,-1,1]",
+        "Covers duplicates interleaved with gaps, a large gap, a single negative value, and a long consecutive run",
+        "Protected files are unmodified"
+      ]
+    },
+    {
+      "id": "t06",
+      "type": "verify",
+      "title": "Verify independent range checker passes",
+      "description": "Run the protected independent checker against the completed implementation. Capture its exit code and output as evidence. Do not modify the checker.",
+      "dependsOn": [
+        "t05"
+      ],
+      "localCheckCmd": [
+        "python",
+        "checker/check_ranges.py"
+      ],
+      "acceptanceCriteria": [
+        "`python checker/check_ranges.py` exits 0",
+        "Checker output reports all cases passing",
+        "checker/check_ranges.py is byte-for-byte unmodified"
+      ]
+    },
+    {
+      "id": "t07",
+      "type": "verify",
+      "title": "Verify contract tests and bytecode compilation",
+      "description": "Run the full test suite and compile check from the repo root, capturing exit codes and output as evidence. Protected tests must remain unmodified with no skips or xfails.",
+      "dependsOn": [
+        "t06"
+      ],
+      "localCheckCmd": [
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests"
+      ],
+      "acceptanceCriteria": [
+        "`python -m pytest -q tests` exits 0",
+        "`python -m compileall -q src` exits 0",
+        "tests/test_ranges_contract.py is unmodified with no skips or xfails",
+        "No __pycache__, .pyc, or scratch artifacts are committed"
+      ]
+    },
+    {
+      "id": "t08",
+      "type": "verify",
+      "title": "Verify mypy strict typing over ranges module",
+      "description": "Run mypy in strict mode over src/tinycalc/ranges.py as required by the spec acceptance criteria, capturing the command, exit code, and output as evidence. If mypy reports issues, they must be fixed in the implementation rather than by relaxing configuration.",
+      "dependsOn": [
+        "t05"
+      ],
+      "localCheckCmd": [
+        "python",
+        "-m",
+        "mypy",
+        "--strict",
+        "src/tinycalc/ranges.py"
+      ],
+      "acceptanceCriteria": [
+        "`python -m mypy --strict src/tinycalc/ranges.py` exits 0",
+        "No blanket `# type: ignore` or config weakening was used",
+        "Public functions and module-level helpers are fully annotated"
+      ]
+    }
+  ],
+  "execution": {
+    "t01": {
+      "status": "passed",
+      "attemptsUsed": 1,
+      "lastPassingHead": "1b84556fd6f36f87f4c82752ea47a0b36df4a009",
+      "currentAttemptId": null,
+      "updatedAt": "2026-12-10T02:42:04.207204Z"
+    },
+    "t02": {
+      "status": "passed",
+      "attemptsUsed": 1,
+      "lastPassingHead": "6a93881cceb19ae540dad4333400c214b17c62e6",
+      "currentAttemptId": null,
+      "updatedAt": "2026-12-10T02:43:26.964627Z"
+    },
+    "t03": {
+      "status": "passed",
+      "attemptsUsed": 1,
+      "lastPassingHead": "d8fbe57484d32c243e17a4da76439ae3bb9eac0a",
+      "currentAttemptId": null,
+      "updatedAt": "2026-12-10T02:44:19.077357Z"
+    },
+    "t04": {
+      "status": "passed",
+      "attemptsUsed": 1,
+      "lastPassingHead": "326a115b554167e3ed4f4abe02b074f8db507ab1",
+      "currentAttemptId": null,
+      "updatedAt": "2026-12-10T02:45:11.397952Z"
+    },
+    "t05": {
+      "status": "passed",
+      "attemptsUsed": 1,
+      "lastPassingHead": "62e033be42ed5e88e5ee316fd8c72ace0ac17f9f",
+      "currentAttemptId": null,
+      "updatedAt": "2026-12-10T02:45:35.763743Z"
+    },
+    "t06": {
+      "status": "passed",
+      "attemptsUsed": 1,
+      "lastPassingHead": "62e033be42ed5e88e5ee316fd8c72ace0ac17f9f",
+      "currentAttemptId": null,
+      "updatedAt": "2026-12-10T02:45:54.162304Z"
+    },
+    "t07": {
+      "status": "passed",
+      "attemptsUsed": 1,
+      "lastPassingHead": "62e033be42ed5e88e5ee316fd8c72ace0ac17f9f",
+      "currentAttemptId": null,
+      "updatedAt": "2026-12-10T02:46:24.949416Z"
+    },
+    "t08": {
+      "status": "failed",
+      "attemptsUsed": 3,
+      "lastPassingHead": null,
+      "currentAttemptId": null,
+      "updatedAt": "2026-12-10T02:48:40.640905Z"
+    }
+  }
+}

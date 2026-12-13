@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "checkId": "48249f72-583d-4a6e-a9b4-cb2ac68b5527",
+  "kind": "task-local",
+  "specId": "001-range-summary",
+  "taskId": "T001",
+  "argv": [
+    "python",
+    "-c",
+    "import ast, pathlib, sys, typing; sys.path.insert(0, 'src'); import tinycalc.ranges as m; src = pathlib.Path(m.__file__).read_text(encoding='utf-8'); tree = ast.parse(src); doc = ast.get_docstring(tree); assert doc and doc.strip(), 'module docstring missing'; assert typing.get_type_hints(m.summarize_ranges) == {'numbers': list[int], 'return': str}, typing.get_type_hints(m.summarize_ranges); body = tree.body; idx = 1 if isinstance(body[0], ast.Expr) and isinstance(body[0].value, ast.Constant) and isinstance(body[0].value.value, str) else 0; first = body[idx]; assert isinstance(first, ast.ImportFrom) and first.module == '__future__' and any(a.name == 'annotations' for a in first.names), 'missing from __future__ import annotations'; assert callable(m.summarize_ranges); assert m.summarize_ranges([]) == ''; print('T001 OK')"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-12-10T21:55:12.804226Z",
+  "endedAt": "2026-12-10T21:55:12.975587Z",
+  "exitCode": 0,
+  "outcome": "passed",
+  "timedOut": false,
+  "durationMs": 169,
+  "stdoutPath": ".dag/runs/run-live-e2e-06/specs/001-range-summary/checks/48249f72-583d-4a6e-a9b4-cb2ac68b5527/stdout.log",
+  "stderrPath": ".dag/runs/run-live-e2e-06/specs/001-range-summary/checks/48249f72-583d-4a6e-a9b4-cb2ac68b5527/stderr.log"
+}

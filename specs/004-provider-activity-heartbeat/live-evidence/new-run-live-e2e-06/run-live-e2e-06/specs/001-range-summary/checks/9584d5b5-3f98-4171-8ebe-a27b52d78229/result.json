@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "checkId": "9584d5b5-3f98-4171-8ebe-a27b52d78229",
+  "kind": "task-local",
+  "specId": "001-range-summary",
+  "taskId": "T009",
+  "argv": [
+    "python",
+    "-c",
+    "import subprocess, sys; p = subprocess.run([sys.executable, '-m', 'pytest', '-q', '-rs', '-p', 'no:cacheprovider', 'tests'], capture_output=True, text=True); out = p.stdout + p.stderr; print(out); low = out.lower(); assert p.returncode == 0, out; assert ' passed' in low, out; assert 'skipped' not in low, out; assert 'xfail' not in low, out"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-12-10T22:01:21.286841Z",
+  "endedAt": "2026-12-10T22:01:22.708286Z",
+  "exitCode": 0,
+  "outcome": "passed",
+  "timedOut": false,
+  "durationMs": 1419,
+  "stdoutPath": ".dag/runs/run-live-e2e-06/specs/001-range-summary/checks/9584d5b5-3f98-4171-8ebe-a27b52d78229/stdout.log",
+  "stderrPath": ".dag/runs/run-live-e2e-06/specs/001-range-summary/checks/9584d5b5-3f98-4171-8ebe-a27b52d78229/stderr.log"
+}

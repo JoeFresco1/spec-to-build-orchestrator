@@ -1,0 +1,63 @@
+diff --git a/src/tinycalc/ranges.py b/src/tinycalc/ranges.py
+index aea12a3..0562527 100644
+--- a/src/tinycalc/ranges.py
++++ b/src/tinycalc/ranges.py
+@@ -12,29 +12,43 @@ def _sorted_unique(numbers: list[int]) -> list[int]:
+     return unique
+ 
+ 
+-def _split_runs(values: list[int]) -> list[list[int]]:
+-    """Group ascending, already-deduplicated values into consecutive runs."""
+-    runs: list[list[int]] = []
+-    for value in values:
+-        if runs and value == runs[-1][-1] + 1:
+-            runs[-1].append(value)
++def _group_runs(values: list[int]) -> list[tuple[int, int]]:
++    """Group ascending, already-deduplicated values into inclusive run tuples.
++
++    A run is a maximal sequence in which each value equals the previous value
++    plus one. Each run is returned as a ``(start, end)`` tuple with both
++    endpoints included, so a lone value yields ``(value, value)``.
++    """
++    runs: list[tuple[int, int]] = []
++    if not values:
++        return runs
++    start = values[0]
++    end = start
++    for value in values[1:]:
++        if value == end + 1:
++            end = value
+         else:
+-            runs.append([value])
++            runs.append((start, end))
++            start = value
++            end = value
++    runs.append((start, end))
+     return runs
+ 
+ 
+-def _render_run(run: list[int]) -> str:
+-    """Render one consecutive run as a value, a pair, or a start-end range."""
+-    if len(run) == 1:
+-        return str(run[0])
+-    if len(run) == 2:
+-        return f"{run[0]},{run[1]}"
+-    return f"{run[0]}-{run[-1]}"
++def _render_run(run: tuple[int, int]) -> str:
++    """Render one inclusive run as a value, a pair, or a start-end range."""
++    start, end = run
++    length = end - start + 1
++    if length == 1:
++        return str(start)
++    if length == 2:
++        return f"{start},{end}"
++    return f"{start}-{end}"
+ 
+ 
+ def summarize_ranges(numbers: list[int]) -> str:
+     """Summarize integers as comma-separated singletons and ascending ranges."""
+     if not numbers:
+         return ""
+-    runs = _split_runs(_sorted_unique(numbers))
++    runs = _group_runs(_sorted_unique(numbers))
+     return ",".join(_render_run(run) for run in runs)

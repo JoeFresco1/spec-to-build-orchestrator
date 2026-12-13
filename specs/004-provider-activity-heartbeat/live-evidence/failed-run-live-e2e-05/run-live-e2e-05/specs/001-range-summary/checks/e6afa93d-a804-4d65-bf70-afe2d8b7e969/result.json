@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "checkId": "e6afa93d-a804-4d65-bf70-afe2d8b7e969",
+  "kind": "task-local",
+  "specId": "001-range-summary",
+  "taskId": "t01-package-empty",
+  "argv": [
+    "python",
+    "-c",
+    "import sys; sys.path.insert(0,'src'); from tinycalc.ranges import summarize_ranges as f; assert f([])==''"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-12-10T21:46:17.755616Z",
+  "endedAt": "2026-12-10T21:46:17.831046Z",
+  "exitCode": 0,
+  "outcome": "passed",
+  "timedOut": false,
+  "durationMs": 73,
+  "stdoutPath": ".dag/runs/run-live-e2e-05/specs/001-range-summary/checks/e6afa93d-a804-4d65-bf70-afe2d8b7e969/stdout.log",
+  "stderrPath": ".dag/runs/run-live-e2e-05/specs/001-range-summary/checks/e6afa93d-a804-4d65-bf70-afe2d8b7e969/stderr.log"
+}

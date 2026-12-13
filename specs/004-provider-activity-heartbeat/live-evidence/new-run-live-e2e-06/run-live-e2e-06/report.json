@@ -1,0 +1,426 @@
+{
+  "schemaVersion": 1,
+  "runId": "run-live-e2e-06",
+  "runStatus": "completed",
+  "createdAt": "2026-12-10T21:47:51.394671Z",
+  "finishedAt": "2026-12-10T22:07:01.128640Z",
+  "baseCommitSha": "9ba05d848dfa8336e9c65dfbac17a4df9b57848a",
+  "integrationHead": "c188e212ff8f72b2df81e7f7a6169d73d1fee7ae",
+  "integrationBranch": "integration/run-live-e2e-06",
+  "specs": [
+    {
+      "id": "001-range-summary",
+      "status": "done",
+      "commitSha": "c5f98301e1eb96d9845b3a95573b732fd94dd158",
+      "mergeCommitSha": "c188e212ff8f72b2df81e7f7a6169d73d1fee7ae",
+      "blockedBy": [],
+      "tier1FixesUsed": 0,
+      "tier2RebuildsUsed": 0,
+      "taskCount": 12
+    }
+  ],
+  "checks": [
+    {
+      "schemaVersion": 1,
+      "checkId": "a1543ade-62d8-4c29-aaf6-803c1efc8f63",
+      "kind": "e2e",
+      "argv": [
+        "C:/Python314/python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "tests"
+      ],
+      "cwd": ".",
+      "startedAt": "2026-12-10T22:06:59.766037Z",
+      "endedAt": "2026-12-10T22:07:01.103687Z",
+      "exitCode": 0,
+      "outcome": "passed",
+      "timedOut": false,
+      "durationMs": 1335,
+      "stdoutPath": ".dag/runs/run-live-e2e-06/evidence/checks/a1543ade-62d8-4c29-aaf6-803c1efc8f63/stdout.log",
+      "stderrPath": ".dag/runs/run-live-e2e-06/evidence/checks/a1543ade-62d8-4c29-aaf6-803c1efc8f63/stderr.log"
+    },
+    {
+      "schemaVersion": 1,
+      "checkId": "06c33f73-e27d-463a-955d-84a279517a3e",
+      "kind": "prior-spec-tests",
+      "specId": "001-range-summary",
+      "argv": [
+        "C:/Python314/python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "tests"
+      ],
+      "cwd": ".",
+      "startedAt": "2026-12-10T22:06:20.549913Z",
+      "endedAt": "2026-12-10T22:06:22.072080Z",
+      "exitCode": 0,
+      "outcome": "passed",
+      "timedOut": false,
+      "durationMs": 1520,
+      "stdoutPath": ".dag/runs/run-live-e2e-06/specs/001-range-summary/checks/06c33f73-e27d-463a-955d-84a279517a3e/stdout.log",
+      "stderrPath": ".dag/runs/run-live-e2e-06/specs/001-range-summary/checks/06c33f73-e27d-463a-955d-84a279517a3e/stderr.log",
+      "gateRun": 1
+    },
+    {
+      "schemaVersion": 1,
+      "checkId": "1defa4bb-93a5-4ea5-9f1f-cd206850fbb8",
+      "kind": "task-local",
+      "specId": "001-range-summary",
+      "taskId": "T003",
+      "argv": [
+        "python",
+        "-c",
+        "import sys; sys.path.insert(0, 'src'); from tinycalc.ranges import summarize_ranges as s; assert s([1, 2, 3]) == '1-3', s([1, 2, 3]); assert s([1, 2, 3, 5]) == '1-3,5', s([1, 2, 3, 5]); assert s([0, 1, 2, 10, 11, 12, 13]) == '0-2,10-13', s([0, 1, 2, 10, 11, 12, 13]); assert s([1, 2, 3, 4, 5]) == '1-5', s([1, 2, 3, 4, 5]); assert s([1, 2, 3, 6, 7, 8]) == '1-3,6-8', s([1, 2, 3, 6, 7, 8]); print('T003 OK')"
+      ],
+      "cwd": ".",
+      "startedAt": "2026-12-10T21:56:25.119237Z",
+      "endedAt": "2026-12-10T21:56:25.258644Z",
+      "exitCode": 0,
+      "outcome": "passed",
+      "timedOut": false,
+      "durationMs": 137,
+      "stdoutPath": ".dag/runs/run-live-e2e-06/specs/001-range-summary/checks/1defa4bb-93a5-4ea5-9f1f-cd206850fbb8/stdout.log",
+      "stderrPath": ".dag/runs/run-live-e2e-06/specs/001-range-summary/checks/1defa4bb-93a5-4ea5-9f1f-cd206850fbb8/stderr.log"
+    },
+    {
+      "schemaVersion": 1,
+      "checkId": "2abe1cf8-299e-4f06-8426-8baf7ef15c2d",
+      "kind": "task-local",
+      "specId": "001-range-summary",
+      "taskId": "T002",
+      "argv": [
+        "python",
+        "-c",
+        "import sys; sys.path.insert(0, 'src'); from tinycalc.ranges import summarize_ranges as s; assert s([]) == ''; data = [3, 1, 2, 4, 6, 7]; assert s(data) == '1,2,3,4,6,7', s(data); assert data == [3, 1, 2, 4, 6, 7], 'input list was mutated'; dup = [5, 5, 5, 1, 5]; assert s(dup) == '1,5', s(dup); assert dup == [5, 5, 5, 1, 5], 'input list was mutated'; neg = [-2, 0, -2, -10]; assert s(neg) == '-10,-2,0', s(neg); assert neg == [-2, 0, -2, -10], 'input list was mutated'; print('T002 OK')"
+      ],
+      "cwd": ".",
+      "startedAt": "2026-12-10T21:55:52.731508Z",
+      "endedAt": "2026-12-10T21:55:52.798474Z",
+      "exitCode": 0,
+      "outcome": "passed",
+      "timedOut": false,
+      "durationMs": 65,
+      "stdoutPath": ".dag/runs/run-live-e2e-06/specs/001-range-summary/checks/2abe1cf8-299e-4f06-8426-8baf7ef15c2d/stdout.log",
+      "stderrPath": ".dag/runs/run-live-e2e-06/specs/001-range-summary/checks/2abe1cf8-299e-4f06-8426-8baf7ef15c2d/stderr.log"
+    },
+    {
+      "schemaVersion": 1,
+      "checkId": "3906b1db-ff1d-486f-ad03-c23e5e7be5dd",
+      "kind": "task-local",
+      "specId": "001-range-summary",
+      "taskId": "T008",
+      "argv": [
+        "python",
+        "-c",
+        "import pathlib, subprocess, sys; src = pathlib.Path('src/tinycalc/ranges.py').read_text(encoding='utf-8'); assert 'type: ignore' not in src, 'type: ignore present in ranges.py'; mypy = subprocess.run([sys.executable, '-m', 'mypy', '--strict', 'src/tinycalc/ranges.py'], capture_output=True, text=True); mout = mypy.stdout + mypy.stderr; assert mypy.returncode == 0, mout; tests = subprocess.run([sys.executable, '-m', 'pytest', '-q', '-p', 'no:cacheprovider', 'tests/test_ranges_contract.py'], capture_output=True, text=True); tout = tests.stdout + tests.stderr; assert tests.returncode == 0, tout; assert ' passed' in tout.lower(), tout; assert 'skipped' not in tout.lower() and 'xfail' not in tout.lower(), tout; print('T008 OK')"
+      ],
+      "cwd": ".",
+      "startedAt": "2026-12-10T22:00:59.374825Z",
+      "endedAt": "2026-12-10T22:01:01.093523Z",
+      "exitCode": 0,
+      "outcome": "passed",
+      "timedOut": false,
+      "durationMs": 1717,
+      "stdoutPath": ".dag/runs/run-live-e2e-06/specs/001-range-summary/checks/3906b1db-ff1d-486f-ad03-c23e5e7be5dd/stdout.log",
+      "stderrPath": ".dag/runs/run-live-e2e-06/specs/001-range-summary/checks/3906b1db-ff1d-486f-ad03-c23e5e7be5dd/stderr.log"
+    },
+    {
+      "schemaVersion": 1,
+      "checkId": "3c1edeef-54ea-47d3-8347-f886421219ce",
+      "kind": "global-build",
+      "specId": "001-range-summary",
+      "argv": [
+        "C:/Python314/python.exe",
+        "-m",
+        "compileall",
+        "-q",
+        "src"
+      ],
+      "cwd": ".",
+      "startedAt": "2026-12-10T22:06:18.029767Z",
+      "endedAt": "2026-12-10T22:06:18.233779Z",
+      "exitCode": 0,
+      "outcome": "passed",
+      "timedOut": false,
+      "durationMs": 202,
+      "stdoutPath": ".dag/runs/run-live-e2e-06/specs/001-range-summary/checks/3c1edeef-54ea-47d3-8347-f886421219ce/stdout.log",
+      "stderrPath": ".dag/runs/run-live-e2e-06/specs/001-range-summary/checks/3c1edeef-54ea-47d3-8347-f886421219ce/stderr.log",
+      "gateRun": 1
+    },
+    {
+      "schemaVersion": 1,
+      "checkId": "41967137-4a23-40f5-b3e4-6e4abd12b3b1",
+      "kind": "task-local",
+      "specId": "001-range-summary",
+      "taskId": "T012",
+      "argv": [
+        "python",
+        "-c",
+        "import subprocess; git = lambda *args: subprocess.run(['git', *args], capture_output=True, text=True, check=True).stdout; expected = {'src/tinycalc/__init__.py', 'src/tinycalc/ranges.py', 'tests/test_ranges_cases.py'}; status = git('status', '--porcelain', '--untracked-files=all'); entries = [line[3:].strip().split(' -> ')[-1].strip(chr(34)) for line in status.splitlines()]; seen = set(entries); assert seen == expected, 'unexpected working tree changes: ' + repr(sorted(seen)); tracked = git('ls-files').splitlines(); caches = [p for p in tracked if '__pycache__' in p or '.pytest_cache' in p or '.mypy_cache' in p]; assert not caches, caches; assert not [p for p in tracked if p.endswith('.pyc')], 'compiled bytecode tracked'; protected = git('diff', 'HEAD', '--name-only', '--', 'checker/check_ranges.py', 'tests/test_ranges_contract.py').split(); assert not protected, protected; print('T012 OK')"
+      ],
+      "cwd": ".",
+      "startedAt": "2026-12-10T22:06:17.308499Z",
+      "endedAt": "2026-12-10T22:06:17.602295Z",
+      "exitCode": 0,
+      "outcome": "passed",
+      "timedOut": false,
+      "durationMs": 291,
+      "stdoutPath": ".dag/runs/run-live-e2e-06/specs/001-range-summary/checks/41967137-4a23-40f5-b3e4-6e4abd12b3b1/stdout.log",
+      "stderrPath": ".dag/runs/run-live-e2e-06/specs/001-range-summary/checks/41967137-4a23-40f5-b3e4-6e4abd12b3b1/stderr.log"
+    },
+    {
+      "schemaVersion": 1,
+      "checkId": "48249f72-583d-4a6e-a9b4-cb2ac68b5527",
+      "kind": "task-local",
+      "specId": "001-range-summary",
+      "taskId": "T001",
+      "argv": [
+        "python",
+        "-c",
+        "import ast, pathlib, sys, typing; sys.path.insert(0, 'src'); import tinycalc.ranges as m; src = pathlib.Path(m.__file__).read_text(encoding='utf-8'); tree = ast.parse(src); doc = ast.get_docstring(tree); assert doc and doc.strip(), 'module docstring missing'; assert typing.get_type_hints(m.summarize_ranges) == {'numbers': list[int], 'return': str}, typing.get_type_hints(m.summarize_ranges); body = tree.body; idx = 1 if isinstance(body[0], ast.Expr) and isinstance(body[0].value, ast.Constant) and isinstance(body[0].value.value, str) else 0; first = body[idx]; assert isinstance(first, ast.ImportFrom) and first.module == '__future__' and any(a.name == 'annotations' for a in first.names), 'missing from __future__ import annotations'; assert callable(m.summarize_ranges); assert m.summarize_ranges([]) == ''; print('T001 OK')"
+      ],
+      "cwd": ".",
+      "startedAt": "2026-12-10T21:55:12.804226Z",
+      "endedAt": "2026-12-10T21:55:12.975587Z",
+      "exitCode": 0,
+      "outcome": "passed",
+      "timedOut": false,
+      "durationMs": 169,
+      "stdoutPath": ".dag/runs/run-live-e2e-06/specs/001-range-summary/checks/48249f72-583d-4a6e-a9b4-cb2ac68b5527/stdout.log",
+      "stderrPath": ".dag/runs/run-live-e2e-06/specs/001-range-summary/checks/48249f72-583d-4a6e-a9b4-cb2ac68b5527/stderr.log"
+    },
+    {
+      "schemaVersion": 1,
+      "checkId": "6cacd1be-6d58-43ff-a60f-21b932f34106",
+      "kind": "spec-tests",
+      "specId": "001-range-summary",
+      "argv": [
+        "C:/Python314/python.exe",
+        "checker/check_ranges.py"
+      ],
+      "cwd": ".",
+      "startedAt": "2026-12-10T22:06:17.900377Z",
+      "endedAt": "2026-12-10T22:06:18.025874Z",
+      "exitCode": 0,
+      "outcome": "passed",
+      "timedOut": false,
+      "durationMs": 123,
+      "stdoutPath": ".dag/runs/run-live-e2e-06/specs/001-range-summary/checks/6cacd1be-6d58-43ff-a60f-21b932f34106/stdout.log",
+      "stderrPath": ".dag/runs/run-live-e2e-06/specs/001-range-summary/checks/6cacd1be-6d58-43ff-a60f-21b932f34106/stderr.log",
+      "gateRun": 1
+    },
+    {
+      "schemaVersion": 1,
+      "checkId": "8eb8dfa8-78f5-4d28-9fa0-464a69f37b22",
+      "kind": "task-local",
+      "specId": "001-range-summary",
+      "taskId": "T005",
+      "argv": [
+        "python",
+        "-c",
+        "import sys; sys.path.insert(0, 'src'); from tinycalc.ranges import summarize_ranges as s; assert s([-3, -2, -1, 1]) == '-3--1,1', s([-3, -2, -1, 1]); assert s([-1, 0, 1, 2]) == '-1-2', s([-1, 0, 1, 2]); assert s([-7]) == '-7', s([-7]); assert s([-5, -4]) == '-5,-4', s([-5, -4]); assert s([-10, -9, -8, -3, -2, -1]) == '-10--8,-3--1', s([-10, -9, -8, -3, -2, -1]); assert s([-100, -99, -98, 0]) == '-100--98,0', s([-100, -99, -98, 0]); print('T005 OK')"
+      ],
+      "cwd": ".",
+      "startedAt": "2026-12-10T21:57:59.184883Z",
+      "endedAt": "2026-12-10T21:57:59.254328Z",
+      "exitCode": 0,
+      "outcome": "passed",
+      "timedOut": false,
+      "durationMs": 67,
+      "stdoutPath": ".dag/runs/run-live-e2e-06/specs/001-range-summary/checks/8eb8dfa8-78f5-4d28-9fa0-464a69f37b22/stdout.log",
+      "stderrPath": ".dag/runs/run-live-e2e-06/specs/001-range-summary/checks/8eb8dfa8-78f5-4d28-9fa0-464a69f37b22/stderr.log"
+    },
+    {
+      "schemaVersion": 1,
+      "checkId": "9584d5b5-3f98-4171-8ebe-a27b52d78229",
+      "kind": "task-local",
+      "specId": "001-range-summary",
+      "taskId": "T009",
+      "argv": [
+        "python",
+        "-c",
+        "import subprocess, sys; p = subprocess.run([sys.executable, '-m', 'pytest', '-q', '-rs', '-p', 'no:cacheprovider', 'tests'], capture_output=True, text=True); out = p.stdout + p.stderr; print(out); low = out.lower(); assert p.returncode == 0, out; assert ' passed' in low, out; assert 'skipped' not in low, out; assert 'xfail' not in low, out"
+      ],
+      "cwd": ".",
+      "startedAt": "2026-12-10T22:01:21.286841Z",
+      "endedAt": "2026-12-10T22:01:22.708286Z",
+      "exitCode": 0,
+      "outcome": "passed",
+      "timedOut": false,
+      "durationMs": 1419,
+      "stdoutPath": ".dag/runs/run-live-e2e-06/specs/001-range-summary/checks/9584d5b5-3f98-4171-8ebe-a27b52d78229/stdout.log",
+      "stderrPath": ".dag/runs/run-live-e2e-06/specs/001-range-summary/checks/9584d5b5-3f98-4171-8ebe-a27b52d78229/stderr.log"
+    },
+    {
+      "schemaVersion": 1,
+      "checkId": "c1e701fc-2ab9-4cb1-95a1-3f93728591b4",
+      "kind": "task-local",
+      "specId": "001-range-summary",
+      "taskId": "T004",
+      "argv": [
+        "python",
+        "-c",
+        "import sys; sys.path.insert(0, 'src'); from tinycalc.ranges import summarize_ranges as s; assert s([1, 2]) == '1,2', s([1, 2]); assert s([3, 1, 2, 4, 6, 7]) == '1-4,6,7', s([3, 1, 2, 4, 6, 7]); assert s([1, 2, 4, 5]) == '1,2,4,5', s([1, 2, 4, 5]); assert s([1, 2, 3, 5, 6]) == '1-3,5,6', s([1, 2, 3, 5, 6]); assert s([4]) == '4', s([4]); assert s([]) == ''; print('T004 OK')"
+      ],
+      "cwd": ".",
+      "startedAt": "2026-12-10T21:57:12.379829Z",
+      "endedAt": "2026-12-10T21:57:12.475858Z",
+      "exitCode": 0,
+      "outcome": "passed",
+      "timedOut": false,
+      "durationMs": 92,
+      "stdoutPath": ".dag/runs/run-live-e2e-06/specs/001-range-summary/checks/c1e701fc-2ab9-4cb1-95a1-3f93728591b4/stdout.log",
+      "stderrPath": ".dag/runs/run-live-e2e-06/specs/001-range-summary/checks/c1e701fc-2ab9-4cb1-95a1-3f93728591b4/stderr.log"
+    },
+    {
+      "schemaVersion": 1,
+      "checkId": "d1e8fb30-4fd0-49bd-bf83-977ce7405ffb",
+      "kind": "task-local",
+      "specId": "001-range-summary",
+      "taskId": "T007",
+      "argv": [
+        "python",
+        "-c",
+        "import pathlib, subprocess, sys; path = pathlib.Path('tests/test_ranges_cases.py'); assert path.is_file(), 'tests/test_ranges_cases.py missing'; text = path.read_text(encoding='utf-8'); assert 'summarize_ranges' in text, 'test file does not exercise summarize_ranges'; assert '100' in text and '107' in text, 'unseen regression case missing'; assert 'skip' not in text and 'xfail' not in text, 'skip/xfail marker present'; p = subprocess.run([sys.executable, '-m', 'pytest', '-q', '-p', 'no:cacheprovider', str(path)], capture_output=True, text=True); out = p.stdout + p.stderr; assert p.returncode == 0, out; low = out.lower(); assert ' passed' in low and 'skipped' not in low and 'xfail' not in low, out; print(out.strip().splitlines()[-1] if out.strip() else 'T007 OK')"
+      ],
+      "cwd": ".",
+      "startedAt": "2026-12-10T21:59:59.965936Z",
+      "endedAt": "2026-12-10T22:00:01.348534Z",
+      "exitCode": 0,
+      "outcome": "passed",
+      "timedOut": false,
+      "durationMs": 1381,
+      "stdoutPath": ".dag/runs/run-live-e2e-06/specs/001-range-summary/checks/d1e8fb30-4fd0-49bd-bf83-977ce7405ffb/stdout.log",
+      "stderrPath": ".dag/runs/run-live-e2e-06/specs/001-range-summary/checks/d1e8fb30-4fd0-49bd-bf83-977ce7405ffb/stderr.log"
+    },
+    {
+      "schemaVersion": 1,
+      "checkId": "d601b00f-8a06-42d3-a96c-b097e1e1207f",
+      "kind": "task-local",
+      "specId": "001-range-summary",
+      "taskId": "T011",
+      "argv": [
+        "python",
+        "-c",
+        "import subprocess, sys; p = subprocess.run([sys.executable, '-m', 'compileall', '-q', 'src'], capture_output=True, text=True); out = p.stdout + p.stderr; assert p.returncode == 0, out; assert out.strip() == '', out; sys.path.insert(0, 'src'); from tinycalc.ranges import summarize_ranges; assert summarize_ranges([1, 2, 3]) == '1-3', summarize_ranges([1, 2, 3]); print('T011 OK')"
+      ],
+      "cwd": ".",
+      "startedAt": "2026-12-10T22:02:15.514309Z",
+      "endedAt": "2026-12-10T22:02:15.748407Z",
+      "exitCode": 0,
+      "outcome": "passed",
+      "timedOut": false,
+      "durationMs": 232,
+      "stdoutPath": ".dag/runs/run-live-e2e-06/specs/001-range-summary/checks/d601b00f-8a06-42d3-a96c-b097e1e1207f/stdout.log",
+      "stderrPath": ".dag/runs/run-live-e2e-06/specs/001-range-summary/checks/d601b00f-8a06-42d3-a96c-b097e1e1207f/stderr.log"
+    },
+    {
+      "schemaVersion": 1,
+      "checkId": "e101924d-747b-4c9b-a9fc-02b89a042055",
+      "kind": "task-local",
+      "specId": "001-range-summary",
+      "taskId": "T012",
+      "argv": [
+        "python",
+        "-c",
+        "import subprocess; git = lambda *args: subprocess.run(['git', *args], capture_output=True, text=True, check=True).stdout; expected = {'src/tinycalc/__init__.py', 'src/tinycalc/ranges.py', 'tests/test_ranges_cases.py'}; status = git('status', '--porcelain', '--untracked-files=all'); entries = [line[3:].strip().split(' -> ')[-1].strip(chr(34)) for line in status.splitlines()]; seen = set(entries); assert seen == expected, 'unexpected working tree changes: ' + repr(sorted(seen)); tracked = git('ls-files').splitlines(); caches = [p for p in tracked if '__pycache__' in p or '.pytest_cache' in p or '.mypy_cache' in p]; assert not caches, caches; assert not [p for p in tracked if p.endswith('.pyc')], 'compiled bytecode tracked'; protected = git('diff', 'HEAD', '--name-only', '--', 'checker/check_ranges.py', 'tests/test_ranges_contract.py').split(); assert not protected, protected; print('T012 OK')"
+      ],
+      "cwd": ".",
+      "startedAt": "2026-12-10T22:04:37.231712Z",
+      "endedAt": "2026-12-10T22:04:37.522166Z",
+      "exitCode": 1,
+      "outcome": "failed",
+      "timedOut": false,
+      "durationMs": 288,
+      "stdoutPath": ".dag/runs/run-live-e2e-06/specs/001-range-summary/checks/e101924d-747b-4c9b-a9fc-02b89a042055/stdout.log",
+      "stderrPath": ".dag/runs/run-live-e2e-06/specs/001-range-summary/checks/e101924d-747b-4c9b-a9fc-02b89a042055/stderr.log"
+    },
+    {
+      "schemaVersion": 1,
+      "checkId": "e4e54b79-0495-4d1b-bbb5-eacab22f2bf3",
+      "kind": "task-local",
+      "specId": "001-range-summary",
+      "taskId": "T006",
+      "argv": [
+        "python",
+        "-c",
+        "import ast, pathlib, sys; sys.path.insert(0, 'src'); import tinycalc.ranges as m; s = m.summarize_ranges; assert s([100, 101, 102, 107]) == '100-102,107', s([100, 101, 102, 107]); assert s([1000]) == '1000', s([1000]); assert s([2, 1, 2, 3, 3, 4, 10]) == '1-4,10', s([2, 1, 2, 3, 3, 4, 10]); assert s([-5, -4, -3, 0, 2, 3]) == '-5--3,0,2,3', s([-5, -4, -3, 0, 2, 3]); assert s(list(range(50, 60))) == '50-59', s(list(range(50, 60))); wide = [i * 3 for i in range(20)]; assert s(wide) == ','.join(str(v) for v in wide), s(wide); assert s([3, 1, 2]) == s([2, 3, 1]) == '1-3'; src = pathlib.Path(m.__file__).read_text(encoding='utf-8'); tree = ast.parse(src); calls = [n.func.id for n in ast.walk(tree) if isinstance(n, ast.Call) and isinstance(n.func, ast.Name)]; banned = [c for c in calls if c in {'print', 'open', 'input', 'eval', 'exec', 'compile'}]; assert not banned, banned; imports = [a.name for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names] + [(n.module or '') for n in ast.walk(tree) if isinstance(n, ast.ImportFrom)]; allowed = {'__future__', 'typing', 'itertools', 'functools', 'collections', 'math'}; bad = [name for name in imports if name.split('.')[0] not in allowed]; assert not bad, bad; assert not [n for n in ast.walk(tree) if isinstance(n, ast.Global)], 'global statement found'; print('T006 OK')"
+      ],
+      "cwd": ".",
+      "startedAt": "2026-12-10T21:59:19.386858Z",
+      "endedAt": "2026-12-10T21:59:19.502709Z",
+      "exitCode": 0,
+      "outcome": "passed",
+      "timedOut": false,
+      "durationMs": 114,
+      "stdoutPath": ".dag/runs/run-live-e2e-06/specs/001-range-summary/checks/e4e54b79-0495-4d1b-bbb5-eacab22f2bf3/stdout.log",
+      "stderrPath": ".dag/runs/run-live-e2e-06/specs/001-range-summary/checks/e4e54b79-0495-4d1b-bbb5-eacab22f2bf3/stderr.log"
+    },
+    {
+      "schemaVersion": 1,
+      "checkId": "f71b76bc-f800-47d4-ba31-07e6bb00fa7d",
+      "kind": "typecheck",
+      "specId": "001-range-summary",
+      "argv": [
+        "C:/Users/Fresc/Orchestrators/Spec to Build Orchestrator/.venv/Scripts/python.exe",
+        "-m",
+        "mypy",
+        "--strict",
+        "src/tinycalc/ranges.py"
+      ],
+      "cwd": ".",
+      "startedAt": "2026-12-10T22:06:18.238342Z",
+      "endedAt": "2026-12-10T22:06:20.545405Z",
+      "exitCode": 0,
+      "outcome": "passed",
+      "timedOut": false,
+      "durationMs": 2305,
+      "stdoutPath": ".dag/runs/run-live-e2e-06/specs/001-range-summary/checks/f71b76bc-f800-47d4-ba31-07e6bb00fa7d/stdout.log",
+      "stderrPath": ".dag/runs/run-live-e2e-06/specs/001-range-summary/checks/f71b76bc-f800-47d4-ba31-07e6bb00fa7d/stderr.log",
+      "gateRun": 1
+    },
+    {
+      "schemaVersion": 1,
+      "checkId": "f8ecc8f1-27a6-4ea6-b290-0525997e78c4",
+      "kind": "task-local",
+      "specId": "001-range-summary",
+      "taskId": "T010",
+      "argv": [
+        "python",
+        "-c",
+        "import subprocess, sys; p = subprocess.run([sys.executable, 'checker/check_ranges.py'], capture_output=True, text=True); out = p.stdout + p.stderr; print(out); assert p.returncode == 0, out; assert 'INDEPENDENT CHECK PASSED' in p.stdout, out; assert 'FAILED' not in out, out"
+      ],
+      "cwd": ".",
+      "startedAt": "2026-12-10T22:01:55.807936Z",
+      "endedAt": "2026-12-10T22:01:55.974109Z",
+      "exitCode": 0,
+      "outcome": "passed",
+      "timedOut": false,
+      "durationMs": 164,
+      "stdoutPath": ".dag/runs/run-live-e2e-06/specs/001-range-summary/checks/f8ecc8f1-27a6-4ea6-b290-0525997e78c4/stdout.log",
+      "stderrPath": ".dag/runs/run-live-e2e-06/specs/001-range-summary/checks/f8ecc8f1-27a6-4ea6-b290-0525997e78c4/stderr.log"
+    }
+  ],
+  "finalGate": {
+    "status": "passed",
+    "suiteRun": 1,
+    "fixUsed": 0
+  },
+  "parkedBranches": [],
+  "postMortems": [],
+  "unresolvedErrors": [],
+  "effectiveConfigDigest": "34b1e6ccb371b1f15aa0bb36020ee3b4852a68104524bff7ab63832f1fceb4ed",
+  "artifacts": {
+    "runDir": ".dag/runs/run-live-e2e-06",
+    "statePath": ".dag/runs/run-live-e2e-06/run-state.json",
+    "journalPath": ".dag/runs/run-live-e2e-06/events.jsonl",
+    "configPath": ".dag/runs/run-live-e2e-06/effective-config.json",
+    "conventionsPath": ".dag/runs/run-live-e2e-06/shared-conventions.md",
+    "handoffPath": ".dag/runs/run-live-e2e-06/handoff.md",
+    "logsDir": ".dag/runs/run-live-e2e-06/logs",
+    "reportPath": ".dag/runs/run-live-e2e-06/report.md"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "specs": [
+    {
+      "id": "001-range-summary",
+      "specDir": "specs/001-range-summary",
+      "specDigest": "f5f6c4d12a4985e42380b687f7f5ce1ae9de61cbafa85002544e465e4e96563e",
+      "dependsOn": []
+    }
+  ]
+}

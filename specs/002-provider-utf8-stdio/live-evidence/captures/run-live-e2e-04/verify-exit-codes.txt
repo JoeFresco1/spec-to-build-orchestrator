@@ -1,0 +1,1 @@
+checker=0 pytest=0 compileall=0 mypy=0

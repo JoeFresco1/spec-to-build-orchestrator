@@ -1,0 +1,325 @@
+{
+  "schemaVersion": 1,
+  "specId": "001-range-summary",
+  "revision": 2,
+  "planDigest": "77006987dadb68413534d1dbcd660ffab1cd13b18bc6419920efac0b2599a29b",
+  "createdAt": "2026-12-10T02:18:19.199972Z",
+  "tasks": [
+    {
+      "id": "t01-package-surface",
+      "type": "build",
+      "title": "Create the tinycalc package marker",
+      "description": "Create `src/tinycalc/__init__.py` as the package entry point so `import tinycalc` works when `src` is on `sys.path`. Keep it minimal: a module docstring is sufficient. Do not add packaging metadata, root config files, or any other module yet. If __init__ later re-exports names, use a relative import (`from .ranges import ...`), never an absolute `tinycalc...` import. Start the file with the standard docstring and end with exactly one trailing newline.",
+      "dependsOn": [],
+      "localCheckCmd": [
+        "python",
+        "-c",
+        "import sys; sys.path.insert(0, 'src'); import tinycalc; assert tinycalc is not None; print('t01 OK: package importable as tinycalc')"
+      ],
+      "acceptanceCriteria": [
+        "`src/tinycalc/__init__.py` exists and `python -c \"import sys; sys.path.insert(0, 'src'); import tinycalc\"` exits 0.",
+        "No files other than `src/tinycalc/__init__.py` are created by this task, and no packaging metadata (`pyproject.toml`, `setup.py`, `setup.cfg`) is added.",
+        "`__init__.py` ends with a single trailing newline and contains no `print`, I/O, or module-level mutable state."
+      ]
+    },
+    {
+      "id": "t02-empty-and-single",
+      "type": "build",
+      "title": "Implement empty-list and singleton behavior",
+      "description": "Create `src/tinycalc/ranges.py` with `from __future__ import annotations`, a fully annotated `def summarize_ranges(numbers: list[int]) -> str`, and a real implementation that: returns `\"\"` for an empty list, and renders a single value as its decimal string. At this stage a straightforward sort-and-join pipeline is acceptable; grouping is added in later tasks. Keep the function pure: no printing, no I/O, no globals.",
+      "dependsOn": [
+        "t01-package-surface"
+      ],
+      "localCheckCmd": [
+        "python",
+        "-c",
+        "import sys; sys.path.insert(0, 'src'); from tinycalc.ranges import summarize_ranges as f; assert f([]) == '', f([]); assert f([1]) == '1', f([1]); assert f([4]) == '4', f([4]); print('t02 OK: empty and singleton cases')"
+      ],
+      "acceptanceCriteria": [
+        "`python -c \"...; assert f([]) == ''; assert f([1]) == '1'; assert f([4]) == '4'\"` exits 0.",
+        "`from tinycalc.ranges import summarize_ranges` succeeds with only `src` on `sys.path`.",
+        "The function has the exact name and annotated signature `summarize_ranges(numbers: list[int]) -> str` and contains a real non-stub body."
+      ]
+    },
+    {
+      "id": "t03-sort-dedupe-pairs",
+      "type": "build",
+      "title": "Sort, deduplicate, and render small groups",
+      "description": "Extend `summarize_ranges` to remove duplicates, sort ascending, and join rendered pieces with a single comma and no spaces. Groups of one render as the bare value and groups of two render as two separate comma-joined entries, never as a range. Verify sorting/dedup with non-consecutive inputs only; do not assert three-element runs here (t04 owns run compression). The exact spec example `[1, 2] -> \"1,2\"` must pass.",
+      "dependsOn": [
+        "t02-empty-and-single"
+      ],
+      "localCheckCmd": [
+        "python",
+        "-c",
+        "import sys; sys.path.insert(0, 'src'); from tinycalc.ranges import summarize_ranges as f; cases = [([1, 2], '1,2'), ([2, 1], '1,2'), ([4, 5], '4,5'), ([7, 7, 6], '6,7'), ([5, 5, 5], '5'), ([3, 1, 5], '1,3,5'), ([9], '9')]; bad = [(v, e, f(list(v))) for v, e in cases if f(list(v)) != e]; assert not bad, bad; print('t03 OK: sorted deduped singleton/pair rendering')"
+      ],
+      "acceptanceCriteria": [
+        "`summarize_ranges([1, 2]) == \"1,2\"` (literal spec example) and `summarize_ranges([2, 1]) == \"1,2\"`.",
+        "`summarize_ranges([3, 1, 5]) == \"1,3,5\"`, `summarize_ranges([5, 5, 5]) == \"5\"`, and `summarize_ranges([7, 7, 6]) == \"6,7\"` all hold.",
+        "No assertion in this task depends on three-or-more consecutive grouping; that behavior is deferred to t04."
+      ]
+    },
+    {
+      "id": "t04-three-value-runs",
+      "type": "build",
+      "title": "Compress groups of three or more into ranges",
+      "description": "Add consecutive-run detection: after sorting and deduplication, a group of three or more consecutive integers renders as `str(start) + \"-\" + str(end)`. A run of exactly two still renders as two separate entries. Single runs of length 3 or more and multiple pieces remain joined with a comma and no spaces.",
+      "dependsOn": [
+        "t03-sort-dedupe-pairs"
+      ],
+      "localCheckCmd": [
+        "python",
+        "-c",
+        "import sys; sys.path.insert(0, 'src'); from tinycalc.ranges import summarize_ranges as f; cases = [([1, 2, 3], '1-3'), ([0, 1, 2], '0-2'), ([5, 4, 3], '3-5'), ([3, 2, 1, 0], '0-3'), ([1, 2], '1,2')]; bad = [(v, e, f(list(v))) for v, e in cases if f(list(v)) != e]; assert not bad, bad; print('t04 OK: 3+ runs compressed, pairs preserved')"
+      ],
+      "acceptanceCriteria": [
+        "`summarize_ranges([1, 2, 3]) == \"1-3\"` (spec example) and `summarize_ranges([0, 1, 2]) == \"0-2\"`.",
+        "A group of exactly two values is still rendered as two separate entries: `summarize_ranges([1, 2]) == \"1,2\"`.",
+        "Descending and shuffled consecutive runs are sorted before compression, e.g. `summarize_ranges([3, 2, 1, 0]) == \"0-3\"`."
+      ]
+    },
+    {
+      "id": "t05-multi-run-join",
+      "type": "build",
+      "title": "Join multiple runs and gaps correctly",
+      "description": "Ensure the sorted/deduplicated stream can contain several runs separated by gaps, each rendered independently and joined with exactly one comma and no spaces. Cover spec examples with mixed run lengths: `[1,2,3,5]`, `[3,1,2,4,6,7]`, `[0,1,2,10,11,12,13]`, and the checker-only case `[10,8,9,1,2,3,20]`.",
+      "dependsOn": [
+        "t04-three-value-runs"
+      ],
+      "localCheckCmd": [
+        "python",
+        "-c",
+        "import sys; sys.path.insert(0, 'src'); from tinycalc.ranges import summarize_ranges as f; cases = [([1, 2, 3, 5], '1-3,5'), ([3, 1, 2, 4, 6, 7], '1-4,6,7'), ([0, 1, 2, 10, 11, 12, 13], '0-2,10-13'), ([10, 8, 9, 1, 2, 3, 20], '1-3,8-10,20'), ([1, 2, 3, 10, 11], '1-3,10,11')]; bad = [(v, e, f(list(v))) for v, e in cases if f(list(v)) != e]; assert not bad, bad; print('t05 OK: multi-run joining')"
+      ],
+      "acceptanceCriteria": [
+        "`summarize_ranges([1, 2, 3, 5]) == \"1-3,5\"` and `summarize_ranges([3, 1, 2, 4, 6, 7]) == \"1-4,6,7\"` (both spec examples).",
+        "`summarize_ranges([0, 1, 2, 10, 11, 12, 13]) == \"0-2,10-13\"` (spec example) and `summarize_ranges([10, 8, 9, 1, 2, 3, 20]) == \"1-3,8-10,20\"`.",
+        "Output contains no spaces and pieces are comma-separated exactly once between adjacent entries."
+      ]
+    },
+    {
+      "id": "t06-negative-and-zero",
+      "type": "build",
+      "title": "Support zero and negative integers",
+      "description": "Make the implementation correct for negative values and runs crossing zero. Ranges always render literally as `str(start) + \"-\" + str(end)`, so `[-3, -2, -1, 1]` yields `-3--1,1`. Negative pairs render as two entries and zero is a normal value.",
+      "dependsOn": [
+        "t05-multi-run-join"
+      ],
+      "localCheckCmd": [
+        "python",
+        "-c",
+        "import sys; sys.path.insert(0, 'src'); from tinycalc.ranges import summarize_ranges as f; cases = [([-3, -2, -1, 1], '-3--1,1'), ([-1, 0, 1, 2], '-1-2'), ([-5], '-5'), ([-2, -1], '-2,-1'), ([0], '0'), ([-1, 0, 1, 10], '-1-1,10')]; bad = [(v, e, f(list(v))) for v, e in cases if f(list(v)) != e]; assert not bad, bad; print('t06 OK: negatives and zero')"
+      ],
+      "acceptanceCriteria": [
+        "`summarize_ranges([-3, -2, -1, 1]) == \"-3--1,1\"` (spec example).",
+        "`summarize_ranges([-1, 0, 1, 2]) == \"-1-2\"` and `summarize_ranges([-2, -1]) == \"-2,-1\"`.",
+        "Zero is treated as an ordinary integer: `summarize_ranges([0]) == \"0\"`."
+      ]
+    },
+    {
+      "id": "t07-pure-input-safety",
+      "type": "build",
+      "title": "Guarantee deterministic, non-mutating behavior",
+      "description": "Make the implementation unquestionably pure and deterministic: do not mutate the caller's list, do not rely on ordering of a shared structure, and derive all results from the input. Repeated calls with equal inputs must return equal outputs, and calls must not leak state between invocations. Refactor to `sorted(set(numbers))`-style local computation if any shared buffer or in-place sort exists.",
+      "dependsOn": [
+        "t06-negative-and-zero"
+      ],
+      "localCheckCmd": [
+        "python",
+        "-c",
+        "import sys; sys.path.insert(0, 'src'); from tinycalc.ranges import summarize_ranges as f; xs = [3, 1, 2, 2]; ys = [-1, -2, -3, 4]; r1 = f(xs); r2 = f(ys); assert xs == [3, 1, 2, 2], xs; assert ys == [-1, -2, -3, 4], ys; assert r1 == '1-3', r1; assert r2 == '-3--1,4', r2; assert f([]) == ''; assert f([9, 8, 9]) == '8,9'; assert f([1, 2]) == f([2, 1]); print('t07 OK: pure and non-mutating')"
+      ],
+      "acceptanceCriteria": [
+        "Caller inputs are unchanged after the call: a list passed as `[3, 1, 2, 2]` is still exactly `[3, 1, 2, 2]`.",
+        "`summarize_ranges([1, 2]) == summarize_ranges([2, 1])` and repeated calls with equal input return equal output.",
+        "The function still returns `\"\"` for `[]` and produces `8,9` for `[9, 8, 9]`."
+      ]
+    },
+    {
+      "id": "t08-contract-tests-strict",
+      "type": "verify",
+      "title": "Enforce the contract suite really ran and passed",
+      "description": "Run the read-only contract suite and prove that all five tests were collected and passed with no skipped, xfailed, xpassed, or deselected tests. Parse pytest output rather than trusting only the exit code, and confirm no root-level `conftest.py`, `pytest.ini`, `tox.ini`, `setup.cfg`, or `pyproject.toml` exists that could weaken collection. File integrity under `tests/`, `checker/`, and `specs/` is explicitly deferred to t11-worktree-integrity.",
+      "dependsOn": [
+        "t07-pure-input-safety"
+      ],
+      "localCheckCmd": [
+        "python",
+        "-c",
+        "import pathlib, subprocess, sys\nfor name in ('conftest.py', 'pytest.ini', 'tox.ini', 'setup.cfg', 'pyproject.toml'):\n    assert not pathlib.Path(name).exists(), name + ' would alter pytest collection'\nproc = subprocess.run([sys.executable, '-m', 'pytest', '-q', '-ra', '--no-header', '-p', 'no:cacheprovider', 'tests'], capture_output=True, text=True)\nout = (proc.stdout + proc.stderr).lower()\nassert proc.returncode == 0, proc.stdout + proc.stderr\nassert '5 passed' in out, out\nfor marker in ('skipped', 'xfailed', 'xpassed', 'deselected', 'error'):\n    assert marker not in out, marker + ' present: ' + out\nprint('t08 OK: ' + out.strip())"
+      ],
+      "acceptanceCriteria": [
+        "`python -m pytest -q tests` exits 0 with output containing `5 passed`.",
+        "Output contains none of `skipped`, `xfailed`, `xpassed`, `deselected`, or `error`; nothing is deselected or weakened by root configuration.",
+        "No `conftest.py`, `pytest.ini`, `tox.ini`, `setup.cfg`, or `pyproject.toml` exists at the repository root, and the check fails otherwise."
+      ]
+    },
+    {
+      "id": "t09-strict-typing-signature",
+      "type": "verify",
+      "title": "Prove strict typing and the exact public signature",
+      "description": "Compile the source tree, run mypy in strict mode over `src/tinycalc/ranges.py`, and assert at runtime that the exported contract is exactly `summarize_ranges(numbers: list[int]) -> str`: parameter name `numbers`, positional-or-keyword kind, resolved parameter hint `list[int]`, and resolved return hint `str`. `typing.get_type_hints` must be used because `from __future__ import annotations` stores annotations as strings.",
+      "dependsOn": [
+        "t07-pure-input-safety"
+      ],
+      "localCheckCmd": [
+        "python",
+        "-c",
+        "import inspect, subprocess, sys, typing\nc = subprocess.run([sys.executable, '-m', 'compileall', '-q', 'src'], capture_output=True, text=True)\nassert c.returncode == 0, c.stdout + c.stderr\nm = subprocess.run([sys.executable, '-m', 'mypy', '--strict', 'src/tinycalc/ranges.py'], capture_output=True, text=True)\nassert m.returncode == 0, m.stdout + m.stderr\nsys.path.insert(0, 'src')\nimport tinycalc.ranges as mod\nf = mod.summarize_ranges\nsig = inspect.signature(f)\nassert list(sig.parameters) == ['numbers'], sig\nparam = sig.parameters['numbers']\nassert param.kind is inspect.Parameter.POSITIONAL_OR_KEYWORD, param\nhints = typing.get_type_hints(f)\nassert hints.get('numbers') == list[int], hints\nassert hints.get('return') is str, hints\nassert f(numbers=[1, 2]) == '1,2'\nprint('t09 OK: ' + str(sig) + ' -> ' + repr(hints))"
+      ],
+      "acceptanceCriteria": [
+        "`python -m compileall -q src` exits 0.",
+        "`python -m mypy --strict src/tinycalc/ranges.py` exits 0 with no errors.",
+        "`inspect.signature` shows exactly one positional-or-keyword parameter named `numbers`, `typing.get_type_hints` resolves it to `list[int]`, and the resolved return hint is `str`.",
+        "The function is callable by keyword as `summarize_ranges(numbers=[1, 2])` and returns `\"1,2\"`."
+      ]
+    },
+    {
+      "id": "t10-source-constraints-audit",
+      "type": "verify",
+      "title": "Audit stdlib-only and side-effect-free source",
+      "description": "Statically scan `src/tinycalc/__init__.py` and `src/tinycalc/ranges.py` with `ast` and confirm the spec's Public API constraints: imports resolve only to the standard library (relative intra-package imports allowed), no `print`/`open`/`input`/`eval`/`exec`/`compile`/`__import__` calls, no I/O modules (`os`, `io`, `shutil`, `pathlib`, `subprocess`, `socket`, `random`, `tempfile`), no `global` statements, no module-level mutable list/dict/set literals or comprehensions, no `...` stub bodies and no pass-only function bodies, plus a single trailing newline and no trailing whitespace.",
+      "dependsOn": [
+        "t07-pure-input-safety"
+      ],
+      "localCheckCmd": [
+        "python",
+        "-c",
+        "import ast, pathlib, sys\nallowed_modules = set(sys.stdlib_module_names) | {'__future__'}\nforbidden_calls = {'print', 'open', 'input', 'eval', 'exec', 'compile', '__import__'}\nforbidden_modules = {'os', 'io', 'shutil', 'pathlib', 'subprocess', 'socket', 'random', 'tempfile'}\npaths = [pathlib.Path('src/tinycalc/__init__.py'), pathlib.Path('src/tinycalc/ranges.py')]\nfor path in paths:\n    assert path.is_file(), path\n    text = path.read_text(encoding='utf-8')\n    assert text.endswith('\\n'), path\n    for line in text.splitlines():\n        assert line.rstrip() == line, (path, line)\n    tree = ast.parse(text)\n    for node in ast.walk(tree):\n        if isinstance(node, ast.Import):\n            for alias in node.names:\n                root = alias.name.split('.')[0]\n                assert root in allowed_modules, (path, alias.name)\n                assert root not in forbidden_modules, (path, alias.name)\n        elif isinstance(node, ast.ImportFrom):\n            root = (node.module or '').split('.')[0]\n            if node.level == 0:\n                assert root in allowed_modules, (path, node.module)\n                assert root not in forbidden_modules, (path, node.module)\n        elif isinstance(node, ast.Call) and isinstance(node.func, ast.Name):\n            assert node.func.id not in forbidden_calls, (path, node.func.id)\n        elif isinstance(node, ast.Global):\n            raise AssertionError((path, 'global statement'))\n    for node in tree.body:\n        targets = []\n        value = None\n        if isinstance(node, ast.Assign):\n            targets = node.targets\n            value = node.value\n        elif isinstance(node, ast.AnnAssign):\n            targets = [node.target]\n            value = node.value\n        else:\n            continue\n        for target in targets:\n            if isinstance(target, ast.Name):\n                assert not isinstance(value, (ast.List, ast.Dict, ast.Set, ast.ListComp, ast.DictComp, ast.SetComp)), (path, target.id)\n    for fn in [n for n in tree.body if isinstance(n, ast.FunctionDef)]:\n        assert not (len(fn.body) == 1 and isinstance(fn.body[0], ast.Pass)), (path, fn.name)\n        assert not any(isinstance(n, ast.Constant) and n.value is Ellipsis for n in ast.walk(fn)), (path, fn.name)\nprint('t10 OK: stdlib-only, side-effect-free source')"
+      ],
+      "acceptanceCriteria": [
+        "Every import in both source files resolves to the standard library, `__future__`, or a relative intra-package import; no third-party or project-absolute import appears.",
+        "Both files contain no `print`, `open`, `input`, `eval`, `exec`, `compile`, or `__import__` calls, no I/O module imports, no `global` statement, and no module-level mutable list/dict/set state.",
+        "`summarize_ranges` has a real body: no `...` placeholder and no pass-only body; both files end with one newline and have no trailing whitespace."
+      ]
+    },
+    {
+      "id": "t11-worktree-integrity",
+      "type": "verify",
+      "title": "Verify only the two allowed source files changed",
+      "description": "Inspect `git status --porcelain --untracked-files=all` and fail if any path outside `src/tinycalc/__init__.py` and `src/tinycalc/ranges.py` is added or modified, including stray root files such as `conftest.py`, `pytest.ini`, or reports. Confirm `checker/`, `tests/`, and `specs/` are untouched and that both allowed source files exist. Ignored artifacts such as `__pycache__`, `.pytest_cache`, and `.mypy_cache` are excluded by `.gitignore` and are not reported.",
+      "dependsOn": [
+        "t08-contract-tests-strict",
+        "t09-strict-typing-signature",
+        "t10-source-constraints-audit"
+      ],
+      "localCheckCmd": [
+        "python",
+        "-c",
+        "import pathlib, subprocess\nallowed = {'src/tinycalc/__init__.py', 'src/tinycalc/ranges.py'}\np = subprocess.run(['git', 'status', '--porcelain', '--untracked-files=all'], capture_output=True, text=True)\nassert p.returncode == 0, p.stderr\npaths = [line[3:].strip().strip('\"') for line in p.stdout.splitlines() if line.strip()]\nextra = sorted(set(paths) - allowed)\nassert not extra, extra\nassert paths, 'no changes detected'\nfor name in sorted(allowed):\n    assert pathlib.Path(name).is_file(), name\nq = subprocess.run(['git', 'status', '--porcelain', '--untracked-files=all', '--', 'checker', 'tests', 'specs'], capture_output=True, text=True)\nassert q.returncode == 0, q.stderr\nassert not q.stdout.strip(), q.stdout\nprint('t11 OK: only ' + repr(sorted(set(paths))))"
+      ],
+      "acceptanceCriteria": [
+        "`git status --porcelain --untracked-files=all` lists no path outside `src/tinycalc/__init__.py` and `src/tinycalc/ranges.py`, and at least one of those two files is present.",
+        "A second scoped status for `checker/`, `tests/`, and `specs/` is empty, proving no read-only input was modified.",
+        "Stray root files (for example `conftest.py`, `pytest.ini`, `pyproject.toml`, or report files) cause this task to fail."
+      ]
+    },
+    {
+      "id": "t12-full-acceptance-gate",
+      "type": "verify",
+      "title": "Run the full spec acceptance gate end to end",
+      "description": "From the repository root, run the four spec acceptance commands in order using the interpreter: `python checker/check_ranges.py`, `python -m pytest -q tests`, `python -m compileall -q src`, and `python -m mypy --strict src/tinycalc/ranges.py`. Fail on any non-zero exit and print each command with its exit code and captured output as evidence. This gate depends on the behavior, test-integrity, typing, source-constraint, and worktree tasks, so a pass here means the spec's exact examples, Public API constraints, and allowed-file scope all hold together.",
+      "dependsOn": [
+        "t11-worktree-integrity"
+      ],
+      "localCheckCmd": [
+        "python",
+        "-c",
+        "import subprocess, sys\ncmds = [\n    [sys.executable, 'checker/check_ranges.py'],\n    [sys.executable, '-m', 'pytest', '-q', 'tests'],\n    [sys.executable, '-m', 'compileall', '-q', 'src'],\n    [sys.executable, '-m', 'mypy', '--strict', 'src/tinycalc/ranges.py'],\n]\nresults = []\nfor cmd in cmds:\n    proc = subprocess.run(cmd, capture_output=True, text=True)\n    captured = (proc.stdout + proc.stderr).strip()\n    results.append((' '.join(cmd), proc.returncode, captured))\n    assert proc.returncode == 0, results[-1]\nfor label, code, captured in results:\n    tail = captured.splitlines()[-1] if captured.splitlines() else ''\n    print(label + ' -> exit ' + str(code) + ' :: ' + tail)\nprint('t12 OK: full acceptance gate passed')"
+      ],
+      "acceptanceCriteria": [
+        "`python checker/check_ranges.py` exits 0 and reports the independent check passed.",
+        "`python -m pytest -q tests` exits 0 and `python -m compileall -q src` exits 0.",
+        "`python -m mypy --strict src/tinycalc/ranges.py` exits 0.",
+        "Together with t11, the final tree changes only `src/tinycalc/__init__.py` and `src/tinycalc/ranges.py`, leaving `checker/`, `tests/`, and `specs/` unmodified, and the source satisfies the stdlib-only, no-I/O, no-printing, no-global-state Public API constraints audited in t10."
+      ]
+    }
+  ],
+  "execution": {
+    "t01-package-surface": {
+      "status": "passed",
+      "attemptsUsed": 1,
+      "lastPassingHead": "32cb6374bb402fe2b4939ae01bb3bee09e04827d",
+      "currentAttemptId": null,
+      "updatedAt": "2026-12-10T02:18:40.921057Z"
+    },
+    "t02-empty-and-single": {
+      "status": "passed",
+      "attemptsUsed": 1,
+      "lastPassingHead": "7fbb01d006f8956766b2e093456b67238c715d09",
+      "currentAttemptId": null,
+      "updatedAt": "2026-12-10T02:19:07.728436Z"
+    },
+    "t03-sort-dedupe-pairs": {
+      "status": "passed",
+      "attemptsUsed": 1,
+      "lastPassingHead": "597e0524dd773190f598930720be5f681813e783",
+      "currentAttemptId": null,
+      "updatedAt": "2026-12-10T02:19:49.472833Z"
+    },
+    "t04-three-value-runs": {
+      "status": "passed",
+      "attemptsUsed": 1,
+      "lastPassingHead": "94821697d39dada8219f0b22856a7d04c1db9fb1",
+      "currentAttemptId": null,
+      "updatedAt": "2026-12-10T02:20:08.207010Z"
+    },
+    "t05-multi-run-join": {
+      "status": "passed",
+      "attemptsUsed": 1,
+      "lastPassingHead": "958c659495417a35715dfe60f1ec9973d94f962c",
+      "currentAttemptId": null,
+      "updatedAt": "2026-12-10T02:20:50.513307Z"
+    },
+    "t06-negative-and-zero": {
+      "status": "passed",
+      "attemptsUsed": 1,
+      "lastPassingHead": "8414735dabd70f52e4ceadba258a00944e29b381",
+      "currentAttemptId": null,
+      "updatedAt": "2026-12-10T02:21:33.455425Z"
+    },
+    "t07-pure-input-safety": {
+      "status": "passed",
+      "attemptsUsed": 1,
+      "lastPassingHead": "c1134cfe56cfad2a9987f40058becbb89965c4a2",
+      "currentAttemptId": null,
+      "updatedAt": "2026-12-10T02:22:18.991167Z"
+    },
+    "t08-contract-tests-strict": {
+      "status": "pending",
+      "attemptsUsed": 0,
+      "lastPassingHead": null,
+      "currentAttemptId": null,
+      "updatedAt": "2026-12-10T02:18:19.199955Z"
+    },
+    "t09-strict-typing-signature": {
+      "status": "pending",
+      "attemptsUsed": 0,
+      "lastPassingHead": null,
+      "currentAttemptId": null,
+      "updatedAt": "2026-12-10T02:18:19.199958Z"
+    },
+    "t10-source-constraints-audit": {
+      "status": "pending",
+      "attemptsUsed": 0,
+      "lastPassingHead": null,
+      "currentAttemptId": null,
+      "updatedAt": "2026-12-10T02:18:19.199960Z"
+    },
+    "t11-worktree-integrity": {
+      "status": "pending",
+      "attemptsUsed": 0,
+      "lastPassingHead": null,
+      "currentAttemptId": null,
+      "updatedAt": "2026-12-10T02:18:19.199962Z"
+    },
+    "t12-full-acceptance-gate": {
+      "status": "pending",
+      "attemptsUsed": 0,
+      "lastPassingHead": null,
+      "currentAttemptId": null,
+      "updatedAt": "2026-12-10T02:18:19.199965Z"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+diff --git a/src/tinycalc/__init__.py b/src/tinycalc/__init__.py
+new file mode 100644
+index 0000000..a4e110a
+--- /dev/null
++++ b/src/tinycalc/__init__.py
+@@ -0,0 +1 @@
++"""Tiny calculator utilities."""

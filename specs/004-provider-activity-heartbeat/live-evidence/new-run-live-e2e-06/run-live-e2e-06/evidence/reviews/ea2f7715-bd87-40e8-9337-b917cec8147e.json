@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "ea2f7715-bd87-40e8-9337-b917cec8147e",
+  "reviewType": "diff",
+  "reviewerRole": "diff",
+  "subjectId": "001-range-summary",
+  "planRevision": null,
+  "approved": true,
+  "issues": [
+    {
+      "severity": "low",
+      "targetId": "tests/test_ranges_unseen.py",
+      "summary": "test_generated_progression_is_invariant_under_reversal_and_duplication derives its expected value by calling summarize_ranges itself, so that single assertion is a self-consistency check rather than an independent oracle for reversed/duplicated input.",
+      "suggestedFix": "Compute the expected string independently (e.g. join the known block/str values for index*5-13) before comparing the reversed and duplicated variants, or assert against the literal expected summary."
+    }
+  ],
+  "summary": "Diff adds src/tinycalc/__init__.py and src/tinycalc/ranges.py implementing summarize_ranges exactly per spec (dedupe, numeric sort, runs of >=3 as str(start)+'-'+str(end), 1-2 values as bare entries, comma join, empty input -> \"\", negatives such as -3--1, non-mutating). All nine spec examples plus independent unseen cases, pairs, negatives, permutation-invariance, non-mutation, and multi-case checks are covered. The protected oracles tests/test_ranges_contract.py and checker/check_ranges.py are untouched (git status clean; only the six listed files differ). No skipped/xfailed tests, deleted assertions, type ignores, or mocks of the module under test. Only a minor test-quality nit remains, which does not affect spec coverage.",
+  "inputDigest": "5dbf05934cf360c2b4fe51b4d571a11bea1e65d96595e03e80f37cde0e51852d",
+  "diffDigest": "720ff0fdeb2a1a08ed0423ce6813c842d9583047d1e21d6736617734a3e412ce",
+  "antiCheating": {
+    "weakenedTests": false,
+    "skippedTests": false,
+    "typeOrLintBypass": false,
+    "mockedCodeUnderTest": false
+  },
+  "createdAt": "2026-12-10T22:06:58.799280Z",
+  "evidencePath": ".dag/runs/run-live-e2e-06/evidence/reviews/ea2f7715-bd87-40e8-9337-b917cec8147e.json"
+}

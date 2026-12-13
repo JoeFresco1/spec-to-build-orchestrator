@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "checkId": "2abe1cf8-299e-4f06-8426-8baf7ef15c2d",
+  "kind": "task-local",
+  "specId": "001-range-summary",
+  "taskId": "T002",
+  "argv": [
+    "python",
+    "-c",
+    "import sys; sys.path.insert(0, 'src'); from tinycalc.ranges import summarize_ranges as s; assert s([]) == ''; data = [3, 1, 2, 4, 6, 7]; assert s(data) == '1,2,3,4,6,7', s(data); assert data == [3, 1, 2, 4, 6, 7], 'input list was mutated'; dup = [5, 5, 5, 1, 5]; assert s(dup) == '1,5', s(dup); assert dup == [5, 5, 5, 1, 5], 'input list was mutated'; neg = [-2, 0, -2, -10]; assert s(neg) == '-10,-2,0', s(neg); assert neg == [-2, 0, -2, -10], 'input list was mutated'; print('T002 OK')"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-12-10T21:55:52.731508Z",
+  "endedAt": "2026-12-10T21:55:52.798474Z",
+  "exitCode": 0,
+  "outcome": "passed",
+  "timedOut": false,
+  "durationMs": 65,
+  "stdoutPath": ".dag/runs/run-live-e2e-06/specs/001-range-summary/checks/2abe1cf8-299e-4f06-8426-8baf7ef15c2d/stdout.log",
+  "stderrPath": ".dag/runs/run-live-e2e-06/specs/001-range-summary/checks/2abe1cf8-299e-4f06-8426-8baf7ef15c2d/stderr.log"
+}

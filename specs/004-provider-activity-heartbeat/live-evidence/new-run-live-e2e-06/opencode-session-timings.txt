@@ -1,0 +1,23 @@
+session_id	title	started	updated	duration_s	tokens_output
+ses_d9e13ba7dffeTBg7QBOfPUpK9X	dag spec-planner run-live-e2e-06	21:46:44.011	21:46:56.240	12.2	671
+ses_d9e1378feffeQLsTghwe5dA2RQ	dag spec-reviewer run-live-e2e-06	21:47:01.179	21:47:07.274	6.1	137
+ses_d9e134e11ffeoZvIdp658o4Mzv	dag spec-reviewer run-live-e2e-06	21:47:12.084	21:47:18.231	6.1	156
+ses_d9e132ac5ffefV6pA5cObZmU0A	dag spec-planner run-live-e2e-06	21:47:20.825	21:47:50.044	29.2	1294
+ses_d9e12a2b1ffeaVOa0HUPJn0wbd	dag task-planner run-live-e2e-06	21:47:55.656	21:48:43.539	47.9	2783
+ses_d9e11d947ffe6TtZT9zkn7aN24	dag task-reviewer run-live-e2e-06	21:48:47.303	21:50:15.818	88.5	1594
+ses_d9e106e23ffeZeyenTMsbskdku	dag task-reviewer run-live-e2e-06	21:50:20.514	21:51:53.232	92.7	1492
+ses_d9e0eefc9ffe7mGgkprcEYL3Lg	dag task-planner run-live-e2e-06	21:51:58.760	21:54:33.453	154.7	5615
+ses_d9e0c84b9ffeC3WepX0WLZ8E8g	dag coder run-live-e2e-06	21:54:36.574	21:55:11.383	34.8	1795
+ses_d9e0be767ffeS2ph6HMzh2eznh	dag coder run-live-e2e-06	21:55:17.105	21:55:51.770	34.7	2026
+ses_d9e0b5022ffec1ok72bWRn4dLs	dag coder run-live-e2e-06	21:55:56.524	21:56:24.114	27.6	1810
+ses_d9e0acbcfffe6SdzwSfFHtQ1cW	dag coder run-live-e2e-06	21:56:29.815	21:57:11.413	41.6	2518
+ses_d9e0a1817ffe94XB0zwILKnfCr	dag coder run-live-e2e-06	21:57:16.498	21:57:58.386	41.9	2675
+ses_d9e0962feffeVpcI5u4bvpwpjw	dag coder run-live-e2e-06	21:58:01.768	21:59:18.448	76.7	4840
+ses_d9e082497ffeE2DJm56tyFvq6l	dag coder run-live-e2e-06	21:59:23.628	21:59:59.104	35.5	1959
+ses_d9e07803dffey1aClAUT5H1eC1	dag coder run-live-e2e-06	22:00:05.691	22:00:58.400	52.7	2534
+ses_d9e0697a8ffeBJ25UYZ1Fzvhle	dag coder run-live-e2e-06	22:01:05.257	22:01:20.469	15.2	556
+ses_d9e064900ffezhYB4RAlbTRoNT	dag coder run-live-e2e-06	22:01:25.842	22:01:54.944	29.1	1192
+ses_d9e05c288ffebNaAoQhJUTGCzd	dag coder run-live-e2e-06	22:01:59.778	22:02:14.701	14.9	608
+ses_d9e0575c5ffeAVAhkF44nM4KDC	dag coder run-live-e2e-06	22:02:19.386	22:04:36.273	136.9	3699
+ses_d9e034f66ffe2782TZg6RVSLNW	dag coder run-live-e2e-06	22:04:40.901	22:06:16.449	95.5	3915
+ses_d9e01b0f0ffeHB2akvIn9WXq3f	dag diff-reviewer run-live-e2e-06	22:06:26.541	22:06:57.861	31.3	961

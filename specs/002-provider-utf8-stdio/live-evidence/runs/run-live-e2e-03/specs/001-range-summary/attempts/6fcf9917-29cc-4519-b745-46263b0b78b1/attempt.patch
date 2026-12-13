@@ -1,0 +1,52 @@
+diff --git a/src/tinycalc/ranges.py b/src/tinycalc/ranges.py
+index a430747..f5ea3e5 100644
+--- a/src/tinycalc/ranges.py
++++ b/src/tinycalc/ranges.py
+@@ -1,22 +1,38 @@
++"""Summarize integer values as sorted, comma-separated runs.
++
++Runs are grouped by the numeric successor relation ``next == previous + 1``,
++which works unchanged for negative values and for runs that cross zero.
++A run is always rendered literally as ``str(start) + "-" + str(end)``, so
++``[-3, -2, -1]`` becomes ``"-3--1"`` rather than a form with extra spaces.
++"""
++
+ from __future__ import annotations
+ 
++# A run is stored as (start, end, length) so the rendered bounds are explicit.
++Run = tuple[int, int, int]
++
+ 
+-def _split_runs(ordered: list[int]) -> list[list[int]]:
++def _split_runs(ordered: list[int]) -> list[Run]:
+     """Split sorted, unique values into maximal runs of consecutive numbers."""
+-    runs: list[list[int]] = []
++    runs: list[Run] = []
+     for number in ordered:
+-        if runs and number == runs[-1][-1] + 1:
+-            runs[-1].append(number)
++        if runs and number == runs[-1][1] + 1:
++            start, _end, length = runs[-1]
++            runs[-1] = (start, number, length + 1)
+         else:
+-            runs.append([number])
++            runs.append((number, number, 1))
+     return runs
+ 
+ 
+-def _render_run(run: list[int]) -> str:
++def _render_run(run: Run) -> str:
+     """Render one run, compressing runs of three or more into ``start-end``."""
+-    if len(run) >= 3:
+-        return str(run[0]) + "-" + str(run[-1])
+-    return ",".join(str(value) for value in run)
++    start, end, length = run
++    if length >= 3:
++        # Bounds are rendered literally, so negative spans look like "-3--1".
++        return str(start) + "-" + str(end)
++    if length == 2:
++        return str(start) + "," + str(end)
++    return str(start)
+ 
+ 
+ def summarize_ranges(numbers: list[int]) -> str:

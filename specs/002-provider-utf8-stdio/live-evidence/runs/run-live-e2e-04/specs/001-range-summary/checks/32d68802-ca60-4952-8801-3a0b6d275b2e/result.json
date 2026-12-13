@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "checkId": "32d68802-ca60-4952-8801-3a0b6d275b2e",
+  "kind": "global-build",
+  "specId": "001-range-summary",
+  "argv": [
+    "C:\\Python314\\python.exe",
+    "-m",
+    "compileall",
+    "-q",
+    "src"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-12-10T02:52:35.637999Z",
+  "endedAt": "2026-12-10T02:52:35.744603Z",
+  "exitCode": 0,
+  "outcome": "passed",
+  "timedOut": false,
+  "durationMs": 105,
+  "stdoutPath": ".dag/runs/run-live-e2e-04/specs/001-range-summary/checks/32d68802-ca60-4952-8801-3a0b6d275b2e/stdout.log",
+  "stderrPath": ".dag/runs/run-live-e2e-04/specs/001-range-summary/checks/32d68802-ca60-4952-8801-3a0b6d275b2e/stderr.log",
+  "gateRun": 1
+}

@@ -1,0 +1,734 @@
+{
+  "source": "Runner state, journal, final handoff, report, independent harness and sanitized OpenCode session metadata. Interrupted sessions may be partial.",
+  "spec": "# Remaining leave\n\n## Requirements\n\n- Create leave.py at the repository root. Provide remaining(granted: int, used: int) -> int returning granted minus used floored at zero. Either negative input must raise ValueError. Use only Python stdlib. Include test_leave.py using unittest for remaining, exhausted, overdrawn and negative amounts. One small implementation task is sufficient. Run python -m unittest. Do not change existing files.\n",
+  "trials": [
+    {
+      "trial": 1,
+      "base": "1e244f710f68cd31ee38344d6ad0c9bc0d54783d",
+      "status": "failed",
+      "integrationHead": "1e244f710f68cd31ee38344d6ad0c9bc0d54783d",
+      "tasks": [],
+      "attempts": [],
+      "sessions": [
+        {
+          "role": "spec-planner",
+          "model": "deepseek-v4.1-flash",
+          "variant": "high",
+          "sessionMs": 21650,
+          "tools": 2,
+          "input": 10504,
+          "output": 815,
+          "reasoning": 220,
+          "cacheRead": 11520,
+          "cacheWrite": 0
+        },
+        {
+          "role": "spec-reviewer",
+          "model": "deepseek-v4.1-flash",
+          "variant": "high",
+          "sessionMs": 13770,
+          "tools": 2,
+          "input": 9815,
+          "output": 246,
+          "reasoning": 329,
+          "cacheRead": 24448,
+          "cacheWrite": 0
+        },
+        {
+          "role": "spec-reviewer",
+          "model": "deepseek-v4.1-flash",
+          "variant": "high",
+          "sessionMs": 12721,
+          "tools": 1,
+          "input": 9676,
+          "output": 236,
+          "reasoning": 267,
+          "cacheRead": 13056,
+          "cacheWrite": 0
+        },
+        {
+          "role": "spec-planner",
+          "model": "deepseek-v4.1-flash",
+          "variant": "high",
+          "sessionMs": 12975,
+          "tools": 0,
+          "input": 9828,
+          "output": 558,
+          "reasoning": 110,
+          "cacheRead": 640,
+          "cacheWrite": 0
+        },
+        {
+          "role": "task-planner",
+          "model": "deepseek-v4.1-flash",
+          "variant": "high",
+          "sessionMs": 24904,
+          "tools": 2,
+          "input": 11651,
+          "output": 1123,
+          "reasoning": 951,
+          "cacheRead": 11520,
+          "cacheWrite": 0
+        },
+        {
+          "role": "task-reviewer",
+          "model": "deepseek-v4.1-flash",
+          "variant": "high",
+          "sessionMs": 39526,
+          "tools": 2,
+          "input": 3039,
+          "output": 567,
+          "reasoning": 2091,
+          "cacheRead": 21760,
+          "cacheWrite": 0
+        },
+        {
+          "role": "task-reviewer",
+          "model": "deepseek-v4.1-flash",
+          "variant": "high",
+          "sessionMs": 104843,
+          "tools": 14,
+          "input": 26175,
+          "output": 1770,
+          "reasoning": 7150,
+          "cacheRead": 152320,
+          "cacheWrite": 0
+        }
+      ],
+      "checks": []
+    },
+    {
+      "trial": 2,
+      "base": "27a0377b4d89120fd83bf82b4d440c7301fe503f",
+      "status": "operator-stopped",
+      "integrationHead": "27a0377b4d89120fd83bf82b4d440c7301fe503f",
+      "tasks": [
+        {
+          "id": "t1",
+          "type": "build",
+          "title": "Create leave.py with remaining(granted, used)"
+        },
+        {
+          "id": "t2",
+          "type": "build",
+          "title": "Add test_leave.py unittest coverage"
+        },
+        {
+          "id": "t3",
+          "type": "verify",
+          "title": "Verify full leave contract end to end"
+        },
+        {
+          "id": "t4",
+          "type": "verify",
+          "title": "Verify additive-only footprint and stdlib-only imports"
+        }
+      ],
+      "attempts": [
+        {
+          "task": "t1",
+          "state": "started",
+          "at": "2026-12-12T13:17:31.939701Z"
+        },
+        {
+          "task": "t1",
+          "state": "passed",
+          "at": "2026-12-12T13:17:50.756199Z"
+        },
+        {
+          "task": "t2",
+          "state": "started",
+          "at": "2026-12-12T13:17:50.785593Z"
+        },
+        {
+          "task": "t2",
+          "state": "invalid-output",
+          "at": "2026-12-12T13:21:08.857356Z"
+        },
+        {
+          "task": "t2",
+          "state": "started",
+          "at": "2026-12-12T13:21:08.948027Z"
+        }
+      ],
+      "sessions": [
+        {
+          "role": "spec-planner",
+          "model": "deepseek-v4.1-flash",
+          "variant": "high",
+          "sessionMs": 16975,
+          "tools": 2,
+          "input": 10592,
+          "output": 816,
+          "reasoning": 126,
+          "cacheRead": 22912,
+          "cacheWrite": 0
+        },
+        {
+          "role": "spec-reviewer",
+          "model": "deepseek-v4.1-flash",
+          "variant": "high",
+          "sessionMs": 16588,
+          "tools": 2,
+          "input": 10437,
+          "output": 208,
+          "reasoning": 384,
+          "cacheRead": 12928,
+          "cacheWrite": 0
+        },
+        {
+          "role": "spec-reviewer",
+          "model": "deepseek-v4.1-flash",
+          "variant": "high",
+          "sessionMs": 14858,
+          "tools": 3,
+          "input": 12639,
+          "output": 397,
+          "reasoning": 141,
+          "cacheRead": 36352,
+          "cacheWrite": 0
+        },
+        {
+          "role": "spec-planner",
+          "model": "deepseek-v4.1-flash",
+          "variant": "high",
+          "sessionMs": 15164,
+          "tools": 0,
+          "input": 9951,
+          "output": 542,
+          "reasoning": 657,
+          "cacheRead": 1152,
+          "cacheWrite": 0
+        },
+        {
+          "role": "task-planner",
+          "model": "deepseek-v4.1-flash",
+          "variant": "high",
+          "sessionMs": 19150,
+          "tools": 0,
+          "input": 9042,
+          "output": 733,
+          "reasoning": 550,
+          "cacheRead": 1920,
+          "cacheWrite": 0
+        },
+        {
+          "role": "task-reviewer",
+          "model": "deepseek-v4.1-flash",
+          "variant": "high",
+          "sessionMs": 47851,
+          "tools": 4,
+          "input": 12492,
+          "output": 685,
+          "reasoning": 3361,
+          "cacheRead": 26240,
+          "cacheWrite": 0
+        },
+        {
+          "role": "task-reviewer",
+          "model": "deepseek-v4.1-flash",
+          "variant": "high",
+          "sessionMs": 291201,
+          "tools": 26,
+          "input": 48670,
+          "output": 3047,
+          "reasoning": 21966,
+          "cacheRead": 402432,
+          "cacheWrite": 0
+        },
+        {
+          "role": "task-planner",
+          "model": "deepseek-v4.1-flash",
+          "variant": "high",
+          "sessionMs": 113571,
+          "tools": 3,
+          "input": 12264,
+          "output": 2964,
+          "reasoning": 8386,
+          "cacheRead": 26752,
+          "cacheWrite": 0
+        },
+        {
+          "role": "coder",
+          "model": "deepseek-v4.1-flash",
+          "variant": "high",
+          "sessionMs": 15209,
+          "tools": 3,
+          "input": 11352,
+          "output": 783,
+          "reasoning": 158,
+          "cacheRead": 36224,
+          "cacheWrite": 0
+        },
+        {
+          "role": "coder",
+          "model": "deepseek-v4.1-flash",
+          "variant": "high",
+          "sessionMs": 195784,
+          "tools": 20,
+          "input": 31201,
+          "output": 3820,
+          "reasoning": 9942,
+          "cacheRead": 406272,
+          "cacheWrite": 0
+        },
+        {
+          "role": "coder",
+          "model": "deepseek-v4.1-flash",
+          "variant": "high",
+          "sessionMs": 122665,
+          "tools": 7,
+          "input": 26452,
+          "output": 876,
+          "reasoning": 7126,
+          "cacheRead": 119552,
+          "cacheWrite": 0
+        }
+      ],
+      "checks": []
+    },
+    {
+      "trial": 3,
+      "base": "7f120c8d980270890b532a38d0c1deeaeeb82a73",
+      "status": "operator-stopped",
+      "integrationHead": "7f120c8d980270890b532a38d0c1deeaeeb82a73",
+      "tasks": [
+        {
+          "id": "t1-leave-module",
+          "type": "build",
+          "title": "Create leave.py with remaining()"
+        },
+        {
+          "id": "t2-unittest-suite",
+          "type": "build",
+          "title": "Create test_leave.py unittest suite"
+        },
+        {
+          "id": "t3-verify-contract",
+          "type": "verify",
+          "title": "Verify remaining() contract and negative-input validation"
+        },
+        {
+          "id": "t4-verify-test-execution",
+          "type": "verify",
+          "title": "Verify test_leave.py actually executes the required cases"
+        },
+        {
+          "id": "t5-verify-repo-hygiene",
+          "type": "verify",
+          "title": "Verify only spec-required files changed"
+        }
+      ],
+      "attempts": [
+        {
+          "task": "t1-leave-module",
+          "state": "started",
+          "at": "2026-12-12T13:20:56.035989Z"
+        },
+        {
+          "task": "t1-leave-module",
+          "state": "passed",
+          "at": "2026-12-12T13:21:14.669477Z"
+        },
+        {
+          "task": "t2-unittest-suite",
+          "state": "started",
+          "at": "2026-12-12T13:21:14.697435Z"
+        },
+        {
+          "task": "t2-unittest-suite",
+          "state": "passed",
+          "at": "2026-12-12T13:21:38.219718Z"
+        },
+        {
+          "task": "t3-verify-contract",
+          "state": "started",
+          "at": "2026-12-12T13:21:38.247778Z"
+        },
+        {
+          "task": "t3-verify-contract",
+          "state": "passed",
+          "at": "2026-12-12T13:23:24.854721Z"
+        },
+        {
+          "task": "t4-verify-test-execution",
+          "state": "started",
+          "at": "2026-12-12T13:23:24.883537Z"
+        },
+        {
+          "task": "t4-verify-test-execution",
+          "state": "passed",
+          "at": "2026-12-12T13:23:59.989770Z"
+        },
+        {
+          "task": "t5-verify-repo-hygiene",
+          "state": "started",
+          "at": "2026-12-12T13:24:00.019094Z"
+        },
+        {
+          "task": "t5-verify-repo-hygiene",
+          "state": "invalid-output",
+          "at": "2026-12-12T13:25:05.759396Z"
+        },
+        {
+          "task": "t5-verify-repo-hygiene",
+          "state": "started",
+          "at": "2026-12-12T13:25:05.856263Z"
+        }
+      ],
+      "sessions": [
+        {
+          "role": "spec-planner",
+          "model": "deepseek-v4.1-flash",
+          "variant": "high",
+          "sessionMs": 17974,
+          "tools": 0,
+          "input": 9235,
+          "output": 754,
+          "reasoning": 85,
+          "cacheRead": 1152,
+          "cacheWrite": 0
+        },
+        {
+          "role": "spec-reviewer",
+          "model": "deepseek-v4.1-flash",
+          "variant": "high",
+          "sessionMs": 8179,
+          "tools": 0,
+          "input": 2179,
+          "output": 94,
+          "reasoning": 185,
+          "cacheRead": 256,
+          "cacheWrite": 0
+        },
+        {
+          "role": "spec-reviewer",
+          "model": "deepseek-v4.1-flash",
+          "variant": "high",
+          "sessionMs": 6069,
+          "tools": 0,
+          "input": 2185,
+          "output": 88,
+          "reasoning": 55,
+          "cacheRead": 256,
+          "cacheWrite": 0
+        },
+        {
+          "role": "spec-planner",
+          "model": "deepseek-v4.1-flash",
+          "variant": "high",
+          "sessionMs": 11078,
+          "tools": 0,
+          "input": 9319,
+          "output": 752,
+          "reasoning": 79,
+          "cacheRead": 1920,
+          "cacheWrite": 0
+        },
+        {
+          "role": "task-planner",
+          "model": "deepseek-v4.1-flash",
+          "variant": "high",
+          "sessionMs": 41855,
+          "tools": 2,
+          "input": 10983,
+          "output": 1247,
+          "reasoning": 2604,
+          "cacheRead": 25600,
+          "cacheWrite": 0
+        },
+        {
+          "role": "task-reviewer",
+          "model": "deepseek-v4.1-flash",
+          "variant": "high",
+          "sessionMs": 5408,
+          "tools": 0,
+          "input": 3313,
+          "output": 118,
+          "reasoning": 0,
+          "cacheRead": 256,
+          "cacheWrite": 0
+        },
+        {
+          "role": "task-reviewer",
+          "model": "deepseek-v4.1-flash",
+          "variant": "high",
+          "sessionMs": 107926,
+          "tools": 0,
+          "input": 3329,
+          "output": 415,
+          "reasoning": 9905,
+          "cacheRead": 256,
+          "cacheWrite": 0
+        },
+        {
+          "role": "task-planner",
+          "model": "deepseek-v4.1-flash",
+          "variant": "high",
+          "sessionMs": 93261,
+          "tools": 1,
+          "input": 4111,
+          "output": 2536,
+          "reasoning": 5345,
+          "cacheRead": 22400,
+          "cacheWrite": 0
+        },
+        {
+          "role": "coder",
+          "model": "deepseek-v4.1-flash",
+          "variant": "high",
+          "sessionMs": 16055,
+          "tools": 5,
+          "input": 11740,
+          "output": 996,
+          "reasoning": 76,
+          "cacheRead": 49408,
+          "cacheWrite": 0
+        },
+        {
+          "role": "coder",
+          "model": "deepseek-v4.1-flash",
+          "variant": "high",
+          "sessionMs": 21598,
+          "tools": 4,
+          "input": 12287,
+          "output": 1069,
+          "reasoning": 10,
+          "cacheRead": 51072,
+          "cacheWrite": 0
+        },
+        {
+          "role": "coder",
+          "model": "deepseek-v4.1-flash",
+          "variant": "high",
+          "sessionMs": 104920,
+          "tools": 21,
+          "input": 35073,
+          "output": 2754,
+          "reasoning": 4515,
+          "cacheRead": 276864,
+          "cacheWrite": 0
+        },
+        {
+          "role": "coder",
+          "model": "deepseek-v4.1-flash",
+          "variant": "high",
+          "sessionMs": 32801,
+          "tools": 8,
+          "input": 19168,
+          "output": 1205,
+          "reasoning": 823,
+          "cacheRead": 104448,
+          "cacheWrite": 0
+        },
+        {
+          "role": "coder",
+          "model": "deepseek-v4.1-flash",
+          "variant": "high",
+          "sessionMs": 64026,
+          "tools": 8,
+          "input": 24486,
+          "output": 1637,
+          "reasoning": 3726,
+          "cacheRead": 80000,
+          "cacheWrite": 0
+        },
+        {
+          "role": "coder",
+          "model": "deepseek-v4.1-flash",
+          "variant": "high",
+          "sessionMs": 33603,
+          "tools": 3,
+          "input": 15352,
+          "output": 302,
+          "reasoning": 1918,
+          "cacheRead": 26112,
+          "cacheWrite": 0
+        }
+      ],
+      "checks": []
+    },
+    {
+      "trial": 4,
+      "base": "dd7d3a3c7b174b2910fc0284d1bce43a876adecd",
+      "status": "completed",
+      "integrationHead": "bc156f41b998ecb405dbf2cece51da043ba96703",
+      "tasks": [
+        {
+          "id": "leave-implement",
+          "type": "build",
+          "title": "Implement remaining leave calculation with tests"
+        }
+      ],
+      "attempts": [
+        {
+          "task": "leave-implement",
+          "state": "started",
+          "at": "2026-12-12T13:29:02.416287Z"
+        },
+        {
+          "task": "leave-implement",
+          "state": "passed",
+          "at": "2026-12-12T13:29:26.311628Z"
+        }
+      ],
+      "sessions": [
+        {
+          "role": "spec-planner",
+          "model": "deepseek-v4.1-flash",
+          "variant": "high",
+          "sessionMs": 17717,
+          "tools": 1,
+          "input": 10940,
+          "output": 761,
+          "reasoning": 250,
+          "cacheRead": 11008,
+          "cacheWrite": 0
+        },
+        {
+          "role": "spec-reviewer",
+          "model": "deepseek-v4.1-flash",
+          "variant": "high",
+          "sessionMs": 8517,
+          "tools": 0,
+          "input": 2115,
+          "output": 79,
+          "reasoning": 203,
+          "cacheRead": 256,
+          "cacheWrite": 0
+        },
+        {
+          "role": "spec-reviewer",
+          "model": "deepseek-v4.1-flash",
+          "variant": "high",
+          "sessionMs": 7338,
+          "tools": 0,
+          "input": 2121,
+          "output": 48,
+          "reasoning": 136,
+          "cacheRead": 256,
+          "cacheWrite": 0
+        },
+        {
+          "role": "spec-planner",
+          "model": "deepseek-v4.1-flash",
+          "variant": "high",
+          "sessionMs": 15200,
+          "tools": 1,
+          "input": 11943,
+          "output": 737,
+          "reasoning": 136,
+          "cacheRead": 11776,
+          "cacheWrite": 0
+        },
+        {
+          "role": "task-planner",
+          "model": "deepseek-v4.1-flash",
+          "variant": "high",
+          "sessionMs": 13020,
+          "tools": 0,
+          "input": 10522,
+          "output": 511,
+          "reasoning": 0,
+          "cacheRead": 640,
+          "cacheWrite": 0
+        },
+        {
+          "role": "task-reviewer",
+          "model": "deepseek-v4.1-flash",
+          "variant": "high",
+          "sessionMs": 50052,
+          "tools": 0,
+          "input": 2817,
+          "output": 311,
+          "reasoning": 3215,
+          "cacheRead": 256,
+          "cacheWrite": 0
+        },
+        {
+          "role": "task-reviewer",
+          "model": "deepseek-v4.1-flash",
+          "variant": "high",
+          "sessionMs": 28201,
+          "tools": 0,
+          "input": 2833,
+          "output": 297,
+          "reasoning": 1517,
+          "cacheRead": 256,
+          "cacheWrite": 0
+        },
+        {
+          "role": "task-planner",
+          "model": "deepseek-v4.1-flash",
+          "variant": "high",
+          "sessionMs": 9453,
+          "tools": 0,
+          "input": 11202,
+          "output": 353,
+          "reasoning": 174,
+          "cacheRead": 1152,
+          "cacheWrite": 0
+        },
+        {
+          "role": "coder",
+          "model": "deepseek-v4.1-flash",
+          "variant": "high",
+          "sessionMs": 21244,
+          "tools": 5,
+          "input": 11655,
+          "output": 957,
+          "reasoning": 12,
+          "cacheRead": 49152,
+          "cacheWrite": 0
+        },
+        {
+          "role": "diff-reviewer",
+          "model": "deepseek-v4.1-flash",
+          "variant": "high",
+          "sessionMs": 17809,
+          "tools": 4,
+          "input": 11924,
+          "output": 510,
+          "reasoning": 274,
+          "cacheRead": 25088,
+          "cacheWrite": 0
+        }
+      ],
+      "checks": [
+        {
+          "kind": "e2e",
+          "outcome": "passed",
+          "exitCode": 0
+        },
+        {
+          "kind": "typecheck",
+          "outcome": "passed",
+          "exitCode": 0
+        },
+        {
+          "kind": "global-build",
+          "outcome": "passed",
+          "exitCode": 0
+        },
+        {
+          "kind": "prior-spec-tests",
+          "outcome": "passed",
+          "exitCode": 0
+        },
+        {
+          "kind": "task-local",
+          "outcome": "passed",
+          "exitCode": 0
+        },
+        {
+          "kind": "spec-tests",
+          "outcome": "passed",
+          "exitCode": 0
+        }
+      ],
+      "elapsedSeconds": 217.003,
+      "independentInputPairsPassed": 1849,
+      "baseBranchUnchanged": true
+    }
+  ]
+}
